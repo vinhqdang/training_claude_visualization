@@ -22,7 +22,7 @@
 ## Trước 30 phút
 
 - [ ] Đăng nhập, mở sẵn 6 demo, slide và một cuộc trò chuyện mới.
-- [ ] Viết địa chỉ repo và mật khẩu Wi-Fi lên bảng.
+- [ ] Viết địa chỉ [trang web](https://inclusive-ai-pathway.github.io/teacher-workshop.html) và mật khẩu Wi-Fi lên bảng.
 - [ ] Tắt thông báo trên máy chiếu.
 
 ## Phương án khi có sự cố
@@ -33,6 +33,8 @@
 | 2 | Claude không truy cập được | Dùng demo và lời giải có sẵn; học viên viết prompt ra giấy, chấm chéo theo khung 6 phần |
 | 3 | Mất điện hoặc máy chiếu hỏng | Bài 7 (tìm lỗi) và phiếu kế hoạch dự án làm trên giấy và điện thoại |
 
-## Đưa repo lên thành trang web
+## Trang web của buổi tập huấn
 
-Repo có sẵn `index.html`. Chủ repo vào **Settings > Pages**, chọn nhánh `main`, thư mục `/ (root)`. Sau vài phút, học viên mở được mọi demo bằng một liên kết và một mã QR. Lưu ý trang này công khai với mọi người.
+Học viên mở demo, bài tập và bản in tại <https://inclusive-ai-pathway.github.io/teacher-workshop.html>. Trang này công khai. Lời giải nằm trong mục thu gọn ở cuối trang; nhắc học viên chỉ mở sau khi hết giờ thực hành.
+
+Các file trên trang web là bản sao từ repo này. Khi sửa demo hoặc tài liệu, chép lại bản mới vào thư mục `teacher-workshop/` của repo [inclusive-ai-pathway.github.io](https://github.com/inclusive-ai-pathway/inclusive-ai-pathway.github.io).

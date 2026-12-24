@@ -2,6 +2,10 @@
 
 Bộ tài liệu tập huấn 3 giờ cho giáo viên Trường THPT Trần Phú, Hà Nội, tháng 1/2027. Toàn bộ nội dung bằng tiếng Việt, tính năng của Claude được kiểm tra lần cuối ngày 24/12/2026.
 
+**Trang web:** [inclusive-ai-pathway.github.io/teacher-workshop.html](https://inclusive-ai-pathway.github.io/teacher-workshop.html). Buổi tập huấn là một hoạt động cộng đồng của dự án [Inclusive AI Pathway (Cất Cánh)](https://inclusive-ai-pathway.github.io/).
+
+> **Lưu ý:** Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác. Kiến thức Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí… trong tài liệu có thể có sai sót. Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.
+
 ![Sáu demo của buổi tập huấn](hinh/tong-quan.png)
 
 ## Sáu chủ đề
@@ -32,7 +36,7 @@ Mọi bài đi theo bốn bước: **Bài toán → Hướng làm → Thầy cô
 
 ## Bắt đầu từ đâu
 
-**Mở demo:** bấm **Code > Download ZIP**, giải nén rồi mở `index.html` bằng Chrome, Edge hoặc Firefox. Các trang chạy được khi không có mạng. Bấm vào file `.html` ngay trên GitHub chỉ thấy mã nguồn; muốn có liên kết chạy trực tuyến, xem [cách bật GitHub Pages](01-tai-lieu-dao-tao/05-chuan-bi-ky-thuat.md#đưa-repo-lên-thành-trang-web).
+**Mở demo:** vào [trang web](https://inclusive-ai-pathway.github.io/teacher-workshop.html). Khi không có mạng, bấm **Code > Download ZIP**, giải nén rồi mở `index.html` bằng Chrome, Edge hoặc Firefox. Bấm vào file `.html` ngay trên GitHub chỉ thấy mã nguồn.
 
 **Giảng viên** đọc theo thứ tự: [kịch bản 180 phút](01-tai-lieu-dao-tao/01-kich-ban-giang-vien.md) → [chuẩn bị kĩ thuật](01-tai-lieu-dao-tao/05-chuan-bi-ky-thuat.md) → [slide](03-slides/).
 

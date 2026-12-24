@@ -1,5 +1,7 @@
 # Bài tập
 
+> **Lưu ý:** Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác. Kiến thức Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí… trong tài liệu có thể có sai sót. Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.
+
 Mọi bài đều đi theo bốn bước:
 
 1. **Bài toán:** tình huống dạy học và yêu cầu sản phẩm.

@@ -60,7 +60,7 @@ Cuối buổi, mỗi thầy cô:
 
 **Làm:** Chiếu demo con lắc đơn, đặt nơi thí nghiệm là "Hành tinh X". Hỏi: "Nếu chỉ có đồng hồ và một sợi dây, làm sao biết trọng lực ở đây mạnh hay yếu?" Cho cả phòng đoán, rồi đo thử.
 
-**Nói:** "Trang này không cần cài đặt và chạy được khi mất mạng. Trong ba giờ tới, thầy cô sẽ tự làm những trang như thế cho sáu loại học liệu."
+**Nói:** "Trang này không cần cài đặt và chạy được khi mất mạng. Trong ba giờ tới, thầy cô sẽ tự làm những trang như thế cho sáu loại học liệu. Mọi nội dung hôm nay chỉ là minh hoạ và có thể còn sai, nhờ thầy cô đúng chuyên môn góp ý."
 
 **Kiểm tra:** Giơ tay xem ai chưa đăng nhập được. Ghép người đó với người đã đăng nhập, không dừng cả lớp để xử lí tài khoản.
 
@@ -201,5 +201,5 @@ Phiếu ra về, ba câu: Tôi sẽ dùng chủ đề nào trước? Vào bài n
 
 ## Sau buổi học
 
-- Gửi link repo và nhóm trao đổi trong ngày.
+- Gửi [trang web](https://inclusive-ai-pathway.github.io/teacher-workshop.html), link repo và nhóm trao đổi trong ngày.
 - Sau hai tuần, hẹn 30 phút trực tuyến: mỗi tổ bộ môn trình bày một học liệu đã dùng trên lớp, kèm một điều học sinh gặp khó.

@@ -3,6 +3,8 @@
 **Mô phỏng và trực quan hoá kiến thức với Claude Artifacts**
 Dành cho giáo viên THPT. Cập nhật tháng 12/2026.
 
+> **Lưu ý:** Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác. Kiến thức Vật lí, Hoá học, Sinh học, Lịch sử, Địa lí… trong tài liệu có thể có sai sót. Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.
+
 ## 1. Bắt đầu trong 5 phút
 
 1. Vào [claude.ai](https://claude.ai) bằng máy tính và đăng nhập. Gói miễn phí tạo được artifact.
