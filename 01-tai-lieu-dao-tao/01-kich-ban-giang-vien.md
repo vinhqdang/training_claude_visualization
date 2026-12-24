@@ -19,24 +19,31 @@ Cuối buổi, mỗi thầy cô:
 | 0:00 – 0:05 | Mở đầu, kiểm tra đăng nhập | 1 – 3 | |
 | 0:05 – 0:14 | Làm quen với Claude: gói, so sánh, API, tài khoản | 4 – 8 | |
 | 0:14 – 0:26 | Artifacts là gì, khung prompt 6 phần | 9 – 13 | |
-| 0:26 – 0:40 | **Thiết lập một lần:** ngữ cảnh, bộ nhớ, skill, logo; bài 0 | 14 – 20 | 7 phút |
-| 0:40 – 0:58 | **Chủ đề 1. Thí nghiệm ảo** | 21 – 25 | 10 phút |
-| 0:58 – 1:15 | **Chủ đề 2. Mô hình 3D** | 26 – 30 | 9 phút |
-| 1:15 – 1:32 | **Chủ đề 3. Đồ thị động** | 31 – 35 | 9 phút |
-| 1:32 – 1:42 | Giải lao | 36 | 10 phút |
-| 1:42 – 1:58 | **Chủ đề 4. Sơ đồ tư duy** | 37 – 41 | 9 phút |
-| 1:58 – 2:14 | **Chủ đề 5. Dòng thời gian** | 42 – 46 | 9 phút |
-| 2:14 – 2:31 | **Chủ đề 6. Bản đồ tương tác** | 47 – 51 | 9 phút |
-| 2:31 – 2:43 | Kiểm định: tìm sáu lỗi | 52 – 54 | 7 phút |
-| 2:43 – 2:55 | Đưa vào lớp học, an toàn, dự án | 55 – 59 | 4 phút |
-| 2:55 – 3:00 | Tổng kết, phiếu ra về | 60 | |
+| 0:26 – 0:40 | **Thiết lập một lần:** ngữ cảnh, bộ nhớ, skill, logo; bài 0 | 14 – 21 | 7 phút |
+| 0:40 – 0:58 | **Chủ đề 1. Thí nghiệm ảo** | 22 – 28 | 10 phút |
+| 0:58 – 1:15 | **Chủ đề 2. Mô hình 3D** | 29 – 35 | 9 phút |
+| 1:15 – 1:32 | **Chủ đề 3. Đồ thị động** | 36 – 42 | 9 phút |
+| 1:32 – 1:42 | Giải lao | 43 | 10 phút |
+| 1:42 – 1:58 | **Chủ đề 4. Sơ đồ tư duy** | 44 – 50 | 9 phút |
+| 1:58 – 2:14 | **Chủ đề 5. Dòng thời gian** | 51 – 57 | 9 phút |
+| 2:14 – 2:31 | **Chủ đề 6. Bản đồ tương tác** | 58 – 64 | 9 phút |
+| 2:31 – 2:43 | Kiểm định: tìm sáu lỗi | 65 – 67 | 7 phút |
+| 2:43 – 2:55 | Đưa vào lớp học, học sinh khuyết tật, an toàn, dự án | 68 – 73 | 4 phút |
+| 2:55 – 3:00 | Tổng kết, phiếu ra về | 74 | |
 
 ## Nhịp chung của mọi bài tập
+
+Mỗi bài có hai giai đoạn, giao cùng một lúc trước giờ thực hành:
+
+- **Giai đoạn 1, khung cơ bản:** nội dung đúng, chạy được. Ai cũng phải xong.
+- **Giai đoạn 2, nâng cấp:** kéo thả, ảnh thật, thử thách, giọng đọc. Chưa xong thì làm tiếp ở nhà.
+
+Trang đếm giờ tự báo khi nên chuyển giai đoạn. Khi chữa bài, mở nhanh sản phẩm giai đoạn 1 để kiểm số, rồi dành phần lớn thời gian cho sản phẩm giai đoạn 2.
 
 | Bước | Ai làm | Giảng viên |
 |---|---|---|
 | **1. Bài toán** | Giảng viên nêu tình huống và sản phẩm cần đạt | Đọc đề, trả lời câu hỏi về đề |
-| **2. Hướng làm** | Giảng viên chỉ các bước, *không* cho xem prompt mẫu | Nhấn bước dễ sai nhất |
+| **2. Hướng làm** | Giảng viên chỉ các bước của cả hai giai đoạn, *không* cho xem prompt mẫu | Nhấn bước dễ sai nhất |
 | **3. Thực hành** | Thầy cô tự làm theo cặp | **Nghỉ.** Để màn hình đếm giờ tự chạy |
 | **4. Lời giải** | Giảng viên chữa bài, một cặp đối chiếu | Mở sản phẩm mẫu, chỉ cách kiểm tra |
 
@@ -50,7 +57,7 @@ Cuối buổi, mỗi thầy cô:
 ## Trước giờ học
 
 - Hoàn thành [danh mục chuẩn bị kĩ thuật](05-chuan-bi-ky-thuat.md) trước một ngày.
-- Mở sẵn 6 demo, 8 sản phẩm mẫu và trang đếm giờ trong các thẻ trình duyệt.
+- Mở sẵn 7 demo, 14 sản phẩm mẫu và trang đếm giờ trong các thẻ trình duyệt.
 - In [bài tập](../05-bai-tap/README.md) cho mỗi cặp một bản để không phải chuyển qua lại giữa các thẻ.
 - In phiếu kiểm định và phiếu kế hoạch dự án.
 
@@ -116,7 +123,8 @@ Phần này trả lời các câu hay bị hỏi để không ngắt quãng về
 - **Demo:** [con lắc đơn](../04-demo/01-vat-li-con-lac-don.html). Ghi 3 chiều dài, đọc g từ đồ thị T² – l. Tăng biên độ lên 60° và hỏi vì sao T thay đổi.
 - **Bài toán:** đọc tình huống thiếu dụng cụ. Nhấn yêu cầu: nồng độ HCl phải **ẩn**.
 - **Hướng làm:** nhấn bước xin kế hoạch trước khi viết mã.
-- **Lời giải:** mở [sản phẩm mẫu](../06-loi-giai/bai-1-chuan-do-axit-bazo.html), chuẩn độ nhanh một lần, tính nồng độ trên bảng. Hỏi: "Trang của cặp nào để lộ đáp án?"
+- **Lời giải giai đoạn 1:** mở [sản phẩm mẫu](../06-loi-giai/bai-1-chuan-do-axit-bazo.html), chuẩn độ nhanh một lần, tính nồng độ trên bảng. Hỏi: "Trang của cặp nào để lộ đáp án?"
+- **Giai đoạn 2:** mở [phản ứng ở cấp phân tử](../06-loi-giai/bai-1-nang-cap-phan-ung-phan-tu.html), cho 4 H₂ và 3 O₂, hỏi còn dư gì, rồi mới bấm chạy.
 - **Chốt:** thí nghiệm ảo tốt có đại lượng để *đo*, có sai số và có điều chưa biết để tìm. Chỉ xem được thì đó là hoạt hình.
 
 #### Chủ đề 2. Mô hình 3D: hình chóp và thiết diện
@@ -124,7 +132,8 @@ Phần này trả lời các câu hay bị hỏi để không ngắt quãng về
 - **Demo:** [hình dạng phân tử](../04-demo/02-hoa-hoc-phan-tu-3d.html). So CH₄, NH₃, H₂O; bật cặp electron riêng.
 - **Bài toán:** vẽ nhanh hình chóp trên bảng, hỏi cạnh nào khuất nếu nhìn từ phía sau.
 - **Hướng làm:** nhấn quy tắc cạnh khuất.
-- **Lời giải:** mở [sản phẩm mẫu](../06-loi-giai/bai-2-hinh-chop-thiet-dien.html), xoay một vòng, đặt k = 0,5 và cho cả phòng tính thể tích trước khi đọc số.
+- **Lời giải giai đoạn 1:** mở [sản phẩm mẫu](../06-loi-giai/bai-2-hinh-chop-thiet-dien.html), xoay một vòng, đặt k = 0,5 và cho cả phòng tính thể tích trước khi đọc số.
+- **Giai đoạn 2:** mở [cắt khối chóp](../06-loi-giai/bai-2-nang-cap-cat-khoi-chop.html), hỏi "Cắt giữa chiều cao có chia đôi thể tích không?" rồi cắt.
 - **Chốt:** phải đưa số đo thật và quy ước vẽ. Nếu không, mô hình có thể đẹp mà sai.
 
 #### Chủ đề 3. Đồ thị động: dao động điều hoà
@@ -132,31 +141,35 @@ Phần này trả lời các câu hay bị hỏi để không ngắt quãng về
 - **Demo:** [hàm số bậc ba](../04-demo/03-toan-khao-sat-ham-so.html). Kéo điểm M qua cực trị, hỏi hệ số góc tiếp tuyến; bấm "Không cực trị".
 - **Bài toán:** hỏi "Vectơ quay bắt đầu ở đâu khi φ = 0?"
 - **Hướng làm:** nhấn chiều quay và trục chiếu nằm ngang.
-- **Lời giải:** mở [sản phẩm mẫu](../06-loi-giai/bai-3-do-thi-dao-dong.html), đặt A = 5, T = 2, φ = 0, dừng ở t = 0,5 s.
+- **Lời giải giai đoạn 1:** mở [sản phẩm mẫu](../06-loi-giai/bai-3-do-thi-dao-dong.html), đặt A = 5, T = 2, φ = 0, dừng ở t = 0,5 s.
+- **Giai đoạn 2:** mở [từ lò xo đến đồ thị](../06-loi-giai/bai-3-nang-cap-con-lac-lo-xo.html), kéo vật rồi thả; sau đó cho cả phòng nhắm mắt nghe đồ thị.
 - **Chốt:** thử giá trị biên của mọi thanh trượt trước khi dạy.
 
 #### Chủ đề 4. Sơ đồ tư duy: cơ chế di truyền phân tử
 
 - **Demo:** [truyện ngắn *Chí Phèo*](../04-demo/04-ngu-van-so-do-tu-duy.html). Mở nhánh "Thị Nở và bát cháo hành", đọc câu hỏi thảo luận.
 - **Hướng làm:** nhấn cụm "CHỈ dùng nội dung trong dàn ý".
-- **Lời giải:** mở [sản phẩm mẫu](../06-loi-giai/bai-4-so-do-tu-duy-di-truyen.html), bật chế độ tự kiểm tra. Hỏi: "Nút nào trong bài của thầy cô là do Claude tự thêm?"
+- **Lời giải giai đoạn 1:** mở [sản phẩm mẫu](../06-loi-giai/bai-4-so-do-tu-duy-di-truyen.html), bật chế độ tự kiểm tra. Hỏi: "Nút nào trong bài của thầy cô là do Claude tự thêm?"
+- **Giai đoạn 2:** mở [từ gene đến protein](../06-loi-giai/bai-4-nang-cap-tu-gene-den-protein.html), xoá hết nhãn, mời một cặp lên gắn lại.
 - **Chốt:** học sinh học nhiều hơn khi tự dựng sơ đồ, nên hãy giao bản khuyết nhánh.
 
 #### Chủ đề 5. Dòng thời gian: Điện Biên Phủ
 
-- **Demo:** [Việt Nam 1945 – 1975](../04-demo/05-lich-su-dong-thoi-gian.html), lọc theo loại, chơi "Sắp xếp".
+- **Demo:** [Việt Nam 1945 – 1975, bản có ảnh](../04-demo/05b-lich-su-dong-thoi-gian-co-anh.html). Bấm "Thử tài", rồi "Xoá hết nhãn" để giấu năm trên trục. Mời một thầy cô lên kéo thả. So với [bản cơ bản](../04-demo/05-lich-su-dong-thoi-gian.html) để thấy hai giai đoạn khác nhau ở đâu.
 - **Hướng làm:** nhấn việc giáo viên lập bảng sự kiện.
-- **Lời giải:** mở [sản phẩm mẫu](../06-loi-giai/bai-5-dong-thoi-gian-dien-bien-phu.html), bấm Phát. Cả phòng đếm vì sao là 56 ngày.
+- **Lời giải giai đoạn 1:** mở [sản phẩm mẫu](../06-loi-giai/bai-5-dong-thoi-gian-dien-bien-phu.html), bấm Phát. Cả phòng đếm vì sao là 56 ngày.
+- **Giai đoạn 2:** mở [bản đồ chiến dịch](../06-loi-giai/bai-5-nang-cap-ban-do-dien-bien-phu.html), dừng ở 13/3, 30/3 và 7/5, hỏi vùng quân Pháp còn giữ thay đổi ra sao.
 - **Chốt:** ngày tháng là chỗ mô hình ngôn ngữ dễ sai mà vẫn viết rất tự tin.
 
 #### Chủ đề 6. Bản đồ tương tác: di sản thế giới
 
 - **Demo:** [34 tỉnh, thành phố](../04-demo/06-dia-li-ban-do-34-tinh.html), so sánh diện tích và mật độ dân số.
 - **Hướng làm:** nhấn kiểm tra hai quần đảo trước tiên, và không tải bản đồ nền từ Internet vì khung bảo mật của artifact chặn ảnh bên ngoài.
-- **Lời giải:** mở [sản phẩm mẫu](../06-loi-giai/bai-6-ban-do-di-san.html), rồi cho các cặp kiểm chéo bằng ba câu hỏi:
+- **Lời giải giai đoạn 1:** mở [sản phẩm mẫu](../06-loi-giai/bai-6-ban-do-di-san.html), rồi cho các cặp kiểm chéo bằng ba câu hỏi:
   1. Có đủ quần đảo **Hoàng Sa** và **Trường Sa**, ghi đúng tên, thuộc Việt Nam không?
   2. Có đường yêu sách phi pháp nào trên Biển Đông không? Nếu có, không được dùng.
   3. Dùng đúng 34 đơn vị hành chính cấp tỉnh (từ 1/7/2025) chưa?
+- **Giai đoạn 2:** mở [di sản qua ảnh](../06-loi-giai/bai-6-nang-cap-di-san-co-anh.html), cho cả phòng kéo ba ảnh vào bản đồ.
 
 ### 1:32 – 1:42 | Giải lao
 
@@ -177,8 +190,9 @@ Phần này trả lời các câu hay bị hỏi để không ngắt quãng về
 
 | Phút | Bước |
 |:-:|---|
-| 3 | Cách đưa học liệu tới học sinh. Học sinh không cần và không nên có tài khoản Claude: điều khoản yêu cầu người dùng từ 18 tuổi |
-| 2 | Dữ liệu cá nhân, văn bản liên quan |
+| 2 | Cách đưa học liệu tới học sinh. Học sinh không cần và không nên có tài khoản Claude: điều khoản yêu cầu người dùng từ 18 tuổi |
+| 2 | Học sinh khuyết tật: chiếu bản đồ Điện Biên Phủ, **cất chuột**, mời một người chỉ dùng Tab và Enter để gắn một tên. Xem [bài đọc 07](../02-tai-lieu-doc/07-hoc-lieu-cho-hoc-sinh-khuyet-tat.md) |
+| 1 | Dữ liệu cá nhân, văn bản liên quan |
 | 1 | Bài toán và hướng làm của bài 8 |
 | 4 | Thực hành: điền [phiếu kế hoạch dự án](../05-bai-tap/phieu-ke-hoach-du-an.md) |
 | 2 | Lời giải: [dự án mẫu](../06-loi-giai/README.md#bài-8-dự-án-mẫu) |
@@ -196,7 +210,9 @@ Phiếu ra về, ba câu: Tôi sẽ dùng chủ đề nào trước? Vào bài n
 | Học viên hết lượt dùng | Làm chung máy với bạn cùng cặp, hoặc viết prompt trước và gửi sau khi hạn mức được đặt lại |
 | Artifact trắng hoặc báo lỗi | Bấm "Try fixing with Claude" cạnh thông báo lỗi, hoặc dán mô tả: "Trang trắng khi bấm nút X. Hãy tìm nguyên nhân và sửa." |
 | Claude chỉ trả lời bằng chữ | Nói rõ: "Hãy tạo một artifact HTML tương tác." Kiểm tra mục Create and edit files trong Settings > Capabilities. |
-| Học viên đi nhanh | Giao mức nâng cao của bài tập |
+| Học viên đi nhanh | Sang giai đoạn 2 ngay, không chờ cả lớp |
+| Hết giờ mới xong giai đoạn 1 | Bình thường. Lưu trang, gửi prompt giai đoạn 2 ở nhà |
+| Nút Nghe không ra tiếng | Máy chưa có giọng tiếng Việt. Thử trình duyệt khác hoặc cài thêm giọng trong hệ điều hành |
 | Trễ giờ | Gộp Chủ đề 4 và 5: mỗi nửa phòng làm một bài rồi trình bày cho nhau (tiết kiệm khoảng 12 phút). Phần làm quen với Claude cũng có thể rút còn 5 phút và gửi bài đọc 05. |
 
 ## Sau buổi học

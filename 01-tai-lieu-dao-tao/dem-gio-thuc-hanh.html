@@ -37,6 +37,7 @@ footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-siz
 #dongHo{font-size:clamp(90px,19vw,250px);line-height:1;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;padding:12px 0}
 #dongHo.sapHet{color:var(--nhan)}.to li{font-size:clamp(18px,1.9vw,26px);margin:8px 0}.to ul{padding-left:1.2em;margin:0}.doi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 #thongBao{text-align:center;font-size:22px;font-weight:600;min-height:1.5em}.nut{justify-content:center}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -46,6 +47,7 @@ footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-siz
     <label for="chonBai">Chọn bài</label><select id="chonBai"></select>
     <div id="dongHo" role="timer">00:00</div>
     <div id="thongBao" aria-live="polite"></div>
+    <div class="nut" id="gd" role="group" aria-label="Giai đoạn"><button data-g="1">Giai đoạn 1</button><button data-g="2">Giai đoạn 2</button></div>
     <div class="nut"><button class="chinh" id="chay">Bắt đầu</button><button id="them">Thêm 1 phút</button><button id="datLai">Đặt lại</button></div>
   </section>
   <div class="doi to">
@@ -57,143 +59,234 @@ footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-siz
 <script>{
   // Sửa thời gian (phút) và nội dung từng bài tại đây
   const BAI = [
-  {
-    "ten": "Bài 0. Thiết lập và logo trường",
-    "phut": 7,
-    "viec": [
-      "Một project cho lớp đang dạy, có chỉ dẫn và ngữ cảnh lớp",
-      "Chat mới trong project trả lời đúng về lớp mà không cần nhắc",
-      "Một trang học liệu có logo ở đầu trang"
-    ],
-    "kiem": [
-      "Hỏi \"Bạn biết gì về lớp tôi dạy?\" thì Claude trả lời đúng",
-      "Ngắt mạng rồi mở lại file, logo vẫn hiện",
-      "Logo giống hệt bản gốc, không bị vẽ lại"
-    ]
-  },
-  {
-    "ten": "Bài 1. Chuẩn độ acid – base",
-    "phut": 10,
-    "viec": [
-      "Nhỏ được từng lượng 1 mL, 0,1 mL và 1 giọt (0,05 mL)",
-      "Chỉ thị đổi màu ở điểm cuối",
-      "Nồng độ HCl bị ẩn; học sinh nhập kết quả thì mới biết đúng hay sai"
-    ],
-    "kiem": [
-      "HCl 0,100 M có pH ban đầu 1,00",
-      "Thêm đúng 10,0 mL NaOH 0,100 M vào HCl 0,100 M thì pH = 7,00 (25 °C)",
-      "Trang không để lộ nồng độ thật trước khi học sinh nhập kết quả"
-    ]
-  },
-  {
-    "ten": "Bài 2. Hình chóp và thiết diện",
-    "phut": 9,
-    "viec": [
-      "Kéo để xoay; các đỉnh có nhãn",
-      "Cạnh khuất vẽ nét đứt và tự cập nhật khi xoay",
-      "Thay đổi được tỉ số k = SM/SA; thiết diện được tô màu"
-    ],
-    "kiem": [
-      "a = 4, h = 6, k = 0,5: diện tích thiết diện bằng 4",
-      "Cùng số liệu đó: thể tích khối chóp lớn 32, khối chóp nhỏ 4",
-      "Xoay một vòng, nét đứt luôn nằm ở phía sau"
-    ]
-  },
-  {
-    "ten": "Bài 3. Dao động điều hoà",
-    "phut": 9,
-    "viec": [
-      "Thanh trượt cho biên độ A, chu kì T, pha ban đầu φ",
-      "Vòng tròn có vectơ quay chạy đồng bộ với đồ thị x – t",
-      "Có nút phát, tạm dừng; trục có tên và đơn vị"
-    ],
-    "kiem": [
-      "A = 5 cm, T = 2 s, φ = 0: tại t = 0,5 s có x = 0",
-      "Cùng thời điểm đó v ≈ −15,7 cm/s, vật đi theo chiều âm",
-      "Hình chiếu trên vòng tròn và điểm trên đồ thị luôn cùng giá trị x"
-    ]
-  },
-  {
-    "ten": "Bài 4. Cơ chế di truyền phân tử",
-    "phut": 9,
-    "viec": [
-      "5 – 6 nhánh chính, thu và mở được",
-      "Chế độ tự kiểm tra: che chữ các ý nhỏ, bấm để lộ",
-      "Không có ý nào nằm ngoài dàn ý"
-    ],
-    "kiem": [
-      "Mỗi nút đều tìm thấy trong dàn ý của thầy cô",
-      "Chiều đúng: mạch khuôn đọc 3′→5′, mRNA tổng hợp 5′→3′; gene lacI nằm ngoài operon lac",
-      "Thu hết và mở hết, chữ không chồng lên nhau"
-    ]
-  },
-  {
-    "ten": "Bài 5. Chiến dịch Điện Biên Phủ",
-    "phut": 9,
-    "viec": [
-      "Tối thiểu 8 mốc, lấy từ bảng đã đối chiếu sách giáo khoa",
-      "Khoảng cách trên trục đúng tỉ lệ thời gian; ba đợt tiến công có dải màu",
-      "Thẻ chi tiết với nút Trước/Sau"
-    ],
-    "kiem": [
-      "Số mốc trên trang bằng số mốc trong bảng",
-      "Tính 13/3/1954 là ngày thứ 1 thì 7/5/1954 là ngày thứ 56",
-      "Các mốc không cách đều nhau"
-    ]
-  },
-  {
-    "ten": "Bài 6. Di sản thế giới tại Việt Nam",
-    "phut": 9,
-    "viec": [
-      "Luôn có quần đảo Hoàng Sa và quần đảo Trường Sa của Việt Nam, kèm nhãn",
-      "9 điểm di sản, bấm hiện thông tin, lọc theo loại",
-      "Có chú giải và ghi thời điểm của dữ liệu"
-    ],
-    "kiem": [
-      "Hoàng Sa và Trường Sa có mặt; phóng to rồi thu nhỏ vẫn còn",
-      "Đủ 9 điểm: 6 văn hoá, 2 thiên nhiên, 1 hỗn hợp",
-      "Hội An, Mỹ Sơn thuộc Đà Nẵng; Phong Nha – Kẻ Bàng thuộc Quảng Trị"
-    ]
-  },
-  {
-    "ten": "Bài 7. Tìm sáu lỗi",
-    "phut": 7,
-    "viec": [
-      "Tính tay với v₀ = 20 m/s, góc 45°",
-      "Chỉ đổi khối lượng, giữ nguyên mọi thứ khác",
-      "Dừng lại ở đỉnh quỹ đạo",
-      "Đọc kĩ đơn vị, tên trục, lời giải thích"
-    ],
-    "kiem": [
-      "Ghi được ít nhất bốn lỗi",
-      "Mỗi lỗi có một câu lệnh yêu cầu sửa"
-    ]
-  },
-  {
-    "ten": "Bài 8. Kế hoạch dự án",
-    "phut": 4,
-    "viec": [
-      "Học sinh thường vướng ở đâu?",
-      "Chủ đề nào trong sáu chủ đề hợp nhất?",
-      "Con số hay sự kiện nào phải đúng?"
-    ],
-    "kiem": [
-      "Đã điền phiếu kế hoạch dự án",
-      "Đã chọn đồng nghiệp kiểm chéo"
-    ]
-  },
-  {
-    "ten": "Giải lao",
-    "phut": 10,
-    "viec": [
-      "Thử demo bản đồ 34 tỉnh, thành phố",
-      "Đổi người gõ cho chủ đề tiếp theo"
-    ],
-    "kiem": [
-      "Có mặt đúng giờ"
-    ]
-  }
-];
+    {
+      "ten": "Bài 0. Thiết lập và logo trường",
+      "phut": 7,
+      "viec": [
+        "Một project cho lớp đang dạy, có chỉ dẫn và ngữ cảnh lớp",
+        "Chat mới trong project trả lời đúng về lớp mà không cần nhắc",
+        "Một trang học liệu ngắn, có chừa chỗ cho logo"
+      ],
+      "kiem": [
+        "Hỏi \"Bạn biết gì về lớp tôi dạy?\" thì Claude trả lời đúng",
+        "Trang dùng đúng kí hiệu và cách trình bày đã dặn, dù prompt không nhắc lại"
+      ],
+      "gd1": 5,
+      "viec2": [
+        "Logo trường nằm trong file, mất mạng vẫn hiện",
+        "Trang dùng được khi cất chuột, chỉ dùng phím Tab và Enter",
+        "Một skill hoặc một đoạn chỉ dẫn để lần sau không phải nhắc"
+      ],
+      "kiem2": [
+        "Ngắt mạng rồi mở lại file, logo vẫn hiện",
+        "Logo giống hệt bản gốc, không bị vẽ lại"
+      ],
+      "ten2": "logo và cách làm chung"
+    },
+    {
+      "ten": "Bài 1. Chuẩn độ acid – base",
+      "phut": 10,
+      "viec": [
+        "Nhỏ được từng lượng 1 mL, 0,1 mL và 1 giọt (0,05 mL)",
+        "Chỉ thị đổi màu ở điểm cuối",
+        "Nồng độ HCl bị ẩn; học sinh nhập kết quả thì mới biết đúng hay sai"
+      ],
+      "kiem": [
+        "HCl 0,100 M có pH ban đầu 1,00",
+        "Thêm đúng 10,0 mL NaOH 0,100 M vào HCl 0,100 M thì pH = 7,00 (25 °C)",
+        "Trang không để lộ nồng độ thật trước khi học sinh nhập kết quả"
+      ],
+      "gd1": 6,
+      "viec2": [
+        "Học sinh tự thả phân tử vào bình, chọn số lượng",
+        "Xem chậm được từng bước: va chạm, đứt liên kết, tạo liên kết mới",
+        "Bảng đếm nguyên tử trước và sau; chỉ ra chất dư"
+      ],
+      "kiem2": [
+        "4 H₂ và 3 O₂ cho 4 H₂O, dư 1 O₂",
+        "Số nguyên tử mỗi nguyên tố trước và sau bằng nhau",
+        "Trang ghi rõ: cơ chế thật có nhiều bước, hình không đúng tỉ lệ"
+      ],
+      "ten2": "phân tử phản ứng với nhau"
+    },
+    {
+      "ten": "Bài 2. Hình chóp và thiết diện",
+      "phut": 9,
+      "viec": [
+        "Kéo để xoay; các đỉnh có nhãn",
+        "Cạnh khuất vẽ nét đứt và tự cập nhật khi xoay",
+        "Thay đổi được tỉ số k = SM/SA; thiết diện được tô màu"
+      ],
+      "kiem": [
+        "a = 4, h = 6, k = 0,5: diện tích thiết diện bằng 4",
+        "Cùng số liệu đó: thể tích khối chóp lớn 32, khối chóp nhỏ 4",
+        "Xoay một vòng, nét đứt luôn nằm ở phía sau"
+      ],
+      "gd1": 5,
+      "viec2": [
+        "Kéo mặt phẳng cắt ngay trên hình, bấm Cắt thì phần trên tách ra",
+        "Xoá hết nhãn để học sinh kéo S, M, N, P, Q vào đúng đỉnh",
+        "Thử thách: đặt mặt cắt sao cho hai phần có thể tích bằng nhau"
+      ],
+      "kiem2": [
+        "k = 0,5: chóp nhỏ chiếm 1/8 thể tích",
+        "Hai phần bằng nhau khi k ≈ 0,794",
+        "Thả sai nhãn thì có gợi ý bằng chữ, không chỉ đổi màu"
+      ],
+      "ten2": "cắt rời khối chóp"
+    },
+    {
+      "ten": "Bài 3. Dao động điều hoà",
+      "phut": 9,
+      "viec": [
+        "Thanh trượt cho biên độ A, chu kì T, pha ban đầu φ",
+        "Vòng tròn có vectơ quay chạy đồng bộ với đồ thị x – t",
+        "Có nút phát, tạm dừng; trục có tên và đơn vị"
+      ],
+      "kiem": [
+        "A = 5 cm, T = 2 s, φ = 0: tại t = 0,5 s có x = 0",
+        "Cùng thời điểm đó v ≈ −15,7 cm/s, vật đi theo chiều âm",
+        "Hình chiếu trên vòng tròn và điểm trên đồ thị luôn cùng giá trị x"
+      ],
+      "gd1": 5,
+      "viec2": [
+        "Kéo vật rồi thả; đồ thị x – t vẽ ra cùng lúc",
+        "Đồ thị bí ẩn: học sinh chỉnh A, T, φ cho trùng",
+        "Nghe được đồ thị: âm cao thấp theo li độ, cho học sinh nhìn kém"
+      ],
+      "kiem2": [
+        "m = 0,1 kg, k = 10 N/m: T ≈ 0,63 s",
+        "Kéo xa gấp đôi, chu kì không đổi",
+        "Không dùng chuột vẫn kéo và thả được vật"
+      ],
+      "ten2": "từ lò xo thật đến đồ thị"
+    },
+    {
+      "ten": "Bài 4. Cơ chế di truyền phân tử",
+      "phut": 9,
+      "viec": [
+        "5 – 6 nhánh chính, thu và mở được",
+        "Chế độ tự kiểm tra: che chữ các ý nhỏ, bấm để lộ",
+        "Không có ý nào nằm ngoài dàn ý"
+      ],
+      "kiem": [
+        "Mỗi nút đều tìm thấy trong dàn ý của thầy cô",
+        "Chiều đúng: mạch khuôn đọc 3′→5′, mRNA tổng hợp 5′→3′; gene lacI nằm ngoài operon lac",
+        "Thu hết và mở hết, chữ không chồng lên nhau"
+      ],
+      "gd1": 5,
+      "viec2": [
+        "Nút xoá hết nhãn; kéo thẻ về đúng nhánh",
+        "Học sinh ghép từng nucleotide để tạo mRNA, rồi chọn amino acid",
+        "Đổi một nucleotide và thấy protein thay đổi ra sao"
+      ],
+      "kiem2": [
+        "mRNA là 5′-AUG GCU UUU CAG UAA-3′",
+        "Chuỗi amino acid là Met – Ala – Phe – Gln",
+        "Thẻ nào cũng thả được bằng bấm hoặc bàn phím"
+      ],
+      "ten2": "tự ghép từ gene đến protein"
+    },
+    {
+      "ten": "Bài 5. Chiến dịch Điện Biên Phủ",
+      "phut": 9,
+      "viec": [
+        "Tối thiểu 8 mốc, lấy từ bảng đã đối chiếu sách giáo khoa",
+        "Khoảng cách trên trục đúng tỉ lệ thời gian; ba đợt tiến công có dải màu",
+        "Thẻ chi tiết với nút Trước/Sau"
+      ],
+      "kiem": [
+        "Số mốc trên trang bằng số mốc trong bảng",
+        "Tính 13/3/1954 là ngày thứ 1 thì 7/5/1954 là ngày thứ 56",
+        "Các mốc không cách đều nhau"
+      ],
+      "gd1": 5,
+      "viec2": [
+        "Mỗi mốc đổi màu cứ điểm, vẽ mũi tiến công và vùng Pháp còn giữ",
+        "Ảnh tư liệu thật, có ghi nguồn",
+        "Xoá hết tên để học sinh kéo thả; có giọng đọc cho từng mốc"
+      ],
+      "kiem2": [
+        "Quân ta làm chủ Him Lam 13/3, Độc Lập 15/3, Bản Kéo 17/3",
+        "Chiều 7/5, mọi cứ điểm trung tâm đã đổi màu",
+        "Ảnh nào cũng có nguồn; không có ảnh do máy vẽ giả ảnh tư liệu"
+      ],
+      "ten2": "bản đồ chiến dịch theo từng mốc"
+    },
+    {
+      "ten": "Bài 6. Di sản thế giới tại Việt Nam",
+      "phut": 9,
+      "viec": [
+        "Luôn có quần đảo Hoàng Sa và quần đảo Trường Sa của Việt Nam, kèm nhãn",
+        "9 điểm di sản, bấm hiện thông tin, lọc theo loại",
+        "Có chú giải và ghi thời điểm của dữ liệu"
+      ],
+      "kiem": [
+        "Hoàng Sa và Trường Sa có mặt; phóng to rồi thu nhỏ vẫn còn",
+        "Đủ 9 điểm: 6 văn hoá, 2 thiên nhiên, 1 hỗn hợp",
+        "Hội An, Mỹ Sơn thuộc Đà Nẵng; Phong Nha – Kẻ Bàng thuộc Quảng Trị"
+      ],
+      "gd1": 5,
+      "viec2": [
+        "Mỗi di sản một ảnh thật, có tên tác giả và giấy phép",
+        "Xoá hết nhãn, kéo ảnh vào đúng vị trí, sai thì được gợi ý",
+        "Có giọng đọc và cách chơi không cần chuột"
+      ],
+      "kiem2": [
+        "Ngắt mạng, chín ảnh vẫn hiện",
+        "Ảnh đúng di sản: tự mở từng ảnh ra xem",
+        "Hoàng Sa, Trường Sa vẫn có mặt trong lúc chơi"
+      ],
+      "ten2": "di sản qua ảnh thật"
+    },
+    {
+      "ten": "Bài 7. Tìm sáu lỗi",
+      "phut": 7,
+      "viec": [
+        "Tính tay với v₀ = 20 m/s, góc 45°",
+        "Chỉ đổi khối lượng, giữ nguyên mọi thứ khác",
+        "Dừng lại ở đỉnh quỹ đạo",
+        "Đọc kĩ đơn vị, tên trục, lời giải thích"
+      ],
+      "kiem": [
+        "Ghi được ít nhất bốn lỗi"
+      ],
+      "gd1": 5,
+      "ten2": "sửa lỗi",
+      "viec2": [
+        "Viết câu lệnh sửa cho từng lỗi",
+        "Cất chuột, thử dùng trang chỉ bằng phím Tab"
+      ],
+      "kiem2": [
+        "Mỗi lỗi có một câu lệnh yêu cầu sửa",
+        "Lỗi số 1 đã sửa và tính tay lại thấy khớp"
+      ]
+    },
+    {
+      "ten": "Bài 8. Kế hoạch dự án",
+      "phut": 4,
+      "viec": [
+        "Học sinh thường vướng ở đâu?",
+        "Chủ đề nào trong sáu chủ đề hợp nhất?",
+        "Con số hay sự kiện nào phải đúng?"
+      ],
+      "kiem": [
+        "Đã điền phiếu kế hoạch dự án",
+        "Đã chọn đồng nghiệp kiểm chéo"
+      ]
+    },
+    {
+      "ten": "Giải lao",
+      "phut": 10,
+      "viec": [
+        "Thử demo bản đồ 34 tỉnh, thành phố",
+        "Đổi người gõ cho chủ đề tiếp theo"
+      ],
+      "kiem": [
+        "Có mặt đúng giờ"
+      ]
+    }
+  ];
   const $ = id => document.getElementById(id);
   let conLai = 0, ketThuc = 0, hen = null; // conLai tính bằng giây
   const hien = () => {
@@ -206,14 +299,27 @@ footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-siz
   const nhip = () => {
     conLai = (ketThuc - Date.now()) / 1000;
     if (conLai <= 0) { conLai = 0; dung(); $('thongBao').textContent = 'Hết giờ. Mời thầy cô xem lời giải.'; }
-    else $('thongBao').textContent = conLai <= 120 ? 'Sắp hết giờ, chuyển sang tự kiểm tra.' : '';
+    else {
+      const b = BAI[$('chonBai').value];
+      if (b.gd1 && gd === 1 && !daNhac && b.phut * 60 - conLai >= b.gd1 * 60) { daNhac = true; chonGd(2); }
+      $('thongBao').textContent = conLai <= 60 ? 'Sắp hết giờ. Lưu trang và prompt lại.' : daNhac && gd === 2 ? 'Đã tới giai đoạn 2. Khung cơ bản chưa đúng thì cứ sửa tiếp.' : '';
+    }
     hien();
   };
+  // Mỗi bài có hai giai đoạn; trang tự chuyển khi hết số phút gd1
+  let gd = 1, daNhac = false;
+  const chonGd = g => {
+    gd = g; const b = BAI[$('chonBai').value], hai = g === 2 ? '2' : '';
+    $('gd').hidden = !b.gd1;
+    $('gd').querySelectorAll('button').forEach(n => { const m = +n.dataset.g; n.setAttribute('aria-pressed', m === g); if (b.gd1) n.textContent = m === 1 ? 'Giai đoạn 1: khung cơ bản, ' + b.gd1 + ' phút' : 'Giai đoạn 2: ' + b.ten2; });
+    for (const k of ['viec', 'kiem']) $(k).replaceChildren(...b[k + hai].map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  };
+  $('gd').onclick = e => { const n = e.target.closest('button'); if (n) { daNhac = true; chonGd(+n.dataset.g); } };
   const datLai = () => {
     dung();
     const b = BAI[$('chonBai').value];
     conLai = b.phut * 60; $('ten').textContent = b.ten; $('thongBao').textContent = '';
-    for (const k of ['viec', 'kiem']) $(k).replaceChildren(...b[k].map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    daNhac = false; chonGd(1);
     hien();
   };
   $('chonBai').append(...BAI.map((b, i) => new Option(b.ten + ' (' + b.phut + ' phút)', i)));

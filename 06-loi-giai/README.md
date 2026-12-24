@@ -6,19 +6,21 @@
 
 Mỗi bài có một prompt mẫu, một sản phẩm chạy được và ghi chú kiểm định. Sản phẩm của thầy cô không cần giống bản mẫu: cùng một prompt, Claude cho kết quả khác nhau ở mỗi lần chạy. Hãy so bằng phần **Kiểm tra**, không so bằng giao diện.
 
-| Bài | Chủ đề | Sản phẩm mẫu |
-|---|---|---|
-| 0 | Thiết lập | [Cấp số cộng, có logo ở đầu trang](bai-0-cap-so-cong-co-logo.html) |
-| 1 | Thí nghiệm ảo | [Chuẩn độ acid – base](bai-1-chuan-do-axit-bazo.html) |
-| 2 | Mô hình 3D | [Hình chóp và thiết diện](bai-2-hinh-chop-thiet-dien.html) |
-| 3 | Đồ thị động | [Dao động điều hoà](bai-3-do-thi-dao-dong.html) |
-| 4 | Sơ đồ tư duy | [Cơ chế di truyền phân tử](bai-4-so-do-tu-duy-di-truyen.html) |
-| 5 | Dòng thời gian | [Chiến dịch Điện Biên Phủ](bai-5-dong-thoi-gian-dien-bien-phu.html) |
-| 6 | Bản đồ tương tác | [Di sản thế giới tại Việt Nam](bai-6-ban-do-di-san.html) |
-| 7 | Kiểm định | [Ném xiên, bản đã sửa](bai-7-nem-xien-da-sua.html) |
-| 8 | Dự án | [Bài mẫu bên dưới](#bài-8-dự-án-mẫu) |
+| Bài | Chủ đề | Giai đoạn 1: khung cơ bản | Giai đoạn 2: nâng cấp |
+|---|---|---|---|
+| 0 | Thiết lập | [Cấp số cộng, có logo ở đầu trang](bai-0-cap-so-cong-co-logo.html) | [Công cụ chèn logo](../05-bai-tap/mau-thiet-lap/chen-logo.html) |
+| 1 | Thí nghiệm ảo | [Chuẩn độ acid – base](bai-1-chuan-do-axit-bazo.html) | [Phản ứng ở cấp phân tử](bai-1-nang-cap-phan-ung-phan-tu.html) |
+| 2 | Mô hình 3D | [Hình chóp và thiết diện](bai-2-hinh-chop-thiet-dien.html) | [Cắt khối chóp](bai-2-nang-cap-cat-khoi-chop.html) |
+| 3 | Đồ thị động | [Dao động điều hoà](bai-3-do-thi-dao-dong.html) | [Từ lò xo đến đồ thị](bai-3-nang-cap-con-lac-lo-xo.html) |
+| 4 | Sơ đồ tư duy | [Cơ chế di truyền phân tử](bai-4-so-do-tu-duy-di-truyen.html) | [Từ gene đến protein](bai-4-nang-cap-tu-gene-den-protein.html) |
+| 5 | Dòng thời gian | [Chiến dịch Điện Biên Phủ](bai-5-dong-thoi-gian-dien-bien-phu.html) | [Bản đồ chiến dịch theo từng mốc](bai-5-nang-cap-ban-do-dien-bien-phu.html) |
+| 6 | Bản đồ tương tác | [Di sản thế giới tại Việt Nam](bai-6-ban-do-di-san.html) | [Di sản thế giới qua ảnh](bai-6-nang-cap-di-san-co-anh.html) |
+| 7 | Kiểm định | [Ném xiên, bản đã sửa](bai-7-nem-xien-da-sua.html) | [Cách sửa từng lỗi](#bài-7-sáu-lỗi-trong-mô-phỏng-ném-xiên) |
+| 8 | Dự án | [Bài mẫu bên dưới](#bài-8-dự-án-mẫu) | Hai điều nâng cấp thầy cô tự chọn |
 
-Các prompt dưới đây dùng kèm [khối ràng buộc chung](../01-tai-lieu-dao-tao/03-thu-vien-prompt.md#khối-ràng-buộc-chung).
+Prompt giai đoạn 1 dùng kèm [khối ràng buộc chung](../01-tai-lieu-dao-tao/03-thu-vien-prompt.md#khối-ràng-buộc-chung). Prompt giai đoạn 2 gửi tiếp trong cùng cuộc trò chuyện, sau khi khung cơ bản đã đúng, kèm [khối nâng cấp](../01-tai-lieu-dao-tao/03-thu-vien-prompt.md#khối-nâng-cấp).
+
+Sản phẩm mẫu giai đoạn 2 đã qua nhiều vòng sửa. Đừng chờ một prompt ra đủ như vậy: làm từng phần, kiểm từng phần.
 
 ---
 
@@ -37,7 +39,7 @@ Kiểm tra: u₁ = 2, d = 3, n = 10 phải cho u₁₀ = 29, S₁₀ = 155.
 
 Prompt ngắn vì môn, lớp, quy ước và bố cục đã nằm trong project.
 
-**Bước 3.** Tải file HTML, mở [công cụ chèn logo](../05-bai-tap/mau-thiet-lap/chen-logo.html), chọn file và logo, bấm tải về.
+**Bước 3 (giai đoạn 2).** Tải file HTML, mở [công cụ chèn logo](../05-bai-tap/mau-thiet-lap/chen-logo.html), chọn file và logo, bấm tải về.
 
 **Kiểm tra.** Hỏi "Bạn biết gì về lớp tôi dạy?" trong và ngoài project để thấy khác biệt. Ngắt mạng, mở lại file: logo vẫn hiện.
 
@@ -51,6 +53,8 @@ Prompt ngắn vì môn, lớp, quy ước và bố cục đã nằm trong projec
 ---
 
 ## Bài 1. Chuẩn độ acid – base
+
+### Bài 1, giai đoạn 1
 
 ```text
 Tôi dạy Hoá học 11. Hãy tạo thí nghiệm ảo "Chuẩn độ acid – base".
@@ -72,7 +76,32 @@ TỰ KIỂM TRA: HCl 0,100 M có pH đầu 1,00; tại điểm tương đương 
 
 **Câu hỏi suy ngẫm.** Mô phỏng không rèn được việc tráng burette, đuổi bọt khí, đọc mặt khum và phối hợp hai tay khi lắc bình. Vì vậy dùng nó trước buổi thực hành, không dùng thay.
 
+### Bài 1, giai đoạn 2: phân tử phản ứng với nhau
+
+Sản phẩm mẫu: [Phản ứng ở cấp phân tử](bai-1-nang-cap-phan-ung-phan-tu.html).
+
+```text
+Giữ nguyên trang chuẩn độ. Tạo thêm trang "Phản ứng nhìn từ bên trong".
+DỮ LIỆU: 2H2 + O2 -> 2H2O. Mỗi vế có 4 H và 2 O. H2O gấp khúc.
+TƯƠNG TÁC: học sinh kéo phân tử H2, O2 vào bình (tối đa 12 mỗi loại), bấm Chạy.
+Đủ 2 H2 và 1 O2 lại gần nhau thì: liên kết cũ kéo dài rồi đứt, nguyên tử sắp xếp lại, liên kết mới hình thành.
+Có chế độ xem chậm 4 bước, nút Bước trước, Bước sau.
+Bảng đếm từng nguyên tố trước và sau; số phân tử tạo thành; chất dư.
+THỬ THÁCH: cho số phân tử ban đầu, học sinh dự đoán sản phẩm và chất dư rồi mới chạy.
+TỰ KIỂM TRA: 4 H2 và 3 O2 cho 4 H2O, dư 1 O2. Nguyên tử không tự sinh ra hay mất đi.
+GHI RÕ: cơ chế thật gồm nhiều bước; kích thước không đúng tỉ lệ; không tự làm thí nghiệm này.
+```
+
+**Kiểm tra**
+- 4 H₂ và 3 O₂ cho 4 H₂O, dư 1 O₂
+- Số nguyên tử mỗi nguyên tố trước và sau bằng nhau
+- Trang ghi rõ: cơ chế thật có nhiều bước, hình không đúng tỉ lệ
+
+**Lỗi thường gặp:** nguyên tử biến mất giữa chừng; H₂O vẽ thẳng.
+
 ## Bài 2. Hình chóp và thiết diện
+
+### Bài 2, giai đoạn 1
 
 ```text
 Tôi dạy Toán 11. Hãy tạo hình 3D xoay được của hình chóp S.ABCD đáy là hình vuông cạnh a, chiều cao h.
@@ -93,7 +122,30 @@ TỰ KIỂM TRA: a = 4, h = 6, k = 0,5 cho diện tích 4; V = 32; thể tích n
 
 **Câu hỏi suy ngẫm.** Nên yêu cầu học sinh vẽ trước ra giấy rồi mới xoay để đối chiếu. Nếu xoay ngay, các em ít phải hình dung.
 
+### Bài 2, giai đoạn 2: cắt rời khối chóp
+
+Sản phẩm mẫu: [Cắt khối chóp](bai-2-nang-cap-cat-khoi-chop.html).
+
+```text
+Nâng cấp trang hình chóp vừa tạo, giữ quy tắc nét khuất.
+1. Kéo trực tiếp điểm M trên SA để đổi k (vẫn giữ thanh trượt). Nút "Cắt": khối S.MNPQ tách ra và nhấc lên, thấy thiết diện
+   và khối chóp cụt. Nút "Ghép lại". Hai cột so sánh thể tích k³ và 1 − k³.
+2. Nút "Xoá hết nhãn": học sinh kéo thẻ tên đỉnh vào đúng chỗ. M thuộc SA, N thuộc SB, P thuộc SC, Q thuộc SD.
+   Thả sai thì nói lí do, ví dụ "Điểm này nằm trên SB nên là N".
+3. Thử thách: đặt mặt phẳng để hai phần có thể tích bằng nhau, dung sai 0,01. Hỏi dự đoán trước.
+TỰ KIỂM TRA: k = 0,5 cho 1/8; hai phần bằng nhau khi k = 0,794.
+```
+
+**Kiểm tra**
+- k = 0,5: chóp nhỏ chiếm 1/8 thể tích
+- Hai phần bằng nhau khi k ≈ 0,794
+- Thả sai nhãn thì có gợi ý bằng chữ, không chỉ đổi màu
+
+**Lỗi thường gặp:** tỉ số thể tích thành k²; nhãn trôi khỏi đỉnh khi xoay.
+
 ## Bài 3. Dao động điều hoà
+
+### Bài 3, giai đoạn 1
 
 ```text
 Tôi dạy Vật lí 11. Hãy tạo đồ thị động cho x = A cos(ωt + φ), liên hệ với chuyển động tròn đều.
@@ -112,7 +164,29 @@ TỰ KIỂM TRA: A = 5, T = 2, φ = 0: tại t = 0,5 s có x = 0, v ≈ -15,7 cm
 - Chiếu xuống trục đứng trong khi công thức dùng cos, làm lệch pha π/2.
 - Vẽ x, v, a cùng thang đo khiến học sinh so sánh cm với cm/s.
 
+### Bài 3, giai đoạn 2: từ lò xo thật đến đồ thị
+
+Sản phẩm mẫu: [Từ lò xo đến đồ thị](bai-3-nang-cap-con-lac-lo-xo.html).
+
+```text
+Tạo trang nâng cấp "Từ lò xo đến đồ thị", dùng cùng kí hiệu với trang trước.
+1. Con lắc lò xo nằm ngang: học sinh kéo vật rồi thả. m từ 0,1 đến 1 kg, k từ 10 đến 100 N/m, T = 2π√(m/k).
+   Thả không vận tốc đầu nên biên độ bằng độ lệch lúc thả. Đồ thị x – t vẽ ra đồng bộ với vật.
+2. "Đồ thị bí ẩn": cho đồ thị nét đứt, học sinh chỉnh A, T, φ cho trùng. Ba mức khó. Gợi ý từng đại lượng.
+3. "Nghe đồ thị": cao độ theo li độ, thấp nhất ở x = −A, cao nhất ở x = +A. Chỉ phát khi bấm, tối đa 6 giây, có nút dừng.
+TỰ KIỂM TRA: m = 0,1 kg, k = 10 N/m cho T ≈ 0,63 s. Kéo xa gấp đôi, T không đổi.
+```
+
+**Kiểm tra**
+- m = 0,1 kg, k = 10 N/m: T ≈ 0,63 s
+- Kéo xa gấp đôi, chu kì không đổi
+- Không dùng chuột vẫn kéo và thả được vật
+
+**Lỗi thường gặp:** kéo xa thì chu kì đổi theo; âm thanh tự phát.
+
 ## Bài 4. Cơ chế di truyền phân tử
+
+### Bài 4, giai đoạn 1
 
 ```text
 Hãy tạo sơ đồ tư duy tương tác "Cơ chế di truyền ở cấp độ phân tử" cho Sinh học 12.
@@ -139,7 +213,31 @@ DÀN Ý:
 
 **Câu hỏi suy ngẫm.** Tự dựng sơ đồ thường có lợi hơn chỉ đọc. Gợi ý: cho nhóm tự vẽ ra giấy trước, rồi dùng bản này để đối chiếu và tự kiểm tra ở nhà.
 
+### Bài 4, giai đoạn 2: tự ghép từ gene đến protein
+
+Sản phẩm mẫu: [Từ gene đến protein](bai-4-nang-cap-tu-gene-den-protein.html).
+
+```text
+Nâng cấp sơ đồ tư duy vừa tạo.
+1. Nút "Xoá hết nhãn": các ý nhỏ thành thẻ xáo trộn, học sinh kéo về đúng nhánh.
+2. "Tự phiên mã, dịch mã". Mạch khuôn DNA 3'-TAC CGA AAA GTC ATT-5'. Học sinh ghép từng nucleotide để được mRNA
+   5'-AUG GCU UUU CAG UAA-3', rồi chọn amino acid cho từng codon: AUG Met, GCU Ala, UUU Phe, CAG Gln, UAA kết thúc.
+   Thả sai thì nhắc nguyên tắc bổ sung. Luôn ghi 5' và 3'.
+3. "Đột biến": chỉ ba trường hợp. GCU thành GCC vẫn là Ala; UUU thành UCU là Ser; CAG thành UAG là kết thúc sớm.
+   Hỏi dự đoán trước khi hiện kết quả.
+Không thêm codon hay amino acid nào ngoài danh sách này.
+```
+
+**Kiểm tra**
+- mRNA là 5′-AUG GCU UUU CAG UAA-3′
+- Chuỗi amino acid là Met – Ala – Phe – Gln
+- Thẻ nào cũng thả được bằng bấm hoặc bàn phím
+
+**Lỗi thường gặp:** đảo chiều mRNA; thêm amino acid cho UAA.
+
 ## Bài 5. Chiến dịch Điện Biên Phủ
+
+### Bài 5, giai đoạn 1
 
 ```text
 Hãy tạo dòng thời gian tương tác "Chiến dịch Điện Biên Phủ 1954" cho Lịch sử 12.
@@ -169,7 +267,34 @@ BẢNG:
 - Các mốc cách đều nhau. Học sinh mất cảm nhận về thời gian chuẩn bị dài và ba đợt dồn dập.
 - Claude thêm số liệu thương vong hoặc quân số không có trong bảng. Mỗi con số như vậy đều phải tra nguồn.
 
+### Bài 5, giai đoạn 2: bản đồ chiến dịch theo từng mốc
+
+Sản phẩm mẫu: [Bản đồ chiến dịch theo từng mốc](bai-5-nang-cap-ban-do-dien-bien-phu.html).
+
+```text
+Nâng cấp dòng thời gian thành bản đồ chiến dịch Điện Biên Phủ theo từng mốc, vẽ bằng SVG.
+Đặt vị trí tương đối theo ảnh bản đồ tôi đính kèm. Ghi trên trang: "Sơ đồ, vị trí gần đúng".
+Mỗi mốc: cứ điểm đổi chủ thì đổi màu, có mũi tên tiến công kèm tên đơn vị, vùng quân Pháp còn giữ co lại dần.
+CHỈ dùng bảng dưới đây. Thiếu gì thì hỏi tôi, không tự điền.
+BẢNG (mốc | cứ điểm quân ta làm chủ | đơn vị):
+13/3 | Him Lam | Đại đoàn 312
+15/3 | Độc Lập | ...
+17/3 | Bản Kéo | ...
+[thầy cô điền tiếp từ sách giáo khoa và nguồn chính thức]
+TƯƠNG TÁC: nút Phát, Mốc trước, Mốc sau; nút "Xoá hết tên" để học sinh kéo tên cứ điểm vào chỗ; nút Nghe đọc nội dung mốc.
+ẢNH TƯ LIỆU: để src="ANH_ten", có dòng nguồn dưới ảnh. Không tự vẽ hay tạo ảnh thay ảnh tư liệu.
+```
+
+**Kiểm tra**
+- Quân ta làm chủ Him Lam 13/3, Độc Lập 15/3, Bản Kéo 17/3
+- Chiều 7/5, mọi cứ điểm trung tâm đã đổi màu
+- Ảnh nào cũng có nguồn; không có ảnh do máy vẽ giả ảnh tư liệu
+
+**Lỗi thường gặp:** tên cứ điểm Pháp và Việt lẫn nhau; ảnh giả tư liệu.
+
 ## Bài 6. Di sản thế giới tại Việt Nam
+
+### Bài 6, giai đoạn 1
 
 ```text
 Hãy tạo bản đồ tương tác "Di sản thế giới tại Việt Nam" cho Địa lí 12, vẽ bằng SVG.
@@ -189,6 +314,27 @@ Chân trang ghi thời điểm của dữ liệu.
 - Cố tải bản đồ nền từ Internet nên khung bản đồ trắng trơn.
 
 **Câu hỏi suy ngẫm.** Tra danh sách tại [trang của UNESCO](https://whc.unesco.org/en/statesparties/vn) trước khi dạy, và luôn ghi "tính đến tháng…" trên bản đồ.
+
+### Bài 6, giai đoạn 2: di sản qua ảnh thật
+
+Sản phẩm mẫu: [Di sản thế giới qua ảnh](bai-6-nang-cap-di-san-co-anh.html).
+
+```text
+Nâng cấp bản đồ di sản vừa tạo. Giữ nguyên quần đảo Hoàng Sa, quần đảo Trường Sa và chữ "Biển Đông" trong mọi chế độ.
+1. Mỗi di sản một ảnh, để src="ANH_hue", "ANH_ha-long", "ANH_hoi-an"... Dưới ảnh có tên tác giả và giấy phép (tôi sẽ điền).
+   Bấm vào di sản thì mở ảnh lớn cùng thông tin.
+2. Nút "Xoá hết nhãn": chín ảnh xáo trộn trong khay, học sinh kéo từng ảnh vào đúng chấm trên bản đồ.
+   Sai lần đầu: gợi ý theo vùng miền. Sai lần hai: gợi ý đặc điểm. Có nút xem đáp án.
+3. Hội An và Mỹ Sơn rất gần nhau: tách hai ô thả ra xa và nối bằng nét dẫn.
+Lúc chơi, chữ thay thế của ảnh tả cảnh, không nêu tên di sản.
+```
+
+**Kiểm tra**
+- Ngắt mạng, chín ảnh vẫn hiện
+- Ảnh đúng di sản: tự mở từng ảnh ra xem
+- Hoàng Sa, Trường Sa vẫn có mặt trong lúc chơi
+
+**Lỗi thường gặp:** dán đường dẫn ảnh từ web nên ảnh vỡ; quên ghi nguồn.
 
 ## Bài 7. Sáu lỗi trong mô phỏng ném xiên
 

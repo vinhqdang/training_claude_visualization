@@ -31,9 +31,21 @@ description: Tạo học liệu HTML tương tác theo chuẩn của trường T
 - Bản đồ Việt Nam luôn có quần đảo Hoàng Sa, quần đảo Trường Sa và ghi "Biển Đông".
 - Chân trang: "Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp."
 
+## Hai giai đoạn
+
+- Giai đoạn 1: khung cơ bản, nội dung đúng, chạy được. Dừng lại cho giáo viên kiểm tra.
+- Giai đoạn 2, chỉ khi giáo viên đồng ý: xoá nhãn và kéo thả, ảnh thật (để `src="ANH_ten"`, có tác giả và giấy phép), thử thách, giọng đọc.
+
+## Mọi học sinh đều dùng được
+
+- Làm được mọi việc bằng bàn phím; thao tác kéo có cách thay bằng bấm.
+- Hình có lời tả; đúng, sai báo bằng chữ, không chỉ bằng màu.
+- Có nút Nghe tiếng Việt và dòng báo khi máy không có giọng; chuyển động có nút tạm dừng.
+
 ## Tự kiểm tra
 
 - [ ] Kết quả tính tay khớp với trang
 - [ ] Các thanh trượt ở giá trị nhỏ nhất, lớn nhất không gây lỗi
 - [ ] Không có họ tên hay dữ liệu cá nhân của học sinh
 - [ ] Logo đúng bản gốc
+- [ ] Đi hết trang chỉ bằng phím Tab và Enter

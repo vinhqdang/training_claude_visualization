@@ -42,3 +42,10 @@ Nếu kho trên đã có đúng thứ cần dùng thì nên dùng luôn. Tự l�
 
 - Ranh giới hành chính: [Natural Earth](https://www.naturalearthdata.com/) 1:10m (phạm vi công cộng), gộp từ 63 thành 34 đơn vị và giản lược để minh hoạ.
 - [three.js](https://threejs.org/) r160, giấy phép MIT.
+
+## Tiếp cận và ảnh tư liệu
+
+- W3C. [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/).
+- MDN. [SpeechSynthesis](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis): giọng đọc của trình duyệt.
+- [Nguồn và giấy phép của 18 ảnh](../hinh/tu-lieu/NGUON-ANH.html) dùng trong các sản phẩm giai đoạn 2.
+- Diễn biến chiến dịch Điện Biên Phủ: [Báo Nhân Dân, chuyên trang Điện Biên Phủ](https://dienbienphu.nhandan.vn/).

@@ -120,6 +120,16 @@ Khi muốn thử hướng khác, hãy gửi tin nhắn mới và xin một artif
 
 Điều khoản của Claude yêu cầu người dùng **từ 18 tuổi**. Học sinh dùng *sản phẩm* thầy cô làm ra và không cần lập tài khoản.
 
+### Để học sinh khuyết tật cùng học
+
+Ba phép thử, mất chưa tới hai phút:
+
+1. **Cất chuột.** Bấm Tab đi hết trang. Chỗ nào không tới được thì học sinh không dùng chuột cũng không tới được.
+2. **Phóng 200%.** Chữ có chồng hay mất không?
+3. **Nhắm mắt nghe.** Bấm nút Nghe. Chỉ nghe thôi có làm được nhiệm vụ không?
+
+Chi tiết ở [bài đọc 07](../02-tai-lieu-doc/07-hoc-lieu-cho-hoc-sinh-khuyet-tat.md) và [phần C của phiếu kiểm định](04-phieu-kiem-dinh.md).
+
 ## 8. Năm điều cần nhớ
 
 1. Học liệu phục vụ một mục tiêu dạy học cụ thể. Không có mục tiêu thì chưa cần mô phỏng.

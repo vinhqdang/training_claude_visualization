@@ -98,6 +98,8 @@ Artifact chặn ảnh lấy từ trang web khác, nên dán đường dẫn logo
 | **C. Đặt logo trong skill hoặc project** | Để logo trong thư mục `resources` của skill, quy trình ghi rõ vị trí và kích thước | Trường làm nhiều học liệu |
 | **D. Design system** | Trong chat, gửi logo, màu, phông và nhờ Claude tạo design system; quản lí ở Settings > Capabilities | Gói trả phí, làm slide và thiết kế |
 
+Ảnh tư liệu làm tương tự: dặn Claude đặt `src="ANH_hue"`, `src="ANH_hoi-an"`…, tải file về rồi mở [công cụ chèn ảnh](../05-bai-tap/mau-thiet-lap/chen-anh.html). Nhớ ghi tác giả và giấy phép dưới mỗi ảnh.
+
 **Chuẩn bị logo:** ưu tiên SVG; nếu là ảnh thì PNG nền trong suốt, cao 200 – 300 px, dưới 100 KB. Ảnh lớn làm tốn hạn mức vì phải chuyển thành chữ.
 
 **Luôn kiểm tra:**

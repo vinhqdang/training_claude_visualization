@@ -3,92 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mô phỏng và trực quan hoá kiến thức với Claude Artifacts</title>
+<title>Tập huấn: mô phỏng và trực quan hoá kiến thức</title>
 <style>
-:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
-header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
-header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
-header p{margin:6px 0 0;color:#d5e6e4}
-main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
-.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
-.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
-.nen2{background:var(--nen2);border:0}
-h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
-label{display:block;margin:10px 0 2px;font-weight:600}
-label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
-select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
-button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
-button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
-.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-canvas,svg{display:block;width:100%}
-.cuon{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
-.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
-details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
-.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
-article img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--vien)}article h2{margin:14px 0 6px}article p{margin:8px 0}article span{color:var(--mo);font-size:14px}
-a{color:var(--xanh);font-weight:600}
+body{margin:0;color:#14302f;font:17px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+header,main,footer{padding-inline:max(18px,calc((100vw - 1240px)/2))}
+header{background:#0f3d3e;color:#fff;padding-block:34px 30px}
+h1{font-size:clamp(28px,4.4vw,50px);line-height:1.1;margin:0;max-width:18ch;text-wrap:balance}header p{margin:12px 0 0;font-size:1.1rem;color:#d5e6e4;max-width:52ch}
+.luu{background:#f2b705;color:#14302f;margin:0;padding:12px max(18px,calc((100vw - 1240px)/2))}
+main{padding-block:38px 20px}
+.luoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 30px}@media(max-width:980px){.luoi{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.luoi{grid-template-columns:minmax(0,1fr)}}
+.anh{display:block;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #c9d8d6}.anh img{display:block;width:100%;height:auto;transition:transform .3s}.anh:hover img{transform:scale(1.03)}
+h2{margin:14px 0 0;font-size:1.45rem;line-height:1.2}article p{margin:2px 0 8px;color:#4c6664}
+a{color:#0b5a6b}ul{list-style:none;margin:0;padding:0}li a{display:block;padding:9px 0;min-height:44px;text-decoration:none;border-bottom:1px solid #dbe6e4}li a:hover{text-decoration:underline}
+summary{cursor:pointer;padding:10px 0;min-height:44px}
+.them{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:54px;padding-top:30px;border-top:3px solid #0f3d3e}@media(max-width:800px){.them{grid-template-columns:minmax(0,1fr)}}
+.them h2{margin:0 0 6px;font-size:1.25rem}
+:focus-visible{outline:3px solid #d9480f;outline-offset:3px}footer{color:#4c6664;font-size:15px;padding-block:20px 34px}
+@media(prefers-reduced-motion:reduce){.anh img{transition:none}}
 </style>
 </head>
 <body>
-<header><h1>Mô phỏng và trực quan hoá kiến thức với Claude Artifacts</h1><p>Tập huấn giáo viên THPT, 3 giờ, sáu chủ đề. Bấm vào ảnh để mở demo.</p></header>
+<header><h1>Làm bài giảng học sinh chạm vào được</h1><p>Tập huấn 3 giờ cho giáo viên THPT. Bấm vào ảnh để dùng thử sản phẩm thầy cô sẽ tự làm.</p></header>
+<p class="luu"><strong>Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác.</strong> Hãy đối chiếu với sách giáo khoa trước khi dùng trên lớp.</p>
 <main>
-  <section class="khung nen2"><p style="margin:0"><strong>Lưu ý: Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác.</strong> Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.</p></section>
-  <div class="luoi">
-  <article class="khung">
-    <a href="04-demo/01-vat-li-con-lac-don.html"><img src="hinh/demo-1.jpg" alt="Ảnh chụp demo Con lắc đơn, đo g" width="640" height="400"></a>
-    <h2>1. Thí nghiệm ảo</h2>
-    <p><a href="04-demo/01-vat-li-con-lac-don.html">Demo: Con lắc đơn, đo g</a><br><span>Vật lí 11</span></p>
-    <p><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-1-thí-nghiệm-ảo-chuẩn-độ-acid--base">Bài tập 1: Chuẩn độ acid – base</a><br><span>Hoá học 11</span></p>
-  </article>
-  <article class="khung">
-    <a href="04-demo/02-hoa-hoc-phan-tu-3d.html"><img src="hinh/demo-2.jpg" alt="Ảnh chụp demo Hình dạng phân tử" width="640" height="400"></a>
-    <h2>2. Mô hình 3D</h2>
-    <p><a href="04-demo/02-hoa-hoc-phan-tu-3d.html">Demo: Hình dạng phân tử</a><br><span>Hoá học 10</span></p>
-    <p><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-2-mô-hình-3d-hình-chóp-và-thiết-diện">Bài tập 2: Hình chóp và thiết diện</a><br><span>Toán 11</span></p>
-  </article>
-  <article class="khung">
-    <a href="04-demo/03-toan-khao-sat-ham-so.html"><img src="hinh/demo-3.jpg" alt="Ảnh chụp demo Hàm số bậc ba" width="640" height="400"></a>
-    <h2>3. Đồ thị động</h2>
-    <p><a href="04-demo/03-toan-khao-sat-ham-so.html">Demo: Hàm số bậc ba</a><br><span>Toán 12</span></p>
-    <p><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-3-đồ-thị-động-dao-động-điều-hoà">Bài tập 3: Dao động điều hoà</a><br><span>Vật lí 11</span></p>
-  </article>
-  <article class="khung">
-    <a href="04-demo/04-ngu-van-so-do-tu-duy.html"><img src="hinh/demo-4.jpg" alt="Ảnh chụp demo Chí Phèo" width="640" height="400"></a>
-    <h2>4. Sơ đồ tư duy</h2>
-    <p><a href="04-demo/04-ngu-van-so-do-tu-duy.html">Demo: Truyện ngắn Chí Phèo</a><br><span>Ngữ văn 11</span></p>
-    <p><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-4-sơ-đồ-tư-duy-cơ-chế-di-truyền-phân-tử">Bài tập 4: Cơ chế di truyền phân tử</a><br><span>Sinh học 12</span></p>
-  </article>
-  <article class="khung">
-    <a href="04-demo/05-lich-su-dong-thoi-gian.html"><img src="hinh/demo-5.jpg" alt="Ảnh chụp demo Việt Nam 1945 – 1975" width="640" height="400"></a>
-    <h2>5. Dòng thời gian</h2>
-    <p><a href="04-demo/05-lich-su-dong-thoi-gian.html">Demo: Việt Nam 1945 – 1975</a><br><span>Lịch sử 12</span></p>
-    <p><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-5-dòng-thời-gian-chiến-dịch-điện-biên-phủ">Bài tập 5: Chiến dịch Điện Biên Phủ</a><br><span>Lịch sử 12</span></p>
-  </article>
-  <article class="khung">
-    <a href="04-demo/06-dia-li-ban-do-34-tinh.html"><img src="hinh/demo-6.jpg" alt="Ảnh chụp demo 34 tỉnh, thành phố" width="640" height="400"></a>
-    <h2>6. Bản đồ tương tác</h2>
-    <p><a href="04-demo/06-dia-li-ban-do-34-tinh.html">Demo: 34 tỉnh, thành phố</a><br><span>Địa lí 12</span></p>
-    <p><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-6-bản-đồ-tương-tác-di-sản-thế-giới-tại-việt-nam">Bài tập 6: Di sản thế giới tại Việt Nam</a><br><span>Địa lí 12</span></p>
-  </article>
-  </div>
-  <section class="khung"><h2>Bài 0. Thiết lập và logo trường</h2>
-    <p><a href="05-bai-tap/mau-thiet-lap/chen-logo.html">Công cụ chèn logo vào học liệu</a> · <a href="05-bai-tap/mau-thiet-lap/hoc-lieu-truong.zip">Skill mẫu (zip)</a></p></section>
-  <section class="khung nen2"><h2>Bài 7. Tìm sáu lỗi</h2>
-    <p><a href="05-bai-tap/bai-7-nem-xien-co-loi.html">Mở mô phỏng ném xiên</a>. Trang này cố ý chứa lỗi khoa học, không dùng để dạy kiến thức.</p></section>
-  <section class="khung"><h2>Tài liệu</h2>
-    <p><a href="01-tai-lieu-dao-tao/dem-gio-thuc-hanh.html">Trang đếm giờ thực hành</a> · <a href="03-slides/tap-huan-claude-artifacts.pdf">Slide (PDF)</a> · <a href="ban-in/so-tay-hoc-vien.docx">Sổ tay học viên (Word)</a> · <a href="ban-in/lam-quen-va-thiet-lap-claude.docx">Làm quen và thiết lập Claude (Word)</a> · <a href="ban-in/thu-vien-prompt.docx">Thư viện prompt (Word)</a> · <a href="ban-in/bai-tap.docx">Bài tập (Word)</a> · <a href="ban-in/cac-phieu.docx">Các phiếu để in (Word)</a></p></section>
-  <details><summary>Lời giải (chỉ mở sau khi hết giờ thực hành)</summary><ul><li><a href="06-loi-giai/bai-0-cap-so-cong-co-logo.html">Lời giải bài 0: Cấp số cộng, có logo</a></li><li><a href="06-loi-giai/bai-1-chuan-do-axit-bazo.html">Lời giải bài 1: Chuẩn độ acid – base</a></li><li><a href="06-loi-giai/bai-2-hinh-chop-thiet-dien.html">Lời giải bài 2: Hình chóp và thiết diện</a></li><li><a href="06-loi-giai/bai-3-do-thi-dao-dong.html">Lời giải bài 3: Dao động điều hoà</a></li><li><a href="06-loi-giai/bai-4-so-do-tu-duy-di-truyen.html">Lời giải bài 4: Cơ chế di truyền phân tử</a></li><li><a href="06-loi-giai/bai-5-dong-thoi-gian-dien-bien-phu.html">Lời giải bài 5: Chiến dịch Điện Biên Phủ</a></li><li><a href="06-loi-giai/bai-6-ban-do-di-san.html">Lời giải bài 6: Di sản thế giới tại Việt Nam</a></li><li><a href="06-loi-giai/bai-7-nem-xien-da-sua.html">Lời giải bài 7: Bản đã sửa</a></li></ul></details>
+<div class="luoi">
+<article><a class="anh" href="06-loi-giai/bai-1-nang-cap-phan-ung-phan-tu.html"><img src="hinh/gd2-1.jpg" width="1200" height="750" alt="Phản ứng ở cấp phân tử"></a>
+<h2>Thí nghiệm ảo</h2><p>Hoá học 11</p>
+<ul><li><a href="04-demo/01-vat-li-con-lac-don.html"><b>Demo</b> Con lắc đơn</a></li><li><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-1-thí-nghiệm-ảo-chuẩn-độ-acid--base"><b>Đề bài 1</b> hai giai đoạn</a></li></ul>
+<details><summary>Lời giải, mở sau giờ thực hành</summary><ul><li><a href="06-loi-giai/bai-1-chuan-do-axit-bazo.html"><b>Giai đoạn 1</b> khung cơ bản</a></li><li><a href="06-loi-giai/bai-1-nang-cap-phan-ung-phan-tu.html"><b>Giai đoạn 2</b> Phản ứng ở cấp phân tử</a></li></ul></details></article>
+<article><a class="anh" href="06-loi-giai/bai-2-nang-cap-cat-khoi-chop.html"><img src="hinh/gd2-2.jpg" width="1200" height="750" alt="Cắt khối chóp"></a>
+<h2>Mô hình 3D</h2><p>Toán 11</p>
+<ul><li><a href="04-demo/02-hoa-hoc-phan-tu-3d.html"><b>Demo</b> Hình dạng phân tử</a></li><li><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-2-mô-hình-3d-hình-chóp-và-thiết-diện"><b>Đề bài 2</b> hai giai đoạn</a></li></ul>
+<details><summary>Lời giải, mở sau giờ thực hành</summary><ul><li><a href="06-loi-giai/bai-2-hinh-chop-thiet-dien.html"><b>Giai đoạn 1</b> khung cơ bản</a></li><li><a href="06-loi-giai/bai-2-nang-cap-cat-khoi-chop.html"><b>Giai đoạn 2</b> Cắt khối chóp</a></li></ul></details></article>
+<article><a class="anh" href="06-loi-giai/bai-3-nang-cap-con-lac-lo-xo.html"><img src="hinh/gd2-3.jpg" width="1200" height="750" alt="Từ lò xo đến đồ thị" loading="lazy"></a>
+<h2>Đồ thị động</h2><p>Vật lí 11</p>
+<ul><li><a href="04-demo/03-toan-khao-sat-ham-so.html"><b>Demo</b> Hàm số bậc ba</a></li><li><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-3-đồ-thị-động-dao-động-điều-hoà"><b>Đề bài 3</b> hai giai đoạn</a></li></ul>
+<details><summary>Lời giải, mở sau giờ thực hành</summary><ul><li><a href="06-loi-giai/bai-3-do-thi-dao-dong.html"><b>Giai đoạn 1</b> khung cơ bản</a></li><li><a href="06-loi-giai/bai-3-nang-cap-con-lac-lo-xo.html"><b>Giai đoạn 2</b> Từ lò xo đến đồ thị</a></li></ul></details></article>
+<article><a class="anh" href="06-loi-giai/bai-4-nang-cap-tu-gene-den-protein.html"><img src="hinh/gd2-4.jpg" width="1200" height="750" alt="Từ gene đến protein" loading="lazy"></a>
+<h2>Sơ đồ tư duy</h2><p>Sinh học 12</p>
+<ul><li><a href="04-demo/04-ngu-van-so-do-tu-duy.html"><b>Demo</b> Truyện ngắn Chí Phèo</a></li><li><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-4-sơ-đồ-tư-duy-cơ-chế-di-truyền-phân-tử"><b>Đề bài 4</b> hai giai đoạn</a></li></ul>
+<details><summary>Lời giải, mở sau giờ thực hành</summary><ul><li><a href="06-loi-giai/bai-4-so-do-tu-duy-di-truyen.html"><b>Giai đoạn 1</b> khung cơ bản</a></li><li><a href="06-loi-giai/bai-4-nang-cap-tu-gene-den-protein.html"><b>Giai đoạn 2</b> Từ gene đến protein</a></li></ul></details></article>
+<article><a class="anh" href="06-loi-giai/bai-5-nang-cap-ban-do-dien-bien-phu.html"><img src="hinh/gd2-5.jpg" width="1200" height="750" alt="Bản đồ chiến dịch theo từng mốc" loading="lazy"></a>
+<h2>Dòng thời gian</h2><p>Lịch sử 12</p>
+<ul><li><a href="04-demo/05b-lich-su-dong-thoi-gian-co-anh.html"><b>Demo</b> Việt Nam 1945 – 1975, có ảnh</a></li><li><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-5-dòng-thời-gian-chiến-dịch-điện-biên-phủ"><b>Đề bài 5</b> hai giai đoạn</a></li></ul>
+<details><summary>Lời giải, mở sau giờ thực hành</summary><ul><li><a href="06-loi-giai/bai-5-dong-thoi-gian-dien-bien-phu.html"><b>Giai đoạn 1</b> khung cơ bản</a></li><li><a href="06-loi-giai/bai-5-nang-cap-ban-do-dien-bien-phu.html"><b>Giai đoạn 2</b> Bản đồ chiến dịch theo từng mốc</a></li></ul></details></article>
+<article><a class="anh" href="06-loi-giai/bai-6-nang-cap-di-san-co-anh.html"><img src="hinh/gd2-6.jpg" width="1200" height="750" alt="Di sản thế giới qua ảnh" loading="lazy"></a>
+<h2>Bản đồ tương tác</h2><p>Địa lí 12</p>
+<ul><li><a href="04-demo/06-dia-li-ban-do-34-tinh.html"><b>Demo</b> 34 tỉnh, thành phố</a></li><li><a href="https://github.com/vinhqdang/training_claude_visualization/blob/main/05-bai-tap/README.md#bài-6-bản-đồ-tương-tác-di-sản-thế-giới-tại-việt-nam"><b>Đề bài 6</b> hai giai đoạn</a></li></ul>
+<details><summary>Lời giải, mở sau giờ thực hành</summary><ul><li><a href="06-loi-giai/bai-6-ban-do-di-san.html"><b>Giai đoạn 1</b> khung cơ bản</a></li><li><a href="06-loi-giai/bai-6-nang-cap-di-san-co-anh.html"><b>Giai đoạn 2</b> Di sản thế giới qua ảnh</a></li></ul></details></article>
+</div>
+<div class="them">
+<section><h2>Trong buổi</h2><ul><li><a href="03-slides/tap-huan-claude-artifacts.pdf">Slide (PDF)</a></li><li><a href="01-tai-lieu-dao-tao/dem-gio-thuc-hanh.html">Đếm giờ thực hành</a></li><li><a href="05-bai-tap/bai-7-nem-xien-co-loi.html">Bài 7: tìm sáu lỗi (cố ý sai, đừng dùng để dạy)</a></li></ul></section>
+<section><h2>Công cụ</h2><ul><li><a href="05-bai-tap/mau-thiet-lap/chen-logo.html">Chèn logo trường</a></li><li><a href="05-bai-tap/mau-thiet-lap/chen-anh.html">Chèn ảnh thật vào học liệu</a></li><li><a href="05-bai-tap/mau-thiet-lap/hoc-lieu-truong.zip">Skill mẫu (zip)</a></li><li><a href="hinh/tu-lieu/NGUON-ANH.html">18 ảnh có ghi nguồn</a></li></ul></section>
+<section><h2>Bản Word để in</h2><ul><li><a href="ban-in/bai-tap.docx">Bài tập</a></li><li><a href="ban-in/so-tay-hoc-vien.docx">Sổ tay học viên</a></li><li><a href="ban-in/thu-vien-prompt.docx">Thư viện prompt</a></li><li><a href="ban-in/lam-quen-va-thiet-lap-claude.docx">Làm quen và thiết lập Claude</a></li><li><a href="ban-in/cac-phieu.docx">Các phiếu</a></li></ul></section>
+</div>
+<details style="margin-top:26px"><summary>Lời giải bài 0, bài 7 và bản cơ bản của dòng thời gian</summary><ul><li><a href="06-loi-giai/bai-0-cap-so-cong-co-logo.html">Bài 0: cấp số cộng, có logo</a></li><li><a href="06-loi-giai/bai-7-nem-xien-da-sua.html">Bài 7: ném xiên đã sửa</a></li><li><a href="04-demo/05-lich-su-dong-thoi-gian.html">Demo Việt Nam 1945 – 1975, bản cơ bản</a></li></ul></details>
 </main>
-<footer><strong>Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác.</strong> Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.</footer>
+<footer>Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức.</footer>
 </body>
 </html>

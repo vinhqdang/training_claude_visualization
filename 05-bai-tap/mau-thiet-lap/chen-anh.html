@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chèn ảnh vào học liệu</title>
+<style>
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:#14302f;font:17px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:#0f3d3e;color:#fff;padding:22px max(18px,calc((100vw - 1100px)/2))}
+h1{margin:0;font-size:clamp(25px,3.4vw,36px);line-height:1.15}header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1100px;margin:auto;padding:26px 18px 40px;display:grid;gap:26px}
+.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}@media(max-width:720px){.hai{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:700;display:block}input[type=file]{width:100%;min-height:48px;font:inherit;margin-top:6px}
+#ds{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:18px}
+#ds img,#ds .trong{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;display:grid;place-items:center;background:#eef4f3;color:#4c6664}
+#ds b{display:block;margin:8px 0 4px;overflow-wrap:anywhere}
+select{width:100%;min-height:44px;font:inherit;border:1px solid #6f8b88;border-radius:8px;background:#fff;color:inherit;padding:6px}
+button{min-height:48px;padding:8px 22px;font:inherit;font-weight:700;border:0;border-radius:8px;background:#0f3d3e;color:#fff;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+code{background:#eef4f3;padding:1px 6px;border-radius:4px}
+#tt{font-weight:600;margin:0}footer{max-width:1100px;margin:auto;padding:0 18px 30px;color:#4c6664;font-size:15px}
+</style>
+</head>
+<body>
+<header><h1>Chèn ảnh vào học liệu</h1><p>Ảnh nằm luôn trong file HTML, mất mạng vẫn hiện. Mọi bước chạy trên máy của thầy cô, không gửi gì lên mạng.</p></header>
+<main>
+<div class="hai">
+<div><label for="f">1. File HTML có chỗ chờ ảnh</label><input type="file" id="f" accept=".html,.htm"></div>
+<div><label for="a">2. Các ảnh (chọn nhiều ảnh một lúc)</label><input type="file" id="a" accept="image/png,image/jpeg,image/webp" multiple></div>
+</div>
+<p id="tt" role="status">Chọn file HTML trước.</p>
+<ul id="ds"></ul>
+<div><button id="tai" disabled>3. Tải file đã có ảnh</button></div>
+<details><summary><b>Chỗ chờ ảnh là gì?</b></summary><p>Khi nhờ Claude làm trang, dặn: "Chỗ nào cần ảnh thì để <code>ANH_ten</code>, ví dụ <code>ANH_hue</code>, làm địa chỉ ảnh". Đặt tên file ảnh trùng phần sau, ví dụ <code>hue.jpg</code>, thì công cụ tự ghép. Tên khác thì thầy cô chọn trong danh sách.</p><p>Ảnh lớn được thu nhỏ còn 1200 px. Nhớ ghi tác giả và giấy phép của từng ảnh trên trang.</p></details>
+</main>
+<footer><strong>Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác.</strong> Chỉ dùng ảnh mà thầy cô có quyền sử dụng.</footer>
+<script>
+const RONG_TOI_DA = 1200;               // px
+const $ = i => document.getElementById(i);
+let html = '', ten = '', cho = [], anh = {}, ghep = {};
+const goc = s => s.replace(/^(di-san|dbp|su)-/i, '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '');
+function doc(tep) {
+  return new Promise((ok, loi) => {
+    const u = URL.createObjectURL(tep), i = new Image();
+    i.onload = () => {
+      const t = Math.min(1, RONG_TOI_DA / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(i.naturalWidth * t); c.height = Math.round(i.naturalHeight * t);
+      const g = c.getContext('2d'), png = tep.type === 'image/png';
+      g.drawImage(i, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      ok(c.toDataURL(png ? 'image/png' : 'image/jpeg', .82));
+    };
+    i.onerror = () => { URL.revokeObjectURL(u); loi(); }; i.src = u;
+  });
+}
+function ve() {
+  const ds = $('ds'); ds.textContent = '';
+  cho.forEach(c => {
+    if (!ghep[c]) ghep[c] = Object.keys(anh).find(a => goc(a.replace(/\.\w+$/, '')) === goc(c.slice(4))) || '';
+    const li = document.createElement('li'), co = anh[ghep[c]];
+    const h = document.createElement(co ? 'img' : 'span');
+    if (co) { h.src = co; h.alt = 'Ảnh ' + ghep[c]; } else { h.className = 'trong'; h.textContent = 'Chưa có ảnh'; }
+    const b = document.createElement('b'); b.textContent = c;
+    const s = document.createElement('select'); s.setAttribute('aria-label', 'Ảnh cho ' + c); s.dataset.cho = c;
+    s.add(new Option('Chọn ảnh', '')); Object.keys(anh).forEach(a => s.add(new Option(a, a))); s.value = ghep[c];
+    s.onchange = () => { ghep[c] = s.value; ve(); document.querySelector('[data-cho="' + c + '"]').focus(); };
+    li.append(h, b, s); ds.append(li);
+  });
+  const n = cho.filter(c => anh[ghep[c]]).length;
+  $('tai').disabled = !n;
+  $('tt').textContent = !html ? 'Chọn file HTML trước.' : !cho.length ? 'File này không có chỗ chờ nào dạng ANH_ten. Xem hướng dẫn bên dưới.' : 'Đã ghép ' + n + '/' + cho.length + ' chỗ chờ.';
+}
+$('f').onchange = async e => {
+  const t = e.target.files[0]; if (!t) return;
+  html = await t.text(); ten = t.name; ghep = {};
+  cho = [...new Set(html.match(/ANH_[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*/g) || [])]; ve();
+};
+$('a').onchange = async e => {
+  const hong = [];
+  for (const t of e.target.files) { try { anh[t.name] = await doc(t); } catch (x) { hong.push(t.name); } }
+  ve(); if (hong.length) $('tt').textContent += ' Không đọc được: ' + hong.join(', ') + '.';
+};
+$('tai').onclick = () => {
+  // tên dài thay trước để ANH_hue không ăn vào ANH_hue-2
+  let k = html; [...cho].sort((a, b) => b.length - a.length).forEach(c => { if (anh[ghep[c]]) k = k.split(c).join(anh[ghep[c]]); });
+  const u = URL.createObjectURL(new Blob([k], { type: 'text/html;charset=utf-8' })), l = document.createElement('a');
+  l.href = u; l.download = ten.replace(/\.html?$/i, '') + '-co-anh.html'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
+</script>
+</body>
+</html>

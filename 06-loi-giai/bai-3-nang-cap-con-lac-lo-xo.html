@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dao động: từ lò xo đến đồ thị</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html.chu-to{font-size:20px}
+body{margin:0;background:var(--nen);color:var(--muc);font:1rem/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:14px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(1.4rem,3vw,2rem);line-height:1.15}
+header p{margin:4px 0 0;color:#d5e6e4;font-size:.95rem}
+main{max-width:1200px;margin:auto;padding:12px 16px 40px;display:grid;gap:16px}
+.thanh{max-width:1200px;margin:auto;padding:10px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.thanh p{margin:0 0 0 4px;font-weight:600;color:var(--nhan);font-size:.95rem}
+.tab{max-width:1200px;margin:auto;padding:8px 16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.hai-hinh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.hai-hinh{grid-template-columns:minmax(0,1fr)}}
+.mot-cot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:16px;align-items:start}
+@media(max-width:860px){.mot-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:1.2rem;margin:0;line-height:1.25}
+h3{font-size:1.05rem;margin:8px 0 4px}
+.tieu{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+label{display:block;margin:6px 0 0;font-weight:600;font-size:.95rem}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+button{min-height:44px;padding:6px 14px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+canvas{display:block;width:100%;border-radius:8px;background:#fff}
+.huong-dan{font-size:.95rem;color:var(--mo);margin:0}
+.mo-ta{font-size:.9rem;color:var(--mo);margin:0}
+.chu-nho{font-size:.9rem;color:var(--mo);margin:6px 0 0}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.poe ul{margin:0;padding-left:1.2em}
+.so{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px}
+.so div{font-size:.875rem;color:var(--mo)}
+.so b{display:block;font-size:1.4rem;color:var(--muc);font-variant-numeric:tabular-nums}
+.dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 24px}
+.hop{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;margin:0}
+.hop input{width:22px;height:22px;accent-color:var(--nhan)}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng của bài ---- */
+#conLac{touch-action:pan-y;height:clamp(200px,27vh,230px);outline-offset:-2px}
+#doThi1{height:clamp(190px,30vh,240px)}
+#doThiBi,#doThiNhan{height:clamp(340px,56vh,460px)}
+.chu-giai{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.95rem;margin-top:2px}
+.chu-giai span{display:inline-flex;align-items:center;gap:8px}
+.chu-giai i{display:inline-block;width:28px;height:0;border-top:4px solid #0b7285}
+.nhan-khung{position:relative}
+.khay-keo{display:flex;flex-direction:column;gap:8px}
+.khay{display:flex;flex-wrap:wrap;gap:8px}
+.the{min-height:44px;padding:6px 14px;border:2px solid var(--bang2);background:var(--nen2);color:var(--muc);font-size:1rem}
+.o{position:absolute;height:34px;min-height:0;padding:2px 8px;border:2px dashed var(--mo);border-radius:8px;background:#fff;color:var(--mo);font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.o.da-dat{border:2px solid var(--luc);background:#e6f4ea;color:var(--muc)}
+.nhan-khung.hep .o{position:relative;left:auto!important;top:auto!important;width:100%!important;margin-top:6px}
+.trang-thai{min-height:1.6em;font-weight:600;margin:0}
+/* Kéo thả (dùng chung) */
+[data-the]{touch-action:none;user-select:none;cursor:grab}
+[data-the][aria-pressed=true]{outline:3px solid var(--vang);outline-offset:2px}
+[data-the]:disabled{opacity:.45;cursor:default}
+.o-dich{outline:4px solid var(--vang);outline-offset:2px}
+.trang-thai{min-height:1.6em;font-weight:600;margin:10px 0 0}
+/*tn*/header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}header h1{font-size:clamp(1.4rem,2.5vw,1.9rem)}
+.tn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}.tn button{border-color:#fff}.tn button[aria-pressed=true]{background:#f2b705;color:#14302f;border-color:#f2b705}.tn p{flex-basis:100%;margin:0;color:#fff;font-weight:600;text-align:right}.tn p:empty{display:none}
+.hd-ngoai{max-width:1200px;margin:auto;padding:10px 16px 0}.hd-ngoai p{margin:0}
+@media(max-width:700px){.tn,.tn p{justify-content:flex-start;text-align:left}}
+</style>
+</head>
+<body>
+<header><div><h1>Dao động: từ lò xo đến đồ thị</h1>
+  <p>Vật lí 11 · Mục tiêu: liên hệ chuyển động của lò xo với đồ thị x–t, chu kì T và biên độ A</p></div>
+<div class="tn">
+  <button data-doc-to aria-pressed="false">Bật giọng đọc</button>
+  <button id="btnChuTo" type="button" aria-pressed="false">Chữ to</button>
+  <p data-doc-trang-thai role="status"></p>
+</div>
+</header>
+
+
+<nav class="tab" role="group" aria-label="Chọn chế độ">
+  <button id="tab1" type="button" aria-pressed="true">1. Lò xo và đồ thị</button>
+  <button id="tab2" type="button" aria-pressed="false">2. Đồ thị bí ẩn</button>
+  <button id="tab3" type="button" aria-pressed="false">3. Ghép nhãn lên đồ thị</button>
+</nav>
+
+<main>
+  <p id="phanHoi" class="trang-thai" role="status" aria-live="polite"></p>
+
+  <!-- ===== CHẾ ĐỘ 1: LÒ XO VÀ ĐỒ THỊ ===== -->
+  <div id="cheDo1">
+    <div class="hai-hinh">
+      <section class="khung">
+        <div class="tieu">
+          <h2>Con lắc lò xo nằm ngang</h2>
+          <button type="button" data-nghe="moTaCon">Nghe</button>
+        </div>
+        <p class="huong-dan">Kéo vật rồi thả tay. Dùng bàn phím: ← → để kéo, Enter để thả.</p>
+        <canvas id="conLac" tabindex="0" role="img" aria-label="Con lắc lò xo nằm ngang"></canvas>
+        <p class="mo-ta" id="moTaCon"></p>
+      </section>
+      <section class="khung">
+        <div class="tieu">
+          <h2>Đồ thị x–t</h2>
+          <button type="button" data-nghe="moTaDoThi">Nghe</button>
+        </div>
+        <canvas id="doThi1" role="img" aria-label="Đồ thị li độ theo thời gian"></canvas>
+        <div class="chu-giai">
+          <span><i style="border-top-color:#0b7285"></i>Li độ x(t)</span>
+          <span><i style="border-top-color:#d9480f;border-top-style:dotted"></i>Trục 0: vị trí cân bằng</span>
+        </div>
+        <p class="mo-ta" id="moTaDoThi"></p>
+        <div class="nut">
+          <button id="btnNgheDoThi" type="button">Nghe đồ thị</button>
+          <span class="chu-nho" style="margin:0">Âm cao khi vật ở biên dương, trầm khi ở biên âm.</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="khung" style="margin-top:16px">
+      <h2>Điều khiển</h2>
+      <div class="dk">
+        <div>
+          <label for="hM">Khối lượng m <output id="oM"></output></label>
+          <input id="hM" type="range" min="0.1" max="1" step="0.05" value="0.5">
+        </div>
+        <div>
+          <label for="hK">Độ cứng k <output id="oK"></output></label>
+          <input id="hK" type="range" min="10" max="100" step="1" value="40">
+        </div>
+        <div>
+          <label for="hX">Vị trí ban đầu x₀ <output id="oX"></output></label>
+          <input id="hX" type="range" min="-10" max="10" step="0.1" value="4">
+        </div>
+      </div>
+      <div class="nut">
+        <button id="btnTru" type="button">−1 cm</button>
+        <button id="btnCong" type="button">+1 cm</button>
+        <button id="btnTha" class="chinh" type="button">Thả vật</button>
+        <button id="btnTam" type="button">Tạm dừng</button>
+        <button id="btnDatLai" type="button">Đặt lại</button>
+        <label class="hop"><input id="hMaSat" type="checkbox">Ma sát nhẹ (tắt dần)</label>
+        <label class="hop"><input id="hF" type="checkbox" checked>Hiện lực kéo về F</label>
+        <label class="hop"><input id="hV" type="checkbox" checked>Hiện vận tốc v</label>
+      </div>
+      <div class="so">
+        <div>Chu kì T<b id="rT"></b></div>
+        <div>Tần số f<b id="rF"></b></div>
+        <div>ω<b id="rW"></b></div>
+        <div>x (cm)<b id="rX"></b></div>
+        <div>v (cm/s)<b id="rV"></b></div>
+        <div>F = −kx (N)<b id="rFo"></b></div>
+      </div>
+      <p class="chu-nho" id="phuongTrinh"></p>
+    </section>
+  </div>
+
+  <!-- ===== CHẾ ĐỘ 2: ĐỒ THỊ BÍ ẨN ===== -->
+  <div id="cheDo2" hidden>
+    <div class="mot-cot">
+      <section class="khung">
+        <div class="tieu">
+          <h2>Đồ thị bí ẩn</h2>
+          <button type="button" data-nghe="moTaBi">Nghe</button>
+        </div>
+        <p class="huong-dan">Đường nét đứt là đồ thị cần khớp. Chỉnh A, T và φ, rồi bấm Kiểm tra.</p>
+        <canvas id="doThiBi" role="img" aria-label="Đồ thị bí ẩn nét đứt và đồ thị của bạn"></canvas>
+        <div class="chu-giai">
+          <span><i style="border-top-color:#d9480f;border-top-style:dashed"></i>Đồ thị bí ẩn</span>
+          <span><i style="border-top-color:#0b7285"></i>Đồ thị của bạn</span>
+        </div>
+        <p class="mo-ta" id="moTaBi"></p>
+      </section>
+      <section class="khung">
+        <h2>Điều khiển</h2>
+        <div class="nut" style="margin-top:0">
+          <button id="mu1" type="button" aria-pressed="true">Mức 1: chỉ A</button>
+          <button id="mu2" type="button" aria-pressed="false">Mức 2: A và T</button>
+          <button id="mu3" type="button" aria-pressed="false">Mức 3: A, T, φ</button>
+        </div>
+        <label for="bA">Biên độ A <output id="obA"></output></label>
+        <input id="bA" type="range" min="1" max="8" step="0.5" value="3">
+        <label for="bT">Chu kì T <output id="obT"></output></label>
+        <input id="bT" type="range" min="0.5" max="2.5" step="0.1" value="1">
+        <label for="bK">Pha ban đầu φ <output id="obK"></output></label>
+        <input id="bK" type="range" min="-12" max="12" step="1" value="0">
+        <div class="so">
+          <div>Độ khớp<b id="doKhop">—</b></div>
+        </div>
+        <div class="nut">
+          <button id="btnKiem" class="chinh" type="button">Kiểm tra</button>
+          <button id="btnGoiY" type="button">Gợi ý</button>
+          <button id="btnMoi" type="button">Đồ thị mới</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===== CHẾ ĐỘ 3: GHÉP NHÃN ===== -->
+  <div id="cheDo3" hidden>
+    <section class="khung">
+      <div class="tieu">
+        <h2>Ghép nhãn lên đồ thị</h2>
+        <span class="chu-nho" style="margin:0">Đúng ngay lần đầu: <b id="diemNhan">0/5</b></span>
+      </div>
+      <p class="huong-dan">Kéo thẻ vào ô đúng trên đồ thị, hoặc bấm thẻ rồi bấm ô. Bàn phím: Tab tới thẻ, Enter, rồi Tab tới ô và Enter.</p>
+      <div id="khungKeo" class="khay-keo">
+        <div id="nhanKhung" class="nhan-khung">
+          <canvas id="doThiNhan" role="img" aria-label="Đồ thị x–t trống nhãn"></canvas>
+          <button class="o" data-o="chuKi" type="button" aria-label="Ô 1, đoạn ngang nối hai đỉnh liền nhau">Ô 1</button>
+          <button class="o" data-o="bienDuong" type="button" aria-label="Ô 2, vạch ngang trên cùng">Ô 2</button>
+          <button class="o" data-o="bienDo" type="button" aria-label="Ô 3, đoạn thẳng đứng từ trục giữa lên đỉnh">Ô 3</button>
+          <button class="o" data-o="canBang" type="button" aria-label="Ô 4, vạch ngang ở giữa">Ô 4</button>
+          <button class="o" data-o="bienAm" type="button" aria-label="Ô 5, vạch ngang dưới cùng">Ô 5</button>
+        </div>
+        <div id="khay" class="khay" role="group" aria-label="Thẻ nhãn">
+          <button class="the" data-the="bienDo" type="button">Biên độ A</button>
+          <button class="the" data-the="chuKi" type="button">Chu kì T</button>
+          <button class="the" data-the="canBang" type="button">Vị trí cân bằng</button>
+          <button class="the" data-the="bienDuong" type="button">Biên dương</button>
+          <button class="the" data-the="bienAm" type="button">Biên âm</button>
+        </div>
+      </div>
+      <div class="nut">
+        <button id="btnXoaNhan" type="button">Xoá hết nhãn</button>
+        <button id="btnDapAn" type="button">Xem đáp án</button>
+        <button id="btnChoiLai" class="chinh" type="button">Chơi lại</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div>
+        <h3>Dự đoán</h3>
+        <ul>
+          <li>Tăng khối lượng m gấp 4 lần, chu kì T tăng hay giảm? Bao nhiêu lần?</li>
+          <li>Thả từ x₀ = −4 cm và x₀ = +4 cm thì đồ thị x–t khác nhau thế nào?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quan sát</h3>
+        <ul>
+          <li>Thả vật với m = 0,5 kg, k = 40 N/m. Đếm số dao động trong 6 s rồi so với T.</li>
+          <li>Bật ma sát nhẹ: biên độ thay đổi thế nào theo thời gian?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Giải thích</h3>
+        <ul>
+          <li>Vì sao thả không vận tốc đầu thì x = A cos ωt? Dùng hình chiếu của vectơ quay để giải thích.</li>
+          <li>Vì sao F = −kx luôn hướng về vị trí cân bằng? Lúc nào F lớn nhất, lúc nào v lớn nhất?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Lò xo lí tưởng, khối lượng lò xo bỏ qua, biên độ tối đa 10 cm (trong giới hạn đàn hồi).</li>
+      <li>Ma sát nhẹ được mô hình hoá là lực cản tỉ lệ với vận tốc, hệ số cố định 0,15 s⁻¹; đây không phải ma sát của vật thật.</li>
+      <li>T hiển thị là chu kì khi không có ma sát; khi có ma sát nhẹ, chu kì thực tế chênh rất ít so với giá trị này.</li>
+      <li>Âm thanh chỉ là cách ánh xạ li độ sang cao độ để nghe xu hướng, không phải âm thanh do vật phát ra.</li>
+    </ul>
+  </details>
+</main>
+<footer><strong>Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác.</strong> Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.</footer>
+
+<script>
+/* ===== ĐỌC TO BẰNG TIẾNG VIỆT =====
+   Dùng giọng có sẵn trên máy. Máy không có giọng Việt thì nút báo rõ, không đọc bằng giọng nước ngoài. */
+const DocTo = (function () {
+  let bat = false, giong = null;
+  const coHoTro = 'speechSynthesis' in window;
+  function tim() {
+    if (!coHoTro) return;
+    giong = speechSynthesis.getVoices().find(v => /^vi([-_]|$)/i.test(v.lang)) || null;
+  }
+  tim();
+  if (coHoTro && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { tim(); capNhat(); });
+  function capNhat() {
+    document.querySelectorAll('[data-doc-to]').forEach(n => {
+      n.setAttribute('aria-pressed', String(bat));
+      n.textContent = bat ? 'Tắt giọng đọc' : 'Bật giọng đọc';
+    });
+    document.querySelectorAll('[data-doc-trang-thai]').forEach(p => {
+      p.textContent = bat && !giong ? 'Máy này chưa có giọng đọc tiếng Việt. Hãy cài thêm giọng tiếng Việt trong phần cài đặt của máy, hoặc dùng trình đọc màn hình.' : '';
+    });
+  }
+  /* noi(chuoi): đọc khi đang bật; noi(chuoi, true): đọc ngay cả khi đang tắt (nút Nghe) */
+  function noi(chuoi, luonDoc) {
+    if (!coHoTro || (!bat && !luonDoc)) return false;
+    if (!giong) { tim(); if (!giong) return false; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(chuoi);
+    u.voice = giong; u.lang = giong.lang; u.rate = 0.95;
+    speechSynthesis.speak(u);
+    return true;
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-doc-to]')) return;
+    bat = !bat;
+    if (!bat && coHoTro) speechSynthesis.cancel();
+    capNhat();
+    if (bat) noi('Đã bật giọng đọc.');
+  });
+  window.addEventListener('pagehide', () => { if (coHoTro) speechSynthesis.cancel(); });
+  return { noi, capNhat };
+})();
+
+/* ===== KÉO THẢ DÙNG ĐƯỢC BẰNG CHUỘT, CẢM ỨNG VÀ BÀN PHÍM =====
+   Thẻ:  phần tử có data-the="mã"   (nên là <button>)
+   Ô:    phần tử có data-o="mã ô"   (nên là <button> hoặc <g role="button" tabindex="0">)
+   Ba cách: kéo thả; bấm thẻ rồi bấm ô; Tab tới thẻ, Enter, Tab tới ô, Enter. Esc để bỏ chọn.
+   khiTha(maThe, maO) do trang tự viết. */
+function KeoTha(goc, khiTha) {
+  let chon = null, keo = null, vuaKeo = 0;
+  const the = ma => goc.querySelector('[data-the="' + CSS.escape(ma) + '"]');
+  function datChon(ma) {
+    chon = ma;
+    goc.querySelectorAll('[data-the]').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.the === ma)));
+    goc.classList.toggle('dang-chon', ma !== null);
+  }
+  function tha(ma, o) { datChon(null); khiTha(ma, o); }
+  goc.addEventListener('click', e => {
+    if (performance.now() - vuaKeo < 250) return;
+    const t = e.target.closest('[data-the]'), o = e.target.closest('[data-o]');
+    if (t && !t.disabled) { datChon(chon === t.dataset.the ? null : t.dataset.the); return; }
+    if (o && chon !== null) tha(chon, o.dataset.o);
+  });
+  goc.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { datChon(null); return; }
+    const o = e.target.closest('[data-o]');
+    if (o && o.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ') && chon !== null) { e.preventDefault(); tha(chon, o.dataset.o); }
+  });
+  goc.addEventListener('pointerdown', e => {
+    const t = e.target.closest('[data-the]');
+    if (!t || t.disabled || e.button !== 0) return;
+    keo = { ma: t.dataset.the, x: e.clientX, y: e.clientY, bong: null };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!keo) return;
+    if (!keo.bong) {
+      if (Math.hypot(e.clientX - keo.x, e.clientY - keo.y) < 6) return;
+      const t = the(keo.ma); if (!t) { keo = null; return; }
+      const r = t.getBoundingClientRect();
+      keo.bong = t.cloneNode(true); keo.bong.removeAttribute('data-the');
+      Object.assign(keo.bong.style, { position: 'fixed', width: r.width + 'px', margin: 0, zIndex: 99, pointerEvents: 'none', opacity: .92, boxShadow: '0 10px 24px rgba(0,0,0,.28)' });
+      keo.dx = keo.x - r.left; keo.dy = keo.y - r.top;
+      document.body.appendChild(keo.bong); datChon(keo.ma);
+    }
+    keo.bong.style.left = e.clientX - keo.dx + 'px'; keo.bong.style.top = e.clientY - keo.dy + 'px'; keo.yChuot = e.clientY;
+    const o = oDuoi(e);
+    goc.querySelectorAll('.o-dich').forEach(x => x.classList.remove('o-dich'));
+    if (o) o.classList.add('o-dich');
+  });
+  function oDuoi(e) { const el = document.elementFromPoint(e.clientX, e.clientY); const o = el && el.closest('[data-o]'); return o && goc.contains(o) ? o : null; }
+  function ket(e, huy) {
+    if (!keo) return;
+    const k = keo; keo = null;
+    if (!k.bong) return;
+    k.bong.remove(); vuaKeo = performance.now();
+    goc.querySelectorAll('.o-dich').forEach(x => x.classList.remove('o-dich'));
+    const o = huy ? null : oDuoi(e);
+    if (o) tha(k.ma, o.dataset.o); else datChon(null);
+  }
+  // Kéo tới sát mép trên hoặc mép dưới thì trang tự cuộn
+  setInterval(() => {
+    if (!keo || !keo.bong || keo.yChuot === undefined) return;
+    if (keo.yChuot < 60) window.scrollBy(0, -14); else if (keo.yChuot > window.innerHeight - 60) window.scrollBy(0, 14);
+  }, 16);
+  window.addEventListener('pointerup', e => ket(e, false));
+  window.addEventListener('pointercancel', e => ket(e, true));
+  return { boChon: () => datChon(null), dangChon: () => chon };
+}
+</script>
+
+<script>
+/* ========== DỮ LIỆU ĐẦU VÀO: giáo viên có thể sửa tại đây ========== */
+const M_MAC_DINH = 0.5;            // kg
+const K_MAC_DINH = 40;             // N/m
+const X0_MAC_DINH = 4;             // cm: vị trí thả ban đầu
+const X0_MAX = 10;                 // cm: biên độ tối đa của mô hình
+const GAMMA = 0.15;                // s⁻¹: hệ số tắt dần khi bật ma sát nhẹ
+const CUA_SO = 6;                  // s: đồ thị x–t hiển thị 6 giây gần nhất
+const NGHE_MAX = 6;                // s: thời lượng tối đa của "Nghe đồ thị"
+const TYLE_CHAM = 0.35;            // tốc độ khi người dùng bật giảm chuyển động
+// Đồ thị bí ẩn: A (cm), T (s), k với φ = k·π/12
+const DO_BI = [
+  { A: 5, T: 1.6, k: -4 }, { A: 6, T: 1.0, k: 6 }, { A: 4, T: 2.0, k: 9 }, { A: 3, T: 1.2, k: -8 }
+];
+// Ghép nhãn: đồ thị x = 6 sin(πt) cm, tức A = 6 cm, T = 2 s, φ = −π/2
+const NHAN = {
+  chuKi:     { ten: 'Chu kì T', so: 1, giai: 'Chu kì T là khoảng thời gian vật lặp lại trạng thái cũ, ví dụ từ đỉnh này đến đỉnh kế tiếp.', gioiY: 'Đo khoảng thời gian giữa hai đỉnh liên tiếp.' },
+  bienDuong: { ten: 'Biên dương', so: 2, giai: 'Biên dương là đỉnh, nơi x lớn nhất ở phía dương.', gioiY: 'Tìm đỉnh cao nhất của đồ thị.' },
+  bienDo:    { ten: 'Biên độ A', so: 3, giai: 'Biên độ A là khoảng cách từ vị trí cân bằng đến đỉnh (hoặc đáy).', gioiY: 'Đo khoảng cách từ đường x = 0 tới đỉnh.' },
+  canBang:   { ten: 'Vị trí cân bằng', so: 4, giai: 'Vị trí cân bằng là nơi x = 0, đồ thị cắt trục thời gian.', gioiY: 'Tìm đường mà đồ thị cắt, ở đó x = 0.' },
+  bienAm:    { ten: 'Biên âm', so: 5, giai: 'Biên âm là đáy, nơi x nhỏ nhất (âm nhất).', gioiY: 'Tìm đáy thấp nhất của đồ thị.' }
+};
+
+/* ========== TIỆN ÍCH ========== */
+const PI = Math.PI;
+const $ = id => document.getElementById(id);
+function dinhSo(x, d) { return Number(x).toFixed(d).replace('.', ',').replace('-', '−'); }
+function uocChung(a, b) { return b === 0 ? a : uocChung(b, a % b); }
+// Hiển thị φ dạng phân số của π: k·π/12
+function phiChu(k) {
+  if (k === 0) return '0';
+  const dau = k < 0 ? '−' : '';
+  const n = Math.abs(k);
+  const g = uocChung(n, 12);
+  const tu = n / g, mau = 12 / g;
+  const soPi = tu === 1 ? '' : String(tu);
+  return mau === 1 ? dau + soPi + 'π' : dau + soPi + 'π/' + mau;
+}
+// Hệ số cỡ chữ: 1 khi chữ 16px, 1,25 khi bật "Chữ to"; dùng để chữ trong hình cũng to lên
+function fs() { return (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16; }
+function thongBao(chuoi, khongDoc) {
+  $('phanHoi').textContent = chuoi;
+  if (!khongDoc) DocTo.noi(chuoi);
+}
+const GIAM_CHUYEN = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function chinhCanvas(c, g) {       // canvas nét trên màn hình retina
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: w, h: h };
+}
+function nhan(g, text, x, y, kieu, mau, co) {
+  g.font = Math.round((co || 14) * fs()) + 'px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  g.fillStyle = mau || '#14302f';
+  g.textAlign = kieu || 'left';
+  g.textBaseline = 'middle';
+  g.fillText(text, x, y);
+}
+function muiTen(g, x1, y1, x2, y2, mau) {
+  g.strokeStyle = mau; g.fillStyle = mau; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  const goc = Math.atan2(y2 - y1, x2 - x1), d = 10;
+  g.beginPath();
+  g.moveTo(x2, y2);
+  g.lineTo(x2 - d * Math.cos(goc - 0.42), y2 - d * Math.sin(goc - 0.42));
+  g.lineTo(x2 - d * Math.cos(goc + 0.42), y2 - d * Math.sin(goc + 0.42));
+  g.closePath(); g.fill();
+}
+// Khung đồ thị dùng chung: trả về hàm đổi toạ độ (t, giá trị) sang pixel
+function khungDoThi(g, w, h, o) {
+  const f = fs();
+  const x0 = Math.round(64 * f), x1 = w - 18, y1 = 14, y0 = h - Math.round(50 * f);
+  const X = t => x0 + (t - o.t0) / (o.t1 - o.t0) * (x1 - x0);
+  const Y = v => y0 + (v - o.yLo) / (o.yHi - o.yLo) * (y1 - y0);
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#dbe6e4'; g.lineWidth = 1;
+  o.yTicks.forEach(v => {
+    g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke();
+    nhan(g, dinhSo(v, 0), x0 - 8, Y(v), 'right', '#4c6664', 14);
+  });
+  for (let i = 0; ; i++) {
+    const t = i * o.tStep;
+    if (t > o.t1 + 1e-9) break;
+    if (t < o.t0 - 1e-9) continue;
+    g.beginPath(); g.moveTo(X(t), y1); g.lineTo(X(t), y0); g.stroke();
+    nhan(g, dinhSo(t, Number.isInteger(t) ? 0 : 1), X(t), y0 + 16, 'center', '#4c6664', 14);
+  }
+  g.strokeStyle = '#14302f'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(x0, y1); g.lineTo(x0, y0); g.lineTo(x1, y0); g.stroke();
+  if (o.yLo < 0 && o.yHi > 0) { g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.stroke(); }
+  nhan(g, o.tenX, (x0 + x1) / 2, h - 10, 'center', '#14302f', 15);
+  g.save(); g.translate(14, (y0 + y1) / 2); g.rotate(-PI / 2);
+  nhan(g, o.tenY, 0, 0, 'center', '#14302f', 14); g.restore();
+  return { X, Y, x0, x1, y0, y1 };
+}
+
+/* ========== CHẾ ĐỘ 1: VẬT VÀ ĐỒ THỊ ========== */
+// Trạng thái: m (kg), k (N/m), x0 (cm, âm là bên trái VTCB), dang (đã thả), tau (s kể từ lúc thả)
+const S1 = { m: M_MAC_DINH, k: K_MAC_DINH, x0: X0_MAC_DINH, ma: false, dang: false, chay: true, tau: 0, hienF: true, hienV: true, keo: false };
+
+function omega() { return Math.sqrt(S1.k / S1.m); }
+function chuKi() { return 2 * PI * Math.sqrt(S1.m / S1.k); }
+// Li độ (cm) và vận tốc (cm/s) theo thời gian tau sau khi thả từ x0 không vận tốc đầu
+// Không ma sát: x = x0·cos ωt. Có ma sát nhẹ: x = x0·e^(−γt)(cos ω't + (γ/ω')·sin ω't), ω' = √(ω² − γ²)
+function xTai(tau, x0, ma) {
+  const w0 = Math.sqrt(S1.k / S1.m);
+  if (!ma) return x0 * Math.cos(w0 * tau);
+  const wd = Math.sqrt(w0 * w0 - GAMMA * GAMMA);
+  return x0 * Math.exp(-GAMMA * tau) * (Math.cos(wd * tau) + GAMMA / wd * Math.sin(wd * tau));
+}
+function vTai(tau, x0, ma) {
+  const w0 = Math.sqrt(S1.k / S1.m);
+  if (!ma) return -x0 * w0 * Math.sin(w0 * tau);
+  const wd = Math.sqrt(w0 * w0 - GAMMA * GAMMA);
+  return -x0 * Math.exp(-GAMMA * tau) * (w0 * w0 / wd) * Math.sin(wd * tau);
+}
+function xCm(tau) { return xTai(tau, S1.x0, S1.ma); }
+function vCm(tau) { return vTai(tau, S1.x0, S1.ma); }
+function luc(x) { return -S1.k * x / 100; }     // F = −kx, đổi x từ cm sang m
+
+const kich = { con: { w: 0, h: 0 }, dt1: { w: 0, h: 0 }, bi: { w: 0, h: 0 }, nh: { w: 0, h: 0 } };
+const cCon = $('conLac'), gCon = cCon.getContext('2d');
+const cDT1 = $('doThi1'), gDT1 = cDT1.getContext('2d');
+let geo1 = { xEq: 0, pxCm: 1, yC: 0, bw: 1, bh: 1, xc: 0 };
+
+// Lò xo: đường zigzag từ (xa, y) đến (xb, y)
+function loXo(g, xa, xb, y) {
+  const len = xb - xa, lead = Math.min(16, len * 0.12), n = 14, amp = 11;
+  const seg = (len - 2 * lead) / (2 * n);
+  g.strokeStyle = '#4c6664'; g.lineWidth = 2.5; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(xa, y); g.lineTo(xa + lead, y);
+  for (let i = 0; i < 2 * n; i++) g.lineTo(xa + lead + (i + 1) * seg, y + (i % 2 === 0 ? amp : -amp));
+  g.lineTo(xb, y); g.stroke();
+}
+function hopTron(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r);
+  g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
+  g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r);
+  g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.closePath();
+}
+
+function veConLac() {
+  const g = gCon, w = kich.con.w, h = kich.con.h;
+  if (!w) return;
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+  const pxCm = 0.0125 * w;                 // 1 cm trên hình
+  const wallX = 0.04 * w, wallW = 0.022 * w;
+  const restLen = 0.30 * w;                // chiều dài lò xo tự nhiên (không tính vật)
+  const bw = Math.max(72, 0.13 * w), bh = Math.max(60, 0.26 * h);
+  const yC = 0.50 * h;
+  const xEq = wallX + wallW + restLen + bw / 2;
+  const x = S1.dang ? xCm(S1.tau) : S1.x0;
+  const xc = xEq + x * pxCm;
+  const yF = yC + bh / 2;
+  geo1 = { xEq, pxCm, yC, bw, bh, xc };
+
+  // sàn (ray không ma sát) và thước đo
+  g.strokeStyle = '#14302f'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(wallX + wallW, yF); g.lineTo(w - 0.03 * w, yF); g.stroke();
+  g.lineWidth = 1.2; g.strokeStyle = '#8aa5a2';
+  for (let v = -10; v <= 10; v++) {
+    const px = xEq + v * pxCm;
+    g.beginPath(); g.moveTo(px, yF + 6); g.lineTo(px, yF + (v % 5 === 0 ? 14 : 10)); g.stroke();
+    if (v % 5 === 0) nhan(g, dinhSo(v, 0), px, yF + 28, 'center', '#4c6664', 13);
+  }
+  nhan(g, 'cm', w - 0.03 * w, yF + 28, 'right', '#4c6664', 13);
+
+  // vị trí cân bằng (nét đứt)
+  g.setLineDash([5, 5]); g.strokeStyle = '#4c6664'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(xEq, yC - bh / 2 - 4); g.lineTo(xEq, yF + 6); g.stroke();
+  g.setLineDash([]);
+  nhan(g, 'VTCB (x = 0)', xEq, yF + 50, 'center', '#4c6664', 13);
+
+  // tường
+  g.fillStyle = '#4c6664'; g.fillRect(wallX, yC - bh * 0.9, wallW, bh * 1.8);
+
+  // lò xo và vật
+  loXo(g, wallX + wallW, xc - bw / 2, yC);
+  g.fillStyle = '#0b7285';
+  hopTron(g, xc - bw / 2, yC - bh / 2, bw, bh, 8); g.fill();
+  nhan(g, 'm', xc, yC - 10, 'center', '#ffffff', 15);
+  nhan(g, dinhSo(S1.m, 2) + ' kg', xc, yC + 10, 'center', '#ffffff', 13);
+
+  // vectơ lực kéo về (đỏ) và vận tốc (xanh lục), độ dài tỉ lệ với độ lớn so với giá trị cực đại
+  const yF1 = yC - bh / 2 - 16, yV1 = yC - bh / 2 - 46;
+  if (S1.hienF) {
+    const F = luc(x), dai = -(x / X0_MAX) * 0.2 * w;   // F luôn hướng về VTCB
+    muiTen(g, xc, yF1, xc + dai, yF1, '#d9480f');
+    nhan(g, 'F', xc + dai + (dai >= 0 ? 6 : -6), yF1 - 14, dai >= 0 ? 'left' : 'right', '#d9480f', 14);
+  }
+  if (S1.hienV) {
+    const v = S1.dang ? vCm(S1.tau) : 0;
+    const dai = (v / (omega() * X0_MAX)) * 0.2 * w;
+    if (Math.abs(dai) > 2) {
+      muiTen(g, xc, yV1, xc + dai, yV1, '#2b8a3e');
+      nhan(g, 'v', xc + dai + (dai >= 0 ? 6 : -6), yV1 - 14, dai >= 0 ? 'left' : 'right', '#2b8a3e', 14);
+    }
+  }
+  nhan(g, 'x = ' + (x >= 0 ? '+' : '') + dinhSo(x, 1) + ' cm', w - 12, 16, 'right', '#14302f', 16);
+}
+
+function veDoThi1() {
+  const g = gDT1, w = kich.dt1.w, h = kich.dt1.h;
+  if (!w) return;
+  const t1 = Math.max(CUA_SO, S1.dang ? S1.tau : 0), t0 = t1 - CUA_SO;
+  const P = khungDoThi(g, w, h, { t0, t1, yLo: -10, yHi: 10, yTicks: [-10, -5, 0, 5, 10], tStep: 1, tenX: 'Thời gian t (s)', tenY: 'Li độ x (cm)' });
+  // đường x(t) đã vẽ trong cửa sổ
+  if (S1.dang) {
+    g.strokeStyle = '#0b7285'; g.lineWidth = 3; g.beginPath();
+    let daVe = false;
+    for (let i = 0; i <= 500; i++) {
+      const tt = t0 + (t1 - t0) * i / 500;
+      if (tt < 0 || tt > S1.tau) continue;
+      const px = P.X(tt), py = P.Y(xCm(tt));
+      if (!daVe) { g.moveTo(px, py); daVe = true; } else g.lineTo(px, py);
+    }
+    g.stroke();
+  }
+  // bút (chấm) đi theo vật
+  const xNow = S1.dang ? xCm(S1.tau) : S1.x0, tNow = S1.dang ? S1.tau : 0;
+  g.fillStyle = '#d9480f';
+  g.beginPath(); g.arc(P.X(Math.max(t0, tNow)), P.Y(xNow), 7, 0, 2 * PI); g.fill();
+  g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.stroke();
+}
+
+function capNhatMoTa1() {
+  const x = S1.dang ? xCm(S1.tau) : S1.x0;
+  const v = S1.dang ? vCm(S1.tau) : 0;
+  $('moTaCon').textContent = 'Vật ở x = ' + (x >= 0 ? '+' : '') + dinhSo(x, 1) + ' cm' +
+    (S1.dang ? ', vận tốc ' + dinhSo(v, 1) + ' cm/s, t = ' + dinhSo(S1.tau, 2) + ' s.' : ', chưa thả.') +
+    ' Lực kéo về hướng về vị trí cân bằng.';
+  $('moTaDoThi').textContent = S1.dang
+    ? 'Đồ thị x–t từ 0 đến ' + dinhSo(Math.max(CUA_SO, S1.tau), 1) + ' s; điểm cam là vị trí bút hiện tại, x = ' + dinhSo(x, 1) + ' cm.'
+    : 'Chưa thả vật: bút ở x₀ = ' + dinhSo(S1.x0, 1) + ' cm tại t = 0. Bấm Thả vật để vẽ đồ thị.';
+  const w0 = omega(), T = chuKi();
+  $('rT').textContent = dinhSo(T, 2) + ' s';
+  $('rF').textContent = dinhSo(1 / T, 2) + ' Hz';
+  $('rW').textContent = dinhSo(w0, 2) + ' rad/s';
+  $('rX').textContent = (x >= 0 ? '+' : '') + dinhSo(x, 1);
+  $('rV').textContent = dinhSo(v, 1);
+  $('rFo').textContent = dinhSo(luc(x), 2);
+  const A = Math.abs(S1.x0), phi = S1.x0 < 0 ? 'π' : '0';
+  let pt = 'x = ' + dinhSo(A, 1) + ' cos(' + dinhSo(w0, 2) + 't' + (S1.x0 < 0 ? ' + π' : '') + ') cm';
+  pt += ' (A = ' + dinhSo(A, 1) + ' cm, φ = ' + phi + ')';
+  if (S1.ma) pt += '; có ma sát nhẹ: biên độ giảm theo e^(−0,15t)';
+  $('phuongTrinh').textContent = (S1.dang ? 'Phương trình: ' : 'Phương trình lúc thả: ') + pt + '.';
+  $('oM').textContent = dinhSo(S1.m, 2) + ' kg';
+  $('oK').textContent = dinhSo(S1.k, 0) + ' N/m';
+  $('oX').textContent = (S1.x0 >= 0 ? '+' : '') + dinhSo(S1.x0, 1) + ' cm';
+  $('hM').value = S1.m; $('hK').value = S1.k; $('hX').value = S1.x0;
+  $('btnTam').textContent = S1.chay ? 'Tạm dừng' : 'Tiếp tục';
+  $('hMaSat').checked = S1.ma; $('hF').checked = S1.hienF; $('hV').checked = S1.hienV;
+}
+
+// Đưa vật về trạng thái đứng yên tại vị trí hiện thời (khi người dùng chỉnh tay)
+function dungYenTai(xMoi) {
+  if (S1.dang) { S1.x0 = Math.round(xCm(S1.tau) * 10) / 10; }
+  if (xMoi !== undefined) S1.x0 = Math.max(-X0_MAX, Math.min(X0_MAX, Math.round(xMoi * 10) / 10));
+  S1.dang = false; S1.tau = 0; S1.chay = true;
+}
+function thaVat() {
+  if (S1.x0 === 0) { S1.dang = false; thongBao('Vật đang ở vị trí cân bằng, không dao động. Hãy kéo vật ra khỏi VTCB rồi thả.'); capNhatMoTa1(); return; }
+  S1.dang = true; S1.tau = 0; S1.chay = true;
+  thongBao('Thả vật từ x₀ = ' + dinhSo(S1.x0, 1) + ' cm, không vận tốc đầu. Chu kì T = ' + dinhSo(chuKi(), 2) + ' s.' + (S1.ma ? ' Có ma sát nhẹ nên biên độ giảm dần.' : ''));
+  capNhatMoTa1();
+}
+function apDungThamSo(thongDiep) {
+  // Đổi m, k hoặc ma sát khi đang dao động: dừng và đưa vật về vị trí x₀ để tránh nhảy đồ thị
+  if (S1.dang) { dungYenTai(); thongBao(thongDiep + ' Bấm Thả vật để chạy lại.'); }
+  capNhatMoTa1();
+}
+
+// Thay đổi điều khiển
+$('hM').addEventListener('input', e => { S1.m = Math.round(parseFloat(e.target.value) * 100) / 100; apDungThamSo('Đã đổi khối lượng.'); });
+$('hK').addEventListener('input', e => { S1.k = parseInt(e.target.value, 10); apDungThamSo('Đã đổi độ cứng.'); });
+$('hX').addEventListener('input', e => { dungYenTai(parseFloat(e.target.value)); capNhatMoTa1(); });
+$('btnTru').addEventListener('click', () => { dungYenTai(S1.x0 - 1); capNhatMoTa1(); });
+$('btnCong').addEventListener('click', () => { dungYenTai(S1.x0 + 1); capNhatMoTa1(); });
+$('btnTha').addEventListener('click', thaVat);
+$('btnTam').addEventListener('click', () => {
+  if (!S1.dang) { thongBao('Chưa thả vật. Bấm Thả vật để bắt đầu dao động.'); return; }
+  S1.chay = !S1.chay;
+  thongBao(S1.chay ? 'Tiếp tục dao động.' : 'Đã tạm dừng.');
+  capNhatMoTa1();
+});
+$('btnDatLai').addEventListener('click', () => {
+  Object.assign(S1, { m: M_MAC_DINH, k: K_MAC_DINH, x0: X0_MAC_DINH, ma: false, dang: false, chay: true, tau: 0, hienF: true, hienV: true });
+  dungAm();
+  thongBao('Đã đặt lại: m = 0,50 kg, k = 40 N/m, x₀ = 4,0 cm.');
+  capNhatMoTa1();
+});
+$('hMaSat').addEventListener('change', e => { S1.ma = e.target.checked; apDungThamSo(S1.ma ? 'Đã bật ma sát nhẹ.' : 'Đã tắt ma sát.'); });
+$('hF').addEventListener('change', e => { S1.hienF = e.target.checked; });
+$('hV').addEventListener('change', e => { S1.hienV = e.target.checked; });
+
+// Kéo vật trên hình
+function toaDo(e, c) { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+cCon.addEventListener('pointerdown', e => {
+  const p = toaDo(e, cCon);
+  if (Math.abs(p.x - geo1.xc) < geo1.bw / 2 + 14 && Math.abs(p.y - geo1.yC) < geo1.bh / 2 + 16) {
+    dungYenTai();
+    S1.keo = true;
+    cCon.setPointerCapture(e.pointerId);
+    capNhatMoTa1();
+  }
+});
+cCon.addEventListener('pointermove', e => {
+  if (!S1.keo) return;
+  const p = toaDo(e, cCon);
+  dungYenTai((p.x - geo1.xEq) / geo1.pxCm);
+  capNhatMoTa1();
+});
+function ketKeo() { S1.keo = false; }
+cCon.addEventListener('pointerup', () => { if (S1.keo) { ketKeo(); thaVat(); } });
+cCon.addEventListener('pointercancel', ketKeo);
+// Bàn phím: ← → chỉnh vị trí ban đầu, Enter hoặc Space thả vật
+cCon.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    dungYenTai(S1.x0 + (e.key === 'ArrowRight' ? 0.5 : -0.5));
+    capNhatMoTa1();
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    thaVat();
+  }
+});
+
+/* ----- Nghe đồ thị: cao độ theo li độ x; âm trầm nhất khi x = −A, cao nhất khi x = +A ----- */
+let amThanh = null;
+function dungAm() {
+  if (!amThanh) return;
+  try { amThanh.osc.stop(); } catch (e) { /* đã dừng */ }
+  try { amThanh.ctx.close(); } catch (e) { /* bỏ qua */ }
+  amThanh = null;
+  $('btnNgheDoThi').textContent = 'Nghe đồ thị';
+}
+function ngheDoThi() {
+  if (amThanh) { dungAm(); thongBao('Đã dừng nghe.'); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { thongBao('Trình duyệt này không hỗ trợ âm thanh. Hãy đọc giá trị trên đồ thị.'); return; }
+  const A = Math.abs(S1.x0);
+  if (A === 0) { thongBao('Vật ở vị trí cân bằng nên không có dao động để nghe.'); return; }
+  const ctx = new AC();
+  const osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = 'sine';
+  gain.gain.value = 0.08;                          // âm lượng nhỏ
+  osc.connect(gain); gain.connect(ctx.destination);
+  const t0 = ctx.currentTime + 0.05, dur = NGHE_MAX, N = 600;
+  for (let i = 0; i <= N; i++) {
+    const tt = dur * i / N;
+    const x = xTai(tt, S1.x0, S1.ma);
+    const f = 220 * Math.pow(2, (x / A + 1) / 2);   // 220 Hz tại x = −A, 440 Hz tại x = +A
+    osc.frequency.setValueAtTime(f, t0 + tt);
+  }
+  gain.gain.setValueAtTime(0.08, t0 + dur - 0.3);
+  gain.gain.linearRampToValueAtTime(0, t0 + dur);
+  osc.start(t0); osc.stop(t0 + dur + 0.05);
+  const phien = { ctx, osc };
+  osc.onended = () => { if (amThanh === phien) { amThanh = null; $('btnNgheDoThi').textContent = 'Nghe đồ thị'; } };
+  amThanh = phien;
+  $('btnNgheDoThi').textContent = 'Dừng nghe';
+  thongBao('Đang phát đồ thị trong ' + NGHE_MAX + ' giây: âm cao khi vật ở biên dương, âm trầm khi ở biên âm.');
+}
+$('btnNgheDoThi').addEventListener('click', ngheDoThi);
+
+/* ========== CHẾ ĐỘ 2: ĐỒ THỊ BÍ ẨN ========== */
+const B = { chi: -1, lv: 1, H: null };
+const T_BI = 4;     // s: cửa sổ quan sát
+function xBi(t, A, T, k) { return A * Math.cos(2 * PI / T * t + k * PI / 12); }
+function laySoBi() {
+  return { A: parseFloat($('bA').value), T: parseFloat($('bT').value), k: parseInt($('bK').value, 10) };
+}
+// Độ khớp (%): so RMS giữa hai đường trên cửa sổ 0–4 s, chuẩn hoá theo 2A
+function khopBi(u) {
+  const H = B.H, N = 200;
+  let tong = 0;
+  for (let i = 0; i <= N; i++) {
+    const t = T_BI * i / N;
+    const d = xBi(t, u.A, u.T, u.k) - xBi(t, H.A, H.T, H.k);
+    tong += d * d;
+  }
+  const rms = Math.sqrt(tong / (N + 1));
+  return Math.max(0, Math.min(100, Math.round(100 * (1 - rms / (2 * H.A)))));
+}
+function giuGiaTriKhoa() {
+  const H = B.H;
+  if (B.lv < 2) $('bT').value = H.T;
+  if (B.lv < 3) $('bK').value = H.k;
+  $('bT').disabled = B.lv < 2;
+  $('bK').disabled = B.lv < 3;
+}
+function datMuc(m) {
+  B.lv = m;
+  [1, 2, 3].forEach(i => $('mu' + i).setAttribute('aria-pressed', String(i === m)));
+  giuGiaTriKhoa();
+  veBi();
+  thongBao(['Mức 1: chỉ chỉnh biên độ A; chu kì và pha đã cho sẵn.', 'Mức 2: chỉnh A và T; pha đã cho sẵn.', 'Mức 3: chỉnh cả A, T và φ.'][m - 1]);
+}
+function boMoi() {
+  let i;
+  do { i = Math.floor(Math.random() * DO_BI.length); } while (DO_BI.length > 1 && i === B.chi);
+  B.chi = i; B.H = DO_BI[i];
+  $('bA').value = B.H.A === 3 ? 2 : 3;
+  $('bT').value = 1.0;
+  $('bK').value = 0;
+  datMuc(B.lv || 1);
+  thongBao('Đồ thị mới. Chỉnh các thông số để đường của bạn trùng đường nét đứt.');
+}
+function capNhatSoBi() {
+  $('obA').textContent = dinhSo(parseFloat($('bA').value), 1) + ' cm';
+  $('obT').textContent = dinhSo(parseFloat($('bT').value), 1) + ' s';
+  $('obK').textContent = phiChu(parseInt($('bK').value, 10)) + ' rad';
+  $('doKhop').textContent = khopBi(laySoBi()) + ' %';
+}
+// Gợi ý cho từng đại lượng còn lệch (không nêu đáp án)
+function goiYBi(u) {
+  const H = B.H, ys = [];
+  if (Math.abs(u.A - H.A) > 0.01) ys.push('Biên độ A: đo khoảng cách từ trục 0 đến đỉnh của đường nét đứt.');
+  if (B.lv >= 2 && Math.abs(u.T - H.T) > 0.01) ys.push('Chu kì T: đo khoảng thời gian giữa hai đỉnh liên tiếp của đường nét đứt.');
+  if (B.lv >= 3 && Math.abs(u.k - H.k) > 0.01) ys.push('Pha φ: đọc giá trị x(0) của đường nét đứt rồi dùng cos φ = x(0)/A.');
+  return ys;
+}
+function kiemBi() {
+  const u = laySoBi(), pct = khopBi(u);
+  if (pct >= 99) {
+    thongBao('Đúng. Đồ thị trùng khít: A = ' + dinhSo(B.H.A, 1) + ' cm, T = ' + dinhSo(B.H.T, 1) + ' s, φ = ' + phiChu(B.H.k) + '.');
+    return;
+  }
+  const ys = goiYBi(u);
+  thongBao('Chưa khớp, độ khớp ' + pct + ' %. ' + (ys.length ? ys.join(' ') : 'Hãy xem lại từng đại lượng.'));
+}
+function veBi() {
+  const g = $('doThiBi').getContext('2d'), w = kich.bi.w, h = kich.bi.h;
+  if (!w || !B.H) return;
+  const P = khungDoThi(g, w, h, { t0: 0, t1: T_BI, yLo: -9, yHi: 9, yTicks: [-8, -4, 0, 4, 8], tStep: w < 520 ? 1 : 0.5, tenX: 'Thời gian t (s)', tenY: 'Li độ x (cm)' });
+  const ve = (u, mau, nets) => {
+    g.strokeStyle = mau; g.lineWidth = 3.5; g.setLineDash(nets);
+    g.beginPath();
+    for (let i = 0; i <= 400; i++) {
+      const t = T_BI * i / 400, px = P.X(t), py = P.Y(xBi(t, u.A, u.T, u.k));
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke(); g.setLineDash([]);
+  };
+  ve(B.H, '#d9480f', [10, 6]);
+  ve(laySoBi(), '#0b7285', []);
+  const u = laySoBi();
+  $('moTaBi').textContent = 'Đồ thị của bạn: A = ' + dinhSo(u.A, 1) + ' cm, T = ' + dinhSo(u.T, 1) + ' s, φ = ' + phiChu(u.k) + '. Độ khớp ' + khopBi(u) + ' %.';
+  capNhatSoBi();
+}
+['bA', 'bT', 'bK'].forEach(id => $(id).addEventListener('input', () => { veBi(); }));
+$('mu1').addEventListener('click', () => datMuc(1));
+$('mu2').addEventListener('click', () => datMuc(2));
+$('mu3').addEventListener('click', () => datMuc(3));
+$('btnKiem').addEventListener('click', kiemBi);
+$('btnGoiY').addEventListener('click', () => {
+  const ys = goiYBi(laySoBi());
+  thongBao(ys.length ? ys[0] : 'Đồ thị đã khớp. Bấm Kiểm tra để xem kết quả.');
+});
+$('btnMoi').addEventListener('click', boMoi);
+
+/* ========== CHẾ ĐỘ 3: GHÉP NHÃN ========== */
+// Đồ thị mẫu: x = 6 sin(πt), A = 6 cm, T = 2 s; ô nằm bên phải, cùng mức với đối tượng cần gắn nhãn
+const NHAN_MAU = { A: 6, T: 2 };
+const O_VI_TRI = { chuKi: 7.8, bienDuong: 6, bienDo: 3, canBang: 0, bienAm: -6 };
+const T_O = 4.3;                  // ô nhãn bắt đầu tại t = 4,3 s
+const T_MAX_NHAN = 5.4;           // đồ thị kéo dài tới 5,4 s, phần sau dành cho ô nhãn
+let daDat = {}, saiLan = {}, diem = 0;
+const cNhan = $('doThiNhan'), gNhan = cNhan.getContext('2d');
+let narrowNhan = false;
+
+function veNhan() {
+  const g = gNhan, w = kich.nh.w, h = kich.nh.h;
+  if (!w) return;
+  narrowNhan = w < 560;
+  $('nhanKhung').classList.toggle('hep', narrowNhan);
+  const P = khungDoThi(g, w, h, { t0: 0, t1: T_MAX_NHAN, yLo: -8.6, yHi: 8.6, yTicks: [-6, 0, 6], tStep: 1, tenX: 'Thời gian t (s)', tenY: 'Li độ x (cm)' });
+  // đường tham chiếu x = ±A
+  g.setLineDash([6, 5]); g.strokeStyle = '#8aa5a2'; g.lineWidth = 1.2;
+  [6, -6].forEach(v => { g.beginPath(); g.moveTo(P.X(0), P.Y(v)); g.lineTo(P.X(T_MAX_NHAN), P.Y(v)); g.stroke(); });
+  g.setLineDash([]);
+  // đường x(t) = 6 sin(πt) trên 0–4 s
+  g.strokeStyle = '#0b7285'; g.lineWidth = 3.5; g.beginPath();
+  for (let i = 0; i <= 400; i++) {
+    const t = 4 * i / 400, px = P.X(t), py = P.Y(NHAN_MAU.A * Math.sin(PI * t));
+    if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+  }
+  g.stroke();
+  // khung kích thước: biên độ A (thanh dọc), chu kì T (thanh ngang giữa hai đỉnh)
+  const xBr = P.X(4.1);
+  muiTen(g, xBr, P.Y(3), xBr, P.Y(0.02), '#14302f');
+  g.strokeStyle = '#14302f'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(xBr, P.Y(6)); g.lineTo(xBr, P.Y(0)); g.stroke();
+  g.beginPath(); g.moveTo(xBr - 6, P.Y(6)); g.lineTo(xBr + 6, P.Y(6)); g.stroke();
+  const yT = 7.8;
+  g.beginPath(); g.moveTo(P.X(0.5), P.Y(yT)); g.lineTo(P.X(2.5), P.Y(yT)); g.stroke();
+  g.beginPath(); g.moveTo(P.X(0.5), P.Y(yT) - 6); g.lineTo(P.X(0.5), P.Y(yT) + 6); g.stroke();
+  g.beginPath(); g.moveTo(P.X(2.5), P.Y(yT) - 6); g.lineTo(P.X(2.5), P.Y(yT) + 6); g.stroke();
+  // nét dẫn từ đối tượng đến ô
+  g.setLineDash([4, 4]); g.strokeStyle = '#4c6664'; g.lineWidth = 1.2;
+  g.beginPath(); g.moveTo(P.X(2.5), P.Y(yT)); g.lineTo(P.X(T_O), P.Y(yT)); g.stroke();
+  g.beginPath(); g.moveTo(xBr, P.Y(3)); g.lineTo(P.X(T_O), P.Y(3)); g.stroke();
+  [6, 0, -6].forEach(v => { g.beginPath(); g.moveTo(P.X(4.0), P.Y(v)); g.lineTo(P.X(T_O), P.Y(v)); g.stroke(); });
+  g.setLineDash([]);
+  // số thứ tự ô (đặt trên đối tượng) để ghép với ô
+  const soTrenHinh = [
+    [NHAN.chuKi.so, P.X(1.5), P.Y(yT) - 14],
+    [NHAN.bienDuong.so, P.X(0) + 14, P.Y(6) - 12],
+    [NHAN.bienDo.so, xBr - 14, P.Y(3)],
+    [NHAN.canBang.so, P.X(0) + 14, P.Y(0) - 12],
+    [NHAN.bienAm.so, P.X(0) + 14, P.Y(-6) + 14]
+  ];
+  soTrenHinh.forEach(([so, px, py]) => {
+    g.fillStyle = '#14302f'; g.beginPath(); g.arc(px, py, 11, 0, 2 * PI); g.fill();
+    nhan(g, String(so), px, py, 'center', '#ffffff', 13);
+  });
+  // đặt ô (HTML) theo toạ độ trên canvas; trên màn hình hẹp các ô xếp thành dãy dưới hình
+  const oTrai = P.X(T_O), oRong = Math.max(110, Math.min(180, P.X(T_MAX_NHAN) - P.X(T_O)));
+  document.querySelectorAll('#nhanKhung .o').forEach(el => {
+    const ma = el.dataset.o;
+    if (narrowNhan) { el.style.left = ''; el.style.top = ''; el.style.width = ''; return; }
+    el.style.left = oTrai + 'px';
+    el.style.top = (P.Y(O_VI_TRI[ma]) - 17) + 'px';
+    el.style.width = oRong + 'px';
+  });
+  capNhatOTheoDat();
+}
+function capNhatOTheoDat() {
+  document.querySelectorAll('#nhanKhung .o').forEach(el => {
+    const ma = el.dataset.o, so = NHAN[ma].so;
+    if (!el.dataset.ta) el.dataset.ta = el.getAttribute('aria-label');
+    el.setAttribute('aria-label', el.dataset.ta + (daDat[ma] ? ': ' + NHAN[ma].ten : ', chưa có nhãn'));
+    if (daDat[ma]) { el.textContent = NHAN[ma].ten; el.classList.add('da-dat'); }
+    else { el.textContent = 'Ô ' + so; el.classList.remove('da-dat'); }
+  });
+  $('diemNhan').textContent = diem + '/5';
+}
+function datNhan(maThe, maO) {
+  if (daDat[maO]) { thongBao('Ô này đã có nhãn.'); return; }
+  const chip = document.querySelector('[data-the="' + maThe + '"]');
+  if (maThe === maO) {
+    daDat[maO] = true;
+    if (!saiLan[maO]) diem++;
+    chip.disabled = true;
+    capNhatOTheoDat();
+    thongBao('Đúng. ' + NHAN[maO].giai);
+    if (Object.keys(daDat).length === 5) thongBao('Hoàn thành: đúng ngay lần đầu ' + diem + ' trên 5 ô.');
+  } else {
+    saiLan[maO] = (saiLan[maO] || 0) + 1;
+    let chuoi = 'Chưa đúng: “' + NHAN[maThe].ten + '” không đặt ở ô này.';
+    if (saiLan[maO] >= 2) chuoi += ' Gợi ý: ' + NHAN[maO].gioiY;
+    thongBao(chuoi);
+  }
+  capNhatOTheoDat();
+}
+function xoaNhan() {
+  daDat = {}; saiLan = {}; diem = 0;
+  document.querySelectorAll('#khay .the').forEach(c => { c.disabled = false; });
+  capNhatOTheoDat();
+  // xáo trộn thứ tự thẻ để chơi lại
+  const khay = $('khay');
+  Array.from(khay.children).sort(() => Math.random() - 0.5).forEach(c => khay.appendChild(c));
+}
+function xemDapAn() {
+  Object.keys(NHAN).forEach(ma => {
+    daDat[ma] = true;
+    document.querySelector('[data-the="' + ma + '"]').disabled = true;
+  });
+  capNhatOTheoDat();
+  thongBao('Đã hiện đáp án. Bấm Chơi lại để làm lại.');
+}
+KeoTha($('khungKeo'), datNhan);
+$('btnXoaNhan').addEventListener('click', () => { xoaNhan(); thongBao('Đã xoá hết nhãn. Kéo thẻ vào ô để làm lại.'); });
+$('btnDapAn').addEventListener('click', xemDapAn);
+$('btnChoiLai').addEventListener('click', () => { xoaNhan(); thongBao('Chơi lại: kéo thẻ vào ô đúng trên đồ thị.'); });
+
+/* ========== CHUYỂN CHẾ ĐỘ, CỠ CHỮ, VẼ ========== */
+const TEN_CHE_DO = { 1: 'Chế độ 1: lò xo và đồ thị. Kéo vật rồi thả tay, đồ thị tự vẽ ra.', 2: 'Chế độ 2: đồ thị bí ẩn. Chỉnh A, T, φ để khớp đường nét đứt.', 3: 'Chế độ 3: ghép nhãn lên đồ thị. Kéo thẻ vào ô đúng.' };
+let cheDo = 1;
+function chonCheDo(n) {
+  cheDo = n;
+  [1, 2, 3].forEach(i => {
+    $('cheDo' + i).hidden = i !== n;
+    $('tab' + i).setAttribute('aria-pressed', String(i === n));
+  });
+  apDungKichThuoc();
+  if (n === 2 && !B.H) boMoi();
+  thongBao(TEN_CHE_DO[n]);
+}
+['tab1', 'tab2', 'tab3'].forEach((id, i) => $(id).addEventListener('click', () => chonCheDo(i + 1)));
+$('btnChuTo').addEventListener('click', () => {
+  const dang = document.documentElement.classList.toggle('chu-to');
+  $('btnChuTo').setAttribute('aria-pressed', String(dang));
+  $('btnChuTo').textContent = dang ? 'Chữ thường' : 'Chữ to';
+  apDungKichThuoc();
+});
+
+function apDungKichThuoc() {
+  kich.con = chinhCanvas(cCon, gCon);
+  kich.dt1 = chinhCanvas(cDT1, gDT1);
+  kich.bi = chinhCanvas($('doThiBi'), $('doThiBi').getContext('2d'));
+  kich.nh = chinhCanvas(cNhan, gNhan);
+  veTatCa();
+}
+function veTatCa() {
+  if (cheDo === 1) { veConLac(); veDoThi1(); capNhatMoTa1(); }
+  if (cheDo === 2) veBi();
+  if (cheDo === 3) veNhan();
+}
+window.addEventListener('resize', apDungKichThuoc);
+
+/* ========== NÚT NGHE CHO TỪNG THẺ ========== */
+document.querySelectorAll('[data-nghe]').forEach(nut => {
+  nut.addEventListener('click', () => {
+    const chuoi = $(nut.dataset.nghe).textContent;
+    if (!DocTo.noi(chuoi, true)) thongBao('Máy này chưa có giọng đọc tiếng Việt.', true);
+  });
+});
+
+/* ========== VÒNG LẶP CHẾ ĐỘ 1 ========== */
+let lanTruoc = performance.now();
+function khungHinh(now) {
+  const dt = Math.min(0.05, (now - lanTruoc) / 1000);
+  lanTruoc = now;
+  if (S1.dang && S1.chay) S1.tau += dt * (GIAM_CHUYEN ? TYLE_CHAM : 1);
+  if (cheDo === 1) { veConLac(); veDoThi1(); capNhatMoTa1(); }
+  requestAnimationFrame(khungHinh);
+}
+
+/* ========== KHỞI ĐỘNG ========== */
+apDungKichThuoc();
+capNhatOTheoDat();
+chonCheDo(1);
+requestAnimationFrame(khungHinh);
+</script>
+</body>
+</html>

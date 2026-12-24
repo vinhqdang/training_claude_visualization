@@ -30,7 +30,24 @@ Một mục "Không" là chưa được dùng trên lớp.
 
 **Tổng: ....../10.** Từ 8 điểm: dùng ngay. Từ 5 đến 7: sửa rồi dùng. Dưới 5: xem lại mục tiêu trước khi sửa giao diện.
 
-## Phần C. Ba lỗi cần sửa
+## Phần C. Mọi học sinh đều dùng được
+
+Thử thật trên máy, mỗi mục khoảng nửa phút.
+
+| # | Cách thử | Đạt | Chưa |
+|---|---|:-:|:-:|
+| 1 | Cất chuột. Chỉ dùng Tab, Enter và phím mũi tên vẫn làm được mọi việc | ☐ | ☐ |
+| 2 | Khi bấm Tab, luôn thấy rõ đang đứng ở nút nào | ☐ | ☐ |
+| 3 | Phóng trang 200% (Ctrl và +), chữ không mất, không chồng nhau | ☐ | ☐ |
+| 4 | Chụp màn hình, chuyển sang đen trắng, vẫn phân biệt được mọi thứ | ☐ | ☐ |
+| 5 | Mỗi hình có lời tả; kết quả hiện bằng chữ, không chỉ bằng màu | ☐ | ☐ |
+| 6 | Chuyển động có nút tạm dừng, không nhấp nháy | ☐ | ☐ |
+| 7 | Việc phải kéo chuột có cách làm khác bằng bấm | ☐ | ☐ |
+| 8 | Nút Nghe phát được tiếng Việt trên máy học sinh sẽ dùng, hoặc có báo khi máy không có giọng | ☐ | ☐ |
+
+Lớp có học sinh khuyết tật: mục nào chặn đúng em đó thì phải sửa trước khi dùng, hoặc chuẩn bị cách học khác. Tốt nhất là hỏi chính em ấy.
+
+## Phần D. Ba lỗi cần sửa
 
 | Đang thấy gì | Cần thấy gì | Câu lệnh sửa |
 |---|---|---|

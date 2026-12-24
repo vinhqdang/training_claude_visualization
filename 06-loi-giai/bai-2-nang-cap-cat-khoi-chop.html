@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cắt khối chóp</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+html{font-size:100%}
+body{margin:0;background:var(--nen);color:var(--muc);font:1rem/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:14px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15}
+header p{margin:4px 0 0;color:#d5e6e4;font-size:.95rem}
+main{max-width:1200px;margin:auto;padding:12px 16px 24px;display:grid;gap:16px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:14px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:1.25rem;margin:0 0 10px;line-height:1.25}
+h3{font-size:1.05rem;margin:12px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+input[type=number]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.nut button{font-size:.95rem;padding:6px 12px}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 28px;color:var(--mo);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng cho bài cắt khối chóp ---- */
+[hidden]{display:none!important}
+html.chu-to{font-size:125%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
+.tro-nang{max-width:1200px;margin:0 auto;padding:8px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tro-nang p{margin:0;flex:1 1 240px;font-size:.9rem;color:var(--nhan);font-weight:600}
+.thanh-tab{max-width:1200px;margin:0 auto;padding:10px 16px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.thanh-tab .huong{flex:1 1 320px;margin:0;font-size:.95rem}
+.nghe{min-height:36px;padding:4px 12px;font-size:.9rem}
+.gon{margin:6px 0 0;padding-left:20px}
+.gon li{margin:4px 0}
+.ghichu{font-size:.9rem;color:var(--mo);margin:8px 0 0}
+.san{position:relative;height:470px;border-radius:12px;overflow:hidden;background:#f4f9f8;border:1px solid var(--vien);touch-action:none;outline:none}
+.san:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.san canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:820px){.san{height:420px}}
+@media(max-width:520px){.san{height:340px}}
+.chu-giai{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;font-size:.9rem;color:var(--mo)}
+.chu-giai span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--c)}
+.chu-giai .net::before{background:none;border-top:2px dashed #6b8a88;height:0;border-radius:0;vertical-align:4px}
+.tay{position:absolute;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--nhan);background:rgba(255,255,255,.92);cursor:ns-resize;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.tay::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--nhan)}
+.o{position:absolute;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);border:2px dashed var(--xanh);background:rgba(255,255,255,.92);color:var(--xanh);font-size:1.1rem;font-weight:700;cursor:pointer;touch-action:none}
+.o.da-gan{display:none}
+#bai.dang-chon .o:not(:disabled){box-shadow:0 0 0 4px rgba(242,183,5,.6)}
+.khay{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.the{min-width:56px;min-height:48px;padding:6px 14px;font-size:1.15rem;border:2px solid var(--bang);border-radius:10px;background:#fff;color:var(--bang)}
+.the.da-gan{display:none}
+.tien-do{font-weight:700;margin:6px 0 0}
+.bo-thu{border:0;padding:0;margin:0}
+.bo-thu legend{font-weight:600;padding:0;margin-bottom:6px}
+.tuy{display:flex;gap:8px;align-items:flex-start;margin:6px 0;padding:8px 10px;border:1px solid var(--vien);border-radius:8px;font-weight:400;cursor:pointer}
+.tuy input{margin-top:4px;width:18px;height:18px;min-height:0;flex:0 0 auto;accent-color:var(--nhan)}
+.tuy:has(input:checked){border-color:var(--bang);background:var(--nen2)}
+.du-doan-cau{margin:0 0 4px}
+.luoi-nut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.luoi-nut button{font-size:.92rem;padding:6px 8px}
+.truot{display:grid;gap:4px;margin-top:6px}
+.truot label{margin:6px 0 0}
+.hang-k{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:8px;align-items:center}
+.hang-k input[type=number]{min-height:40px}
+.khoi-so{margin-top:8px}
+.cot-so{display:flex;gap:16px;align-items:flex-end;margin-top:6px}
+.cot-so .o-cot{flex:1 1 0;text-align:center;font-size:.9rem;color:var(--mo)}
+.nen-cot{height:150px;background:var(--nen2);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--vien)}
+.thanh-cot{width:100%;height:0%;border-radius:0 0 7px 7px}
+#thNho{background:var(--nhan)}
+#thCon{background:var(--xanh)}
+.cot-so b{display:block;color:var(--muc);font-size:1.05rem;font-variant-numeric:tabular-nums;margin-top:4px}
+.phan-hoi{min-height:3.2em;margin:12px 0 0;padding:8px 10px;border-radius:8px;background:var(--nen2);font-weight:600}
+.phan-hoi[data-loai=dung]{border-left:6px solid var(--luc)}
+.phan-hoi[data-loai=sai]{border-left:6px solid var(--nhan)}
+.poe .the-nv .nghe{margin-top:8px}
+.bang-cong td:last-child{text-align:right;font-weight:700}
+/*tn*/header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}header h1{font-size:clamp(1.4rem,2.5vw,1.9rem)}
+.tn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}.tn button{border-color:#fff}.tn button[aria-pressed=true]{background:#f2b705;color:#14302f;border-color:#f2b705}.tn p{flex-basis:100%;margin:0;color:#fff;font-weight:600;text-align:right}.tn p:empty{display:none}
+.hd-ngoai{max-width:1200px;margin:auto;padding:10px 16px 0}.hd-ngoai p{margin:0}
+@media(max-width:700px){.tn,.tn p{justify-content:flex-start;text-align:left}}
+</style>
+<style>
+/* Kéo thả (dùng chung) */
+[data-the]{touch-action:none;user-select:none;cursor:grab}
+[data-the][aria-pressed=true]{outline:3px solid var(--vang);outline-offset:2px}
+[data-the]:disabled{opacity:.45;cursor:default}
+.o-dich{outline:4px solid var(--vang);outline-offset:2px}
+.trang-thai{min-height:1.6em;font-weight:600;margin:10px 0 0}
+</style>
+</head>
+<body>
+<header><div><h1>Cắt khối chóp</h1>
+  <p>Toán 11 · Quan hệ song song trong không gian · Thiết diện song song với đáy</p></div>
+<div class="tn">
+  <button type="button" data-doc-to aria-pressed="false">Bật giọng đọc</button>
+  <button type="button" id="nutChuTo" aria-pressed="false">Chữ to</button>
+  <p data-doc-trang-thai role="status"></p>
+</div>
+</header>
+
+
+<div class="thanh-tab">
+  <button type="button" id="tab-kp" aria-pressed="true">Khám phá</button>
+  <button type="button" id="tab-gn" aria-pressed="false">Gắn nhãn đỉnh</button>
+  <button type="button" id="tab-tt" aria-pressed="false">Thử thách</button>
+  <p class="huong" id="huongDan"></p>
+  <button type="button" class="nghe" data-nghe="huongDan">Nghe</button>
+</div>
+
+<main>
+  <div class="hai-cot" id="bai">
+    <section class="khung">
+      <div class="san" id="san" role="group" aria-label="Hình chóp S.ABCD" tabindex="0">
+        <canvas id="canh"></canvas>
+        <button type="button" class="tay" id="tay" data-chedo="kp tt" aria-label="Tay nắm M trên cạnh SA. Kéo, hoặc dùng phím mũi tên để đổi k."></button>
+        <button type="button" class="o" data-o="C" data-chedo="gn" data-ta="Đỉnh đáy đối diện A" aria-label="Đỉnh đáy đối diện A, chưa có nhãn">?</button>
+        <button type="button" class="o" data-o="D" data-chedo="gn" data-ta="Đỉnh đáy đối diện B" aria-label="Đỉnh đáy đối diện B, chưa có nhãn">?</button>
+        <button type="button" class="o" data-o="M" data-chedo="gn" data-ta="Điểm trên cạnh SA" aria-label="Điểm trên cạnh SA, chưa có nhãn">?</button>
+        <button type="button" class="o" data-o="N" data-chedo="gn" data-ta="Điểm trên cạnh SB" aria-label="Điểm trên cạnh SB, chưa có nhãn">?</button>
+        <button type="button" class="o" data-o="P" data-chedo="gn" data-ta="Điểm trên cạnh nối S với đỉnh đối diện A" aria-label="Điểm trên cạnh nối S với đỉnh đối diện A, chưa có nhãn">?</button>
+        <button type="button" class="o" data-o="Q" data-chedo="gn" data-ta="Điểm trên cạnh nối S với đỉnh đối diện B" aria-label="Điểm trên cạnh nối S với đỉnh đối diện B, chưa có nhãn">?</button>
+      </div>
+      <p class="sr" id="moTa" aria-live="polite"></p>
+      <div class="chu-giai" aria-hidden="true">
+        <span style="--c:#bfe3e8">Chóp S.ABCD</span>
+        <span style="--c:#ffc78a">Chóp nhỏ S.MNPQ (khi tách)</span>
+        <span style="--c:#ffd43b">Thiết diện MNPQ</span>
+        <span class="net">Cạnh khuất (nét đứt)</span>
+      </div>
+      <div class="nut">
+        <button type="button" id="nutCat" class="chinh" data-chedo="kp tt">Cắt</button>
+        <button type="button" id="nutGhep" data-chedo="kp tt">Ghép lại</button>
+        <button type="button" id="nutTren">Nhìn từ trên</button>
+        <button type="button" id="nutThang">Nhìn thẳng</button>
+        <button type="button" id="nutSGK">Hình biểu diễn SGK</button>
+        <button type="button" id="nutXoay" aria-pressed="false">Tự xoay</button>
+      </div>
+    </section>
+
+    <section class="khung">
+      <h2>Điều khiển</h2>
+
+      <div data-chedo="kp">
+        <p class="du-doan-cau" id="duDoan"><b>Dự đoán trước:</b> cắt chóp bởi mặt phẳng song song đáy ở giữa chiều cao (k = 0,5). Thể tích chóp nhỏ S.MNPQ bằng bao nhiêu phần thể tích chóp lớn?</p>
+        <button type="button" class="nghe" data-nghe="duDoan">Nghe</button>
+        <div class="luoi-nut" style="margin-top:8px">
+          <button type="button" data-du="2">1/2</button>
+          <button type="button" data-du="4">1/4</button>
+          <button type="button" data-du="8">1/8</button>
+        </div>
+      </div>
+
+      <div data-chedo="gn">
+        <h3>Gắn nhãn đỉnh</h3>
+        <p class="tien-do" id="tienDo"></p>
+        <div class="khay" id="khay">
+          <button type="button" class="the" data-the="C">C</button>
+          <button type="button" class="the" data-the="D">D</button>
+          <button type="button" class="the" data-the="M">M</button>
+          <button type="button" class="the" data-the="N">N</button>
+          <button type="button" class="the" data-the="P">P</button>
+          <button type="button" class="the" data-the="Q">Q</button>
+        </div>
+        <div class="nut"><button type="button" id="nutXoaNhan">Xoá hết nhãn</button></div>
+        <p class="ghichu">S, A, B là nhãn cho sẵn và luôn hiện.</p>
+      </div>
+
+      <div data-chedo="tt">
+        <fieldset class="bo-thu" id="boThu">
+          <legend>Chọn một yêu cầu, rồi chỉnh k</legend>
+          <label class="tuy"><input type="radio" name="thu" value="0"><span>Diện tích thiết diện bằng 1/4 diện tích đáy</span></label>
+          <label class="tuy"><input type="radio" name="thu" value="1"><span>Thể tích S.MNPQ bằng 1/8 thể tích S.ABCD</span></label>
+          <label class="tuy"><input type="radio" name="thu" value="2"><span>Thể tích S.MNPQ bằng 1/27 thể tích S.ABCD</span></label>
+          <label class="tuy"><input type="radio" name="thu" value="3"><span>Hai phần có thể tích bằng nhau</span></label>
+        </fieldset>
+        <button type="button" class="nghe" data-nghe="boThu">Nghe</button>
+        <div class="nut"><button type="button" class="chinh" id="nutKiemTra">Kiểm tra</button></div>
+      </div>
+
+      <h3>Kiểu chóp và kích thước</h3>
+      <div class="luoi-nut">
+        <button type="button" id="kieuDeu" aria-pressed="true">Chóp đều (SO ⊥ đáy)</button>
+        <button type="button" id="kieuSA" aria-pressed="false">SA ⊥ đáy</button>
+      </div>
+      <div class="truot">
+        <label for="tA">Cạnh đáy a <output id="raA"></output></label>
+        <input type="range" id="tA" min="2" max="6" step="0.1" value="4">
+        <label for="tH">Chiều cao h <output id="raH"></output></label>
+        <input type="range" id="tH" min="2" max="8" step="0.1" value="6">
+        <label for="tK">Tỉ số k = SM/SA <output id="raK"></output></label>
+        <div class="hang-k">
+          <input type="range" id="tK" min="0.1" max="0.9" step="0.001" value="0.5" aria-label="Tỉ số k, kéo thanh trượt">
+          <input type="number" id="nK" min="0.1" max="0.9" step="0.001" value="0.5" aria-label="Tỉ số k, nhập số">
+        </div>
+      </div>
+
+      <div class="khoi-so" data-chedo="kp">
+        <h3>So sánh thể tích</h3>
+        <div class="cot-so">
+          <div class="o-cot">
+            <div class="nen-cot"><div class="thanh-cot" id="thNho"></div></div>
+            <b id="gtNho"></b>S.MNPQ, k³
+          </div>
+          <div class="o-cot">
+            <div class="nen-cot"><div class="thanh-cot" id="thCon"></div></div>
+            <b id="gtCon"></b>Phần còn lại, 1 − k³
+          </div>
+        </div>
+      </div>
+
+      <p class="phan-hoi" id="phanHoi" role="status" data-loai=""></p>
+      <div class="nut"><button type="button" id="nutDatLai">Đặt lại</button></div>
+    </section>
+  </div>
+
+  <section class="khung" data-chedo="kp gn">
+    <h2>Số liệu</h2>
+    <div class="cuon">
+      <table class="bang-cong">
+        <tbody>
+          <tr><td>Cạnh thiết diện MN = k·a</td><td id="cKetQua"></td></tr>
+          <tr><td>Diện tích thiết diện MNPQ = k²·a²</td><td id="sKetQua"></td></tr>
+          <tr><td>Thể tích khối chóp S.ABCD = a²·h / 3</td><td id="vKetQua"></td></tr>
+          <tr><td>Thể tích khối chóp nhỏ S.MNPQ = k³·V</td><td id="vNhoKetQua"></td></tr>
+          <tr><td>Thể tích phần còn lại = (1 − k³)·V</td><td id="vConKetQua"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ghichu">đv: đơn vị độ dài tuỳ chọn. Với đáy hình vuông, MN = k·AB và SM/SA = SN/SB = SP/SC = SQ/SD = k.</p>
+  </section>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div class="the-nv">
+        <h3>Dự đoán</h3>
+        <div class="noi-dung" id="nvDuDoan"><ul class="gon">
+          <li>Khi k = 0,5, diện tích MNPQ bằng bao nhiêu phần diện tích đáy? Thể tích S.MNPQ bằng bao nhiêu phần thể tích S.ABCD?</li>
+          <li>Khi k tăng từ 0,1 lên 0,9, thể tích chóp nhỏ tăng nhanh dần hay chậm dần? Vì sao?</li>
+        </ul></div>
+        <button type="button" class="nghe" data-nghe="nvDuDoan">Nghe</button>
+      </div>
+      <div class="the-nv">
+        <h3>Quan sát</h3>
+        <div class="noi-dung" id="nvQuanSat"><ul class="gon">
+          <li>Kéo k từ 0,1 đến 0,9. Thiết diện MNPQ luôn là hình gì?</li>
+          <li>Bấm Cắt, rồi đối chiếu hai cột thể tích với dự đoán của em.</li>
+        </ul></div>
+        <button type="button" class="nghe" data-nghe="nvQuanSat">Nghe</button>
+      </div>
+      <div class="the-nv">
+        <h3>Giải thích</h3>
+        <div class="noi-dung" id="nvGiaiThich"><ul class="gon">
+          <li>Vì sao MNPQ đồng dạng với ABCD theo tỉ số k?</li>
+          <li>Vì sao thể tích S.MNPQ bằng k³ lần thể tích S.ABCD? Từ đó suy ra phần còn lại bằng (1 − k³)V.</li>
+        </ul></div>
+        <button type="button" class="nghe" data-nghe="nvGiaiThich">Nghe</button>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <div class="noi-dung" id="gioiHan"><ul class="gon">
+      <li>Hình vẽ là phép chiếu song song, không có phối cảnh. Đừng đo độ dài trực tiếp trên hình; hãy dùng các công thức trong bảng.</li>
+      <li>Mô hình chỉ xét đáy hình vuông và mặt phẳng (P) song song đáy. Thiết diện với mặt phẳng khác không được mô phỏng.</li>
+      <li>Khi tách, chóp nhỏ được nhấc thẳng đứng lên để quan sát. Đây là minh hoạ, không phải thao tác cắt thực tế.</li>
+      <li>Nét đứt (cạnh khuất) được tính theo góc nhìn hiện tại. Mô hình có hai kiểu chóp: chóp đều và chóp có SA ⊥ đáy.</li>
+    </ul></div>
+    <button type="button" class="nghe" data-nghe="gioiHan">Nghe</button>
+  </details>
+</main>
+
+<footer><strong>Nội dung chỉ mang tính minh hoạ (demo) và có thể chưa hoàn toàn chính xác.</strong> Thầy cô cần đối chiếu công thức, số liệu và sự kiện với sách giáo khoa hoặc nguồn chính thức trước khi dùng trên lớp.</footer>
+
+<script>
+/* ===== ĐỌC TO BẰNG TIẾNG VIỆT =====
+   Dùng giọng có sẵn trên máy. Máy không có giọng Việt thì nút báo rõ, không đọc bằng giọng nước ngoài. */
+const DocTo = (function () {
+  let bat = false, giong = null;
+  const coHoTro = 'speechSynthesis' in window;
+  function tim() {
+    if (!coHoTro) return;
+    giong = speechSynthesis.getVoices().find(v => /^vi([-_]|$)/i.test(v.lang)) || null;
+  }
+  tim();
+  if (coHoTro && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => { tim(); capNhat(); });
+  function capNhat() {
+    document.querySelectorAll('[data-doc-to]').forEach(n => {
+      n.setAttribute('aria-pressed', String(bat));
+      n.textContent = bat ? 'Tắt giọng đọc' : 'Bật giọng đọc';
+    });
+    document.querySelectorAll('[data-doc-trang-thai]').forEach(p => {
+      p.textContent = bat && !giong ? 'Máy này chưa có giọng đọc tiếng Việt. Hãy cài thêm giọng tiếng Việt trong phần cài đặt của máy, hoặc dùng trình đọc màn hình.' : '';
+    });
+  }
+  /* noi(chuoi): đọc khi đang bật; noi(chuoi, true): đọc ngay cả khi đang tắt (nút Nghe) */
+  function noi(chuoi, luonDoc) {
+    if (!coHoTro || (!bat && !luonDoc)) return false;
+    if (!giong) { tim(); if (!giong) return false; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(chuoi);
+    u.voice = giong; u.lang = giong.lang; u.rate = 0.95;
+    speechSynthesis.speak(u);
+    return true;
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-doc-to]')) return;
+    bat = !bat;
+    if (!bat && coHoTro) speechSynthesis.cancel();
+    capNhat();
+    if (bat) noi('Đã bật giọng đọc.');
+  });
+  window.addEventListener('pagehide', () => { if (coHoTro) speechSynthesis.cancel(); });
+  return { noi, capNhat };
+})();
+
+/* ===== KÉO THẢ DÙNG ĐƯỢC BẰNG CHUỘT, CẢM ỨNG VÀ BÀN PHÍM =====
+   Thẻ:  phần tử có data-the="mã"   (nên là <button>)
+   Ô:    phần tử có data-o="mã ô"   (nên là <button> hoặc <g role="button" tabindex="0">)
+   Ba cách: kéo thả; bấm thẻ rồi bấm ô; Tab tới thẻ, Enter, Tab tới ô, Enter. Esc để bỏ chọn.
+   khiTha(maThe, maO) do trang tự viết. */
+function KeoTha(goc, khiTha) {
+  let chon = null, keo = null, vuaKeo = 0;
+  const the = ma => goc.querySelector('[data-the="' + CSS.escape(ma) + '"]');
+  function datChon(ma) {
+    chon = ma;
+    goc.querySelectorAll('[data-the]').forEach(t => t.setAttribute('aria-pressed', String(t.dataset.the === ma)));
+    goc.classList.toggle('dang-chon', ma !== null);
+  }
+  function tha(ma, o) { datChon(null); khiTha(ma, o); }
+  goc.addEventListener('click', e => {
+    if (performance.now() - vuaKeo < 250) return;
+    const t = e.target.closest('[data-the]'), o = e.target.closest('[data-o]');
+    if (t && !t.disabled) { datChon(chon === t.dataset.the ? null : t.dataset.the); return; }
+    if (o && chon !== null) tha(chon, o.dataset.o);
+  });
+  goc.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { datChon(null); return; }
+    const o = e.target.closest('[data-o]');
+    if (o && o.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ') && chon !== null) { e.preventDefault(); tha(chon, o.dataset.o); }
+  });
+  goc.addEventListener('pointerdown', e => {
+    const t = e.target.closest('[data-the]');
+    if (!t || t.disabled || e.button !== 0) return;
+    keo = { ma: t.dataset.the, x: e.clientX, y: e.clientY, bong: null };
+  });
+  window.addEventListener('pointermove', e => {
+    if (!keo) return;
+    if (!keo.bong) {
+      if (Math.hypot(e.clientX - keo.x, e.clientY - keo.y) < 6) return;
+      const t = the(keo.ma); if (!t) { keo = null; return; }
+      const r = t.getBoundingClientRect();
+      keo.bong = t.cloneNode(true); keo.bong.removeAttribute('data-the');
+      Object.assign(keo.bong.style, { position: 'fixed', width: r.width + 'px', margin: 0, zIndex: 99, pointerEvents: 'none', opacity: .92, boxShadow: '0 10px 24px rgba(0,0,0,.28)' });
+      keo.dx = keo.x - r.left; keo.dy = keo.y - r.top;
+      document.body.appendChild(keo.bong); datChon(keo.ma);
+    }
+    keo.bong.style.left = e.clientX - keo.dx + 'px'; keo.bong.style.top = e.clientY - keo.dy + 'px'; keo.yChuot = e.clientY;
+    const o = oDuoi(e);
+    goc.querySelectorAll('.o-dich').forEach(x => x.classList.remove('o-dich'));
+    if (o) o.classList.add('o-dich');
+  });
+  function oDuoi(e) { const el = document.elementFromPoint(e.clientX, e.clientY); const o = el && el.closest('[data-o]'); return o && goc.contains(o) ? o : null; }
+  function ket(e, huy) {
+    if (!keo) return;
+    const k = keo; keo = null;
+    if (!k.bong) return;
+    k.bong.remove(); vuaKeo = performance.now();
+    goc.querySelectorAll('.o-dich').forEach(x => x.classList.remove('o-dich'));
+    const o = huy ? null : oDuoi(e);
+    if (o) tha(k.ma, o.dataset.o); else datChon(null);
+  }
+  // Kéo tới sát mép trên hoặc mép dưới thì trang tự cuộn
+  setInterval(() => {
+    if (!keo || !keo.bong || keo.yChuot === undefined) return;
+    if (keo.yChuot < 60) window.scrollBy(0, -14); else if (keo.yChuot > window.innerHeight - 60) window.scrollBy(0, 14);
+  }, 16);
+  window.addEventListener('pointerup', e => ket(e, false));
+  window.addEventListener('pointercancel', e => ket(e, true));
+  return { boChon: () => datChon(null), dangChon: () => chon };
+}
+
+// ===================== DỮ LIỆU (giáo viên có thể sửa ở đây) =====================
+const MAC_DINH = {kieu: 'deu', a: 4, h: 6, k: 0.5, ngang: -70, dung: 20}; // góc tính bằng độ
+const GIOI_HAN_K = [0.1, 0.9];
+const TI_LE_NHAC = 0.5;     // khi tách, chóp nhỏ được nhấc lên một đoạn 0,5·h
+const DUNG_SAI_K = 0.01;    // dung sai khi kiểm tra thử thách
+const DEG = Math.PI / 180;
+const NHAN_CHO_SAN = ['S', 'A', 'B'];
+const DUNG_NHAN = {
+  M: 'M nằm trên cạnh SA.', N: 'N nằm trên cạnh SB.', P: 'P nằm trên cạnh SC.', Q: 'Q nằm trên cạnh SD.',
+  C: 'C là đỉnh đối diện A.', D: 'D là đỉnh kề A và đối diện B.'
+};
+const LY_NHAN = {
+  M: 'Điểm này nằm trên cạnh SA nên là M.', N: 'Điểm này nằm trên cạnh SB nên là N.',
+  P: 'Điểm này nằm trên cạnh SC nên là P.', Q: 'Điểm này nằm trên cạnh SD nên là Q.',
+  C: 'Đỉnh này đối diện A nên là C.', D: 'Đỉnh này kề A và đối diện B nên là D.'
+};
+const THU_THACH = [
+  {k: Math.sqrt(1/4), dung: 'Thiết diện là hình vuông đồng dạng với đáy theo tỉ số k, nên diện tích tỉ lệ với k²: (0,5)² = 1/4.',
+   sai: kk => 'với k = ' + so(kk, 3) + ', diện tích thiết diện = k²·S đáy = ' + so(kk*kk, 3) + '·S đáy. Cần k² = 1/4, tức k = 0,5.'},
+  {k: Math.cbrt(1/8), dung: 'Thể tích chóp nhỏ tỉ lệ với k³: (0,5)³ = 1/8.',
+   sai: kk => 'với k = ' + so(kk, 3) + ', thể tích S.MNPQ = k³·V = ' + so(kk**3, 3) + '·V. Cần k³ = 1/8, tức k = 0,5.'},
+  {k: Math.cbrt(1/27), dung: '(1/3)³ = 1/27, nên k = 1/3 ≈ 0,333.',
+   sai: kk => 'với k = ' + so(kk, 3) + ', thể tích S.MNPQ = k³·V = ' + so(kk**3, 3) + '·V. Cần k³ = 1/27, tức k ≈ 0,333.'},
+  {k: Math.cbrt(1/2), dung: 'Phần còn lại là (1 − k³)V. Hai phần bằng nhau khi k³ = 1/2, tức k ≈ 0,794.',
+   sai: kk => 'với k = ' + so(kk, 3) + ', thể tích S.MNPQ = ' + so(kk**3, 3) + '·V, phần còn lại = ' + so(1 - kk**3, 3) + '·V. Hai phần bằng nhau khi k³ = 1/2, tức k ≈ 0,794.'}
+];
+const HUONG = {
+  kp: 'Kéo hình để xoay, kéo tay nắm M hoặc dùng thanh trượt k. Bấm Cắt để tách chóp nhỏ S.MNPQ ra.',
+  gn: 'Kéo thẻ vào đúng đỉnh, hoặc bấm thẻ rồi bấm đỉnh. Dùng Tab và Enter nếu không dùng chuột.',
+  tt: 'Chọn một yêu cầu, chỉnh k bằng thanh trượt hoặc ô số, rồi bấm Kiểm tra.'
+};
+const MO_CHE_DO = {
+  kp: 'Khám phá: đoán trước, rồi bấm Cắt để kiểm tra.',
+  gn: 'Gắn nhãn đỉnh: S, A, B đã cho. Hãy gắn C, D, M, N, P, Q.',
+  tt: 'Thử thách: đặt k theo từng yêu cầu rồi bấm Kiểm tra.'
+};
+// Màu có nghĩa: teal = chóp lớn, cam = chóp nhỏ, vàng = thiết diện
+const MAU = {day: [214, 238, 241], ben: [191, 227, 232], nho: [255, 199, 138], tiet: [255, 212, 59]};
+// Các mặt và cạnh của hai khối (đỉnh theo thứ tự vòng quanh)
+const MAT_F = [
+  {ds: ['A', 'B', 'C', 'D'], mau: MAU.day}, {ds: ['A', 'B', 'N', 'M'], mau: MAU.ben},
+  {ds: ['B', 'C', 'P', 'N'], mau: MAU.ben}, {ds: ['C', 'D', 'Q', 'P'], mau: MAU.ben},
+  {ds: ['D', 'A', 'M', 'Q'], mau: MAU.ben}, {ds: ['M', 'N', 'P', 'Q'], mau: MAU.tiet}
+];
+const CANH_F = [['A','B',0],['B','C',0],['C','D',0],['D','A',0],['A','M',0],['B','N',0],['C','P',0],['D','Q',0],['M','N',1],['N','P',1],['P','Q',1],['Q','M',1]];
+const CANH_G = [['M','N',1],['N','P',1],['P','Q',1],['Q','M',1],['S','M',0],['S','N',0],['S','P',0],['S','Q',0]];
+const LUM = (() => { const v = [-0.45, 0.55, 0.70]; const l = Math.hypot(...v); return v.map(x => x / l); })();
+
+// ===================== TRẠNG THÁI =====================
+let kieu = MAC_DINH.kieu, a = MAC_DINH.a, h = MAC_DINH.h, k = MAC_DINH.k;
+let gocNgang = MAC_DINH.ngang * DEG, gocDung = MAC_DINH.dung * DEG;
+let daDuDoan = false;   // số liệu thể tích chỉ hiện sau khi học sinh dự đoán hoặc bấm Cắt
+let tach = 0, tachDich = 0, dangXoay = false, cheDo = 'kp';
+let dat = new Set(NHAN_CHO_SAN), dungDem = 0;
+const giamChuyen = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+let canh = null, ctx = null, dangVe = false, lanCuoi = 0, moTaCu = '', geo = null, keoDau = null, keoTay = false;
+let khungNhin = {s: 1, cx: 0, cy: 0, co: false}, dangDoi = false, dtKhung = 0.016;
+
+// ===================== TIỆN ÍCH =====================
+function so(x, n) { return x.toFixed(n === undefined ? 2 : n).replace('.', ','); }
+function kep(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+function cross(p, q) { return [p[1]*q[2] - p[2]*q[1], p[2]*q[0] - p[0]*q[2], p[0]*q[1] - p[1]*q[0]]; }
+function dot(p, q) { return p[0]*q[0] + p[1]*q[1] + p[2]*q[2]; }
+function sub(p, q) { return [p[0]-q[0], p[1]-q[1], p[2]-q[2]]; }
+function add(p, q) { return [p[0]+q[0], p[1]+q[1], p[2]+q[2]]; }
+function nhan(p, t) { return [p[0]*t, p[1]*t, p[2]*t]; }
+function lerp3(p, q, t) { return [p[0] + (q[0]-p[0])*t, p[1] + (q[1]-p[1])*t, p[2] + (q[2]-p[2])*t]; }
+function avgList(ps) { const s = [0, 0, 0]; ps.forEach(p => { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; }); return s.map(v => v / ps.length); }
+function dienTich2(V) { let s = 0; for (let i = 0; i < V.length; i++) { const p = V[i], q = V[(i+1) % V.length]; s += p[0]*q[1] - q[0]*p[1]; } return s; }
+function tron(c1, c2, t) { return c1.map((v, i) => v + (c2[i] - v) * t); }
+function toCss(c, f) { return 'rgb(' + c.map(v => Math.round(Math.min(255, v * f))).join(',') + ')'; }
+
+// ===================== HÌNH HỌC =====================
+// Đáy ABCD là hình vuông cạnh a, tâm O ở gốc, nằm trên z = 0.
+function dinhChop() {
+  const A = [-a/2, -a/2, 0], B = [a/2, -a/2, 0], C = [a/2, a/2, 0], D = [-a/2, a/2, 0];
+  const S = kieu === 'deu' ? [0, 0, h] : [-a/2, -a/2, h];
+  return {S: S, A: A, B: B, C: C, D: D, O: [0, 0, 0]};
+}
+// M = S + k(A − S), tương tự N, P, Q trên SB, SC, SD
+function diemCat(d) {
+  const pt = X => add(d.S, nhan(sub(X, d.S), k));
+  return {M: pt(d.A), N: pt(d.B), P: pt(d.C), Q: pt(d.D)};
+}
+function tamHinh() { return [0, 0, h * (1 + TI_LE_NHAC) / 2]; }
+// Hệ trục nhìn: v hướng về người xem; r sang phải màn hình; u hướng lên
+function heTrucNhin() {
+  const ce = Math.cos(gocDung), se = Math.sin(gocDung), cn = Math.cos(gocNgang), sn = Math.sin(gocNgang);
+  const v = [ce * cn, ce * sn, se], r = [-sn, cn, 0];
+  const u = cross(v, r);
+  return {v: v, r: r, u: u};
+}
+
+// Một khối lồi: mặt có pháp tuyến hướng ra ngoài (trong hệ camera), mặt trước khi nhìn về phía người xem
+function khoiCam(pts, dsMat, dsCanh) {
+  const tam = avgList(Object.values(pts));
+  const mat = dsMat.map(f => {
+    const V = f.ds.map(n => pts[n]);
+    let n = cross(sub(V[1], V[0]), sub(V[2], V[0]));
+    if (dot(n, sub(avgList(V), tam)) < 0) n = nhan(n, -1);
+    const len = Math.hypot(n[0], n[1], n[2]) || 1;
+    n = nhan(n, 1 / len);
+    const dt = dienTich2(V);
+    return {V: V, n: n, mau: f.mau, phia: n[2] > 1e-9 && Math.abs(dt) > 1e-12, pl: dot(n, V[0]), sg: dt > 0 ? 1 : -1};
+  });
+  const canhL = dsCanh.map(e => ({p: pts[e[0]], q: pts[e[1]], sec: e[2] === 1}));
+  return {mat: mat, canh: canhL};
+}
+// Điểm p (camera) có bị mặt trước nào che không. m: lề an toàn (đơn vị camera), eps: sai số độ sâu
+function khuatBoi(p, mat, m, eps) {
+  for (let j = 0; j < mat.length; j++) {
+    const f = mat[j];
+    if (!trongDa(p[0], p[1], f, m)) continue;
+    const zF = (f.pl - f.n[0]*p[0] - f.n[1]*p[1]) / f.n[2];
+    if (zF > p[2] + eps) return true;
+  }
+  return false;
+}
+function trongDa(x, y, f, m) {
+  const V = f.V, n = V.length;
+  for (let i = 0; i < n; i++) {
+    const A1 = V[i], B1 = V[(i+1) % n];
+    const ex = B1[0] - A1[0], ey = B1[1] - A1[1];
+    const len = Math.hypot(ex, ey) || 1;
+    const dist = (ex*(y - A1[1]) - ey*(x - A1[0])) / len;
+    if (f.sg * dist <= m) return false;
+  }
+  return true;
+}
+// Chia một cạnh thành các đoạn nhìn thấy / khuất (tìm mốc chuyển bằng chia đôi)
+function chiaDoan(p, q, mat, m, eps) {
+  const N = 40, ts = [], vis = [];
+  for (let i = 0; i <= N; i++) { const t = i / N; ts.push(t); vis.push(!khuatBoi(lerp3(p, q, t), mat, m, eps)); }
+  const moc = [0];
+  for (let i = 0; i < N; i++) {
+    if (vis[i] === vis[i+1]) continue;
+    let lo = ts[i], hi = ts[i+1];
+    for (let it = 0; it < 12; it++) {
+      const mid = (lo + hi) / 2;
+      const v = !khuatBoi(lerp3(p, q, mid), mat, m, eps);
+      if (v === vis[i]) lo = mid; else hi = mid;
+    }
+    moc.push((lo + hi) / 2);
+  }
+  moc.push(1);
+  const doan = [];
+  for (let i = 0; i < moc.length - 1; i++) {
+    const t0 = moc[i], t1 = moc[i+1], tm = (t0 + t1) / 2;
+    doan.push({t0: t0, t1: t1, hien: !khuatBoi(lerp3(p, q, tm), mat, m, eps)});
+  }
+  return doan;
+}
+
+// ===================== VẼ =====================
+function veNgay() {
+  if (!canh) return;
+  const w = canh.clientWidth, hg = canh.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
+  canh.width = Math.round(w * dpr); canh.height = Math.round(hg * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, hg);
+
+  if (w < 10 || hg < 10) { dangDoi = false; return; }
+  const d = dinhChop(), md = diemCat(d), hp = heTrucNhin(), c = tamHinh();
+  const Lt = TI_LE_NHAC * h * tach;               // độ nhấc hiện tại của chóp nhỏ
+  const camera = p => { const q = sub(p, c); return [dot(q, hp.r), dot(q, hp.u), dot(q, hp.v)]; };
+  const nh = p => [p[0], p[1], p[2] + Lt];
+  // Khung nhìn: phóng cho vừa hình và đưa hình vào giữa; làm mượt khi đổi cỡ hay khi tách
+  const hopHinh = [d.S, d.A, d.B, d.C, d.D, nh(d.S), nh(md.M), nh(md.N), nh(md.P), nh(md.Q)].map(camera);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  hopHinh.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+  const sT = 0.7 * Math.min(w / Math.max(x1 - x0, 1), hg / Math.max(y1 - y0, 1));
+  const cxT = (x0 + x1) / 2, cyT = (y0 + y1) / 2;
+  if (!khungNhin.co) khungNhin = {s: sT, cx: cxT, cy: cyT, co: true};
+  else {
+    const f = 1 - Math.exp(-dtKhung * 8);
+    khungNhin.s += (sT - khungNhin.s) * f;
+    khungNhin.cx += (cxT - khungNhin.cx) * f;
+    khungNhin.cy += (cyT - khungNhin.cy) * f;
+  }
+  const s = khungNhin.s;
+  dangDoi = Math.abs(sT - s) > 0.002 * s || Math.abs(cxT - khungNhin.cx) > 0.002 || Math.abs(cyT - khungNhin.cy) > 0.002;
+  const man = p => ({x: w/2 + s * (p[0] - khungNhin.cx), y: hg/2 - s * (p[1] - khungNhin.cy)});
+
+  // Khối F: chóp cụt ABCD.MNPQ (cố định). Khối G: chóp nhỏ S.MNPQ (nhấc lên).
+  const Fw = {A: d.A, B: d.B, C: d.C, D: d.D, M: md.M, N: md.N, P: md.P, Q: md.Q};
+  const Gw = {S: nh(d.S), M: nh(md.M), N: nh(md.N), P: nh(md.P), Q: nh(md.Q)};
+  const F = {}, G = {};
+  Object.keys(Fw).forEach(n => F[n] = camera(Fw[n]));
+  Object.keys(Gw).forEach(n => G[n] = camera(Gw[n]));
+  const mauNho = tron(MAU.ben, MAU.nho, Math.min(1, tach * 2));
+  const matF = MAT_F.map(f => f);  // mặt của F
+  const matG = [
+    {ds: ['M', 'N', 'P', 'Q'], mau: MAU.tiet}, {ds: ['S', 'M', 'N'], mau: mauNho},
+    {ds: ['S', 'N', 'P'], mau: mauNho}, {ds: ['S', 'P', 'Q'], mau: mauNho}, {ds: ['S', 'Q', 'M'], mau: mauNho}
+  ];
+  const kF = khoiCam(F, matF, CANH_F), kG = khoiCam(G, matG, CANH_G);
+  const tat = [...kF.mat, ...kG.mat].filter(f => f.phia);
+  const m = 1.5 / s, eps = 1e-5;
+  const thuTu = Math.sin(gocDung) >= 0 ? [kF, kG] : [kG, kF];   // khối gần người xem vẽ sau
+
+  // 1. Mặt (tô đặc, có đổ bóng nhẹ theo hướng nhìn)
+  ctx.lineJoin = 'round';
+  thuTu.forEach(kh => kh.mat.forEach(f => {
+    if (!f.phia) return;
+    ctx.beginPath();
+    f.V.forEach((p, i) => { const q = man(p); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); });
+    ctx.closePath();
+    const sh = Math.min(1.08, Math.max(0.8, 0.84 + 0.28 * dot(f.n, LUM)));
+    ctx.fillStyle = toCss(f.mau, sh);
+    ctx.fill();
+  }));
+  // 2. Thiết diện trong khối nguyên: tô vàng mờ, mờ dần khi tách
+  if (tach < 0.995) {
+    ctx.beginPath();
+    ['M', 'N', 'P', 'Q'].forEach((n, i) => { const q = man(F[n]); if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255,212,59,' + (0.55 * (1 - tach)).toFixed(3) + ')';
+    ctx.fill();
+  }
+  // 3. Cạnh: nét liền nếu nhìn thấy, nét đứt nếu khuất
+  ctx.lineCap = 'round';
+  [kF, kG].forEach(kh => kh.canh.forEach(e => {
+    chiaDoan(e.p, e.q, tat, m, eps).forEach(r => {
+      const sa = man(lerp3(e.p, e.q, r.t0)), sb = man(lerp3(e.p, e.q, r.t1));
+      ctx.beginPath(); ctx.moveTo(sa.x, sa.y); ctx.lineTo(sb.x, sb.y);
+      if (r.hien) {
+        ctx.setLineDash([]);
+        ctx.strokeStyle = e.sec ? '#d9480f' : '#0f3d3e';
+        ctx.lineWidth = e.sec ? 3 : 2.2;
+      } else {
+        ctx.setLineDash([7, 6]);
+        ctx.strokeStyle = e.sec ? '#f08c60' : '#6b8a88';
+        ctx.lineWidth = e.sec ? 2.4 : 1.8;
+      }
+      ctx.stroke();
+    });
+  }));
+  ctx.setLineDash([]);
+  // 4. Điểm đỉnh
+  ctx.fillStyle = '#14302f';
+  [F.A, F.B, F.C, F.D, G.S].forEach(p => { const q = man(p); ctx.beginPath(); ctx.arc(q.x, q.y, 3.5, 0, Math.PI * 2); ctx.fill(); });
+
+  // 5. Nhãn: đặt ra xa tâm hình, gom các đỉnh trùng nhau thành một nhãn (ví dụ "S ≡ O")
+  const vt = {};
+  ['A', 'B', 'C', 'D', 'M', 'N', 'P', 'Q'].forEach(n => vt[n] = man(F[n]));
+  vt.S = man(G.S);
+  if (kieu === 'deu') vt.O = man(camera(d.O));
+  const cacNhan = cheDo === 'gn' ? [...dat] : ['S', 'A', 'B', 'C', 'D', 'M', 'N', 'P', 'Q'].concat(kieu === 'deu' ? ['O'] : []);
+  const gom = [];
+  cacNhan.forEach(n => {
+    const p = vt[n];
+    const g = gom.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 6);
+    if (g) g.ten.push(n); else gom.push({x: p.x, y: p.y, ten: [n]});
+  });
+  const tam = {x: w/2, y: hg/2};
+  ctx.font = 'bold 17px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  gom.forEach(g => {
+    const dx = g.x - tam.x, dy = g.y - tam.y, len = Math.hypot(dx, dy) || 1;
+    let x = g.x + dx / len * 34, y = g.y + dy / len * 34;
+    if (Math.abs(dx) < 10) x = g.x + 26;
+    const chu = g.ten.length > 1 ? g.ten.join(' ≡ ') : (g.ten[0] === 'O' ? '(O)' : g.ten[0]);
+    ctx.lineWidth = 4; ctx.strokeStyle = '#f4f9f8'; ctx.strokeText(chu, x, y);
+    ctx.fillStyle = (g.ten[0] === 'O' && g.ten.length === 1) ? '#4c6664' : '#14302f';
+    ctx.fillText(chu, x, y);
+  });
+
+  // 6. Đặt tay nắm, ô thả và mốc đo lên đúng vị trí trên hình
+  const tayEl = $('tay');
+  tayEl.style.left = vt.M.x + 'px'; tayEl.style.top = vt.M.y + 'px';
+  ['C', 'D', 'M', 'N', 'P', 'Q'].forEach(n => {
+    const el = document.querySelector('.o[data-o="' + n + '"]');
+    el.style.left = vt[n].x + 'px'; el.style.top = vt[n].y + 'px';
+  });
+  geo = {S: man(camera(d.S)), A: man(camera(d.A))};
+}
+
+// Khung hình: làm mượt khi tách và khi tự xoay
+function ve() {
+  if (dangVe) return;
+  dangVe = true;
+  requestAnimationFrame(khung);
+}
+function khung(now) {
+  const dt = lanCuoi ? Math.min(0.05, (now - lanCuoi) / 1000) : 0.016;
+  lanCuoi = now;
+  dtKhung = dt;
+  dangVe = false;
+  let conChay = false;
+  if (Math.abs(tach - tachDich) > 0.0005) { tach += (tachDich - tach) * (1 - Math.exp(-dt * 7)); conChay = true; }
+  else tach = tachDich;
+  if (dangXoay) { gocNgang += dt * 0.35; conChay = true; }
+  veNgay();
+  capNhatMoTa();
+  if (conChay || dangDoi) ve();
+}
+function capNhatMoTa() {
+  const t = 'Hình chóp ' + (kieu === 'deu' ? 'đều S.ABCD' : 'S.ABCD có SA vuông góc đáy') + ', đáy hình vuông cạnh ' + so(a, 1) +
+    ' đv, chiều cao ' + so(h, 1) + ' đv. Mặt phẳng song song đáy cắt SA tại M với k = ' + so(k, 3) + '. ' +
+    (tach > 0.5 ? 'Chóp nhỏ S.MNPQ đã tách lên, thiết diện MNPQ màu vàng.' : 'Khối còn nguyên.');
+  if (t !== moTaCu) { moTaCu = t; $('moTa').textContent = t; $('san').setAttribute('aria-label', t); }
+}
+
+// ===================== SỐ LIỆU =====================
+function capNhatSo() {
+  const V = a * a * h / 3, kv = k * k * k, vNho = kv * V, vCon = V - vNho;
+  $('cKetQua').textContent = so(k * a) + ' đv';
+  $('sKetQua').textContent = so(k * k * a * a) + ' đv²';
+  $('vKetQua').textContent = so(V) + ' đv³';
+  $('vNhoKetQua').textContent = so(vNho) + ' đv³';
+  $('vConKetQua').textContent = so(vCon) + ' đv³';
+  $('thNho').style.height = (kv * 100).toFixed(2) + '%';
+  $('thCon').style.height = ((1 - kv) * 100).toFixed(2) + '%';
+  $('gtNho').textContent = so(kv, 3) + ' V';
+  $('gtCon').textContent = so(1 - kv, 3) + ' V';
+  if (!daDuDoan && cheDo !== 'tt') {
+    ['gtNho', 'gtCon'].forEach(i => $(i).textContent = '?');
+    ['thNho', 'thCon'].forEach(i => $(i).style.height = '0%');
+    ['vNhoKetQua', 'vConKetQua'].forEach(i => $(i).textContent = 'Dự đoán trước');
+  }
+}
+function dongBo() {
+  $('tA').value = a; $('tH').value = h; $('tK').value = k;
+  if (document.activeElement !== $('nK')) $('nK').value = k.toFixed(3);
+  $('raA').textContent = so(a, 1) + ' đv';
+  $('raH').textContent = so(h, 1) + ' đv';
+  $('raK').textContent = so(k, 3);
+  $('kieuDeu').setAttribute('aria-pressed', String(kieu === 'deu'));
+  $('kieuSA').setAttribute('aria-pressed', String(kieu === 'sa'));
+  capNhatSo();
+  ve();
+}
+function datK(v) { k = kep(Math.round(v * 1000) / 1000, GIOI_HAN_K[0], GIOI_HAN_K[1]); dongBo(); }
+function gocNhin(ten) {
+  if (ten === 'tren') { gocNgang = -70 * DEG; gocDung = 90 * DEG; }
+  else if (ten === 'thang') { gocNgang = -80 * DEG; gocDung = 8 * DEG; }
+  else { gocNgang = MAC_DINH.ngang * DEG; gocDung = MAC_DINH.dung * DEG; }
+  ve();
+}
+
+// ===================== PHẢN HỒI, CHẾ ĐỘ =====================
+function thongBao(chu, dung) {
+  const p = $('phanHoi');
+  p.textContent = chu;
+  p.dataset.loai = dung === true ? 'dung' : (dung === false ? 'sai' : '');
+  DocTo.noi(chu);
+}
+function capNhatTienDo() { taO(); $('tienDo').textContent = 'Đã gắn đúng: ' + dungDem + ' trên 6 nhãn'; }
+function taO() { document.querySelectorAll('[data-ta]').forEach(o => o.setAttribute('aria-label', o.dataset.ta + (o.classList.contains('da-gan') ? ': ' + o.dataset.o : ', chưa có nhãn'))); }
+function datLaiGan() {
+  dat = new Set(NHAN_CHO_SAN); dungDem = 0;
+  document.querySelectorAll('.the.da-gan, .o.da-gan').forEach(el => el.classList.remove('da-gan'));
+  capNhatTienDo();
+}
+function chonCheDo(ten, imLang) {
+  cheDo = ten;
+  ['kp', 'gn', 'tt'].forEach(c => $('tab-' + c).setAttribute('aria-pressed', String(c === ten)));
+  document.querySelectorAll('[data-chedo]').forEach(el => { el.hidden = !el.dataset.chedo.split(' ').includes(ten); });
+  $('huongDan').textContent = HUONG[ten];
+  $('bai').classList.remove('dang-chon');
+  if (ten === 'gn') { tachDich = 0; if (giamChuyen) tach = 0; datLaiGan(); }
+  if (!imLang) thongBao(MO_CHE_DO[ten], null);
+  dongBo();
+}
+function khiTha(ma, o) {
+  if (cheDo !== 'gn' || dat.has(o)) return;
+  if (ma === o) {
+    dat.add(o); dungDem++;
+    const the = document.querySelector('.the[data-the="' + ma + '"]');
+    if (the) the.classList.add('da-gan');
+    const slot = document.querySelector('.o[data-o="' + o + '"]');
+    if (slot) slot.classList.add('da-gan');
+    capNhatTienDo();
+    if (dungDem === 6) thongBao('Hoàn thành: đã gắn đúng cả 6 nhãn. Bấm Xoá hết nhãn để làm lại.', true);
+    else thongBao('Đúng: ' + DUNG_NHAN[o], true);
+    ve();
+  } else {
+    thongBao('Chưa đúng: điểm này không phải ' + ma + '. ' + LY_NHAN[o], false);
+  }
+}
+function kiemTra() {
+  const chon = document.querySelector('input[name=thu]:checked');
+  if (!chon) { thongBao('Chọn một yêu cầu trong danh sách, rồi bấm Kiểm tra.', null); return; }
+  const T = THU_THACH[Number(chon.value)];
+  if (Math.abs(k - T.k) <= DUNG_SAI_K + 1e-9) thongBao('Đúng: k = ' + so(k, 3) + '. ' + T.dung, true);
+  else thongBao('Chưa đúng: ' + T.sai(k) + ' Hãy chỉnh k rồi kiểm tra lại.', false);
+}
+
+// ===================== SỰ KIỆN =====================
+const san = $('san');
+san.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  keoDau = {x: e.clientX, y: e.clientY};
+  san.setPointerCapture(e.pointerId);
+  san.focus({preventScroll: true});
+});
+san.addEventListener('pointermove', e => {
+  if (!keoDau) return;
+  gocNgang += (e.clientX - keoDau.x) * 0.01;
+  gocDung = kep(gocDung - (e.clientY - keoDau.y) * 0.01, -89.5 * DEG, 89.5 * DEG);
+  keoDau = {x: e.clientX, y: e.clientY};
+  ve();
+});
+const thaKeo = () => { keoDau = null; };
+san.addEventListener('pointerup', thaKeo);
+san.addEventListener('pointercancel', thaKeo);
+san.addEventListener('keydown', e => {
+  const buoc = 5 * DEG;
+  if (e.key === 'ArrowLeft') gocNgang -= buoc;
+  else if (e.key === 'ArrowRight') gocNgang += buoc;
+  else if (e.key === 'ArrowUp') gocDung = kep(gocDung + buoc, -89.5 * DEG, 89.5 * DEG);
+  else if (e.key === 'ArrowDown') gocDung = kep(gocDung - buoc, -89.5 * DEG, 89.5 * DEG);
+  else return;
+  e.preventDefault();
+  ve();
+});
+// Tay nắm M: kéo dọc cạnh SA để đổi k (SM/SA)
+const tay = $('tay');
+tay.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  keoTay = true;
+  tay.setPointerCapture(e.pointerId);
+  e.stopPropagation();
+});
+tay.addEventListener('pointermove', e => {
+  if (!keoTay || !geo) return;
+  const r = san.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  const vx = geo.A.x - geo.S.x, vy = geo.A.y - geo.S.y, L2 = vx*vx + vy*vy;
+  if (L2 < 16) return;
+  datK(((px - geo.S.x) * vx + (py - geo.S.y) * vy) / L2);
+});
+const thaTay = () => { keoTay = false; };
+tay.addEventListener('pointerup', thaTay);
+tay.addEventListener('pointercancel', thaTay);
+tay.addEventListener('keydown', e => {
+  let dk = 0;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') dk = 0.01;
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') dk = -0.01;
+  else return;
+  e.preventDefault(); e.stopPropagation();
+  datK(k + dk);
+});
+
+$('tab-kp').addEventListener('click', () => chonCheDo('kp'));
+$('tab-gn').addEventListener('click', () => chonCheDo('gn'));
+$('tab-tt').addEventListener('click', () => chonCheDo('tt'));
+$('nutChuTo').addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('chu-to');
+  $('nutChuTo').setAttribute('aria-pressed', String(on));
+  ve();
+});
+$('kieuDeu').addEventListener('click', () => { kieu = 'deu'; dongBo(); });
+$('kieuSA').addEventListener('click', () => { kieu = 'sa'; dongBo(); });
+$('tA').addEventListener('input', e => { a = parseFloat(e.target.value); dongBo(); });
+$('tH').addEventListener('input', e => { h = parseFloat(e.target.value); dongBo(); });
+$('tK').addEventListener('input', e => datK(parseFloat(e.target.value)));
+$('nK').addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= GIOI_HAN_K[0] && v <= GIOI_HAN_K[1]) datK(v); });
+$('nK').addEventListener('change', () => { $('nK').value = k.toFixed(3); });
+$('nutTren').addEventListener('click', () => gocNhin('tren'));
+$('nutThang').addEventListener('click', () => gocNhin('thang'));
+$('nutSGK').addEventListener('click', () => gocNhin('sgk'));
+$('nutXoay').addEventListener('click', () => {
+  if (giamChuyen) { thongBao('Tự xoay đang tắt vì máy bật chế độ giảm chuyển động.', null); return; }
+  dangXoay = !dangXoay;
+  $('nutXoay').textContent = dangXoay ? 'Tạm dừng' : 'Tự xoay';
+  $('nutXoay').setAttribute('aria-pressed', String(dangXoay));
+  ve();
+});
+$('nutCat').addEventListener('click', () => {
+  daDuDoan = true; capNhatSo();
+  tachDich = 1; if (giamChuyen) tach = 1;
+  thongBao('Đã cắt: chóp nhỏ S.MNPQ có thể tích ' + so(k**3, 3) + ' V; phần còn lại ' + so(1 - k**3, 3) + ' V.', null);
+  ve();
+});
+$('nutGhep').addEventListener('click', () => {
+  tachDich = 0; if (giamChuyen) tach = 0;
+  thongBao('Đã ghép lại khối chóp S.ABCD.', null);
+  ve();
+});
+$('nutXoaNhan').addEventListener('click', () => {
+  datLaiGan(); ve();
+  thongBao('Đã xoá nhãn đã gắn. S, A, B là nhãn cho sẵn nên vẫn còn.', null);
+});
+$('nutKiemTra').addEventListener('click', kiemTra);
+document.querySelectorAll('[data-du]').forEach(b => b.addEventListener('click', () => {
+  daDuDoan = true; datK(0.5);
+  const KQ = {
+    '2': 'Chưa đúng: cắt đôi chiều cao không chia đôi thể tích. Thể tích tỉ lệ với k³ = (0,5)³ = 0,125 = 1/8.',
+    '4': 'Chưa đúng: (0,5)² = 1/4 là tỉ số diện tích thiết diện, không phải thể tích. Thể tích tỉ lệ với k³ = 1/8.',
+    '8': 'Đúng: k³ = (0,5)³ = 0,125 = 1/8, nên chóp nhỏ S.MNPQ bằng 1/8 chóp lớn.'
+  };
+  thongBao(KQ[b.dataset.du] + ' Đã đặt k = 0,500; bấm Cắt để kiểm tra.', b.dataset.du === '8');
+}));
+$('nutDatLai').addEventListener('click', () => {
+  daDuDoan = false;
+  kieu = MAC_DINH.kieu; a = MAC_DINH.a; h = MAC_DINH.h; k = MAC_DINH.k;
+  gocNhin('mac dinh');
+  tachDich = 0; if (giamChuyen) tach = 0;
+  dangXoay = false;
+  $('nutXoay').textContent = 'Tự xoay'; $('nutXoay').setAttribute('aria-pressed', 'false');
+  document.querySelectorAll('input[name=thu]').forEach(r => r.checked = false);
+  if (cheDo === 'gn') datLaiGan();
+  thongBao('Đã đặt lại hình về trạng thái ban đầu.', null);
+  dongBo();
+});
+
+// Nút Nghe: đọc nội dung của thẻ; máy không có giọng Việt thì báo trong trang
+document.querySelectorAll('[data-nghe]').forEach(b => b.addEventListener('click', () => {
+  const chu = $(b.dataset.nghe).textContent.replace(/\s+/g, ' ').trim();
+  if (!DocTo.noi(chu, true)) document.querySelector('[data-doc-trang-thai]').textContent = 'Máy này chưa có giọng đọc tiếng Việt.';
+}));
+
+// ===================== KHỞI ĐỘNG =====================
+canh = $('canh');
+ctx = canh.getContext('2d');
+new ResizeObserver(() => ve()).observe(canh);
+KeoTha($('bai'), khiTha);
+chonCheDo('kp', true);
+</script>
+</body>
+</html>

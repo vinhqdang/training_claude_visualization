@@ -183,3 +183,49 @@ Từ mô phỏng này, soạn phiếu học tập một trang A4 cho học sinh 
 Tạo ba mức nhiệm vụ trên cùng mô phỏng: cơ bản (có hướng dẫn từng bước), chuẩn, nâng cao (tự thiết kế phép đo).
 Học sinh tự chọn mức; không gắn nhãn giỏi hay yếu.
 ```
+
+## Khối nâng cấp
+
+Dùng ở giai đoạn 2, sau khi khung cơ bản đã đúng. Gửi tiếp trong cùng cuộc trò chuyện.
+
+```text
+Nâng cấp trang này, giữ nguyên nội dung đã đúng.
+- Kéo thả phải làm được bằng chuột, bằng chạm, và bằng bấm chọn thẻ rồi bấm vào chỗ.
+- Chỉ dùng bàn phím (Tab, Enter, mũi tên) vẫn làm được mọi việc; thấy rõ đang đứng ở đâu.
+- Nút "Nghe" đọc tiếng Việt bằng giọng của trình duyệt. Máy không có giọng Việt thì hiện dòng báo, không im lặng.
+- Phản hồi đúng, sai bằng chữ kèm gợi ý, không chỉ bằng màu.
+- Mỗi ảnh có chữ thay thế tả điều nhìn thấy. Chuyển động có nút tạm dừng.
+```
+
+### Xoá nhãn, kéo thả
+
+```text
+Thêm nút "Xoá hết nhãn". Bấm vào thì mọi tên trên hình thành thẻ xáo trộn trong khay.
+Học sinh kéo thẻ về đúng chỗ. Đúng thì giữ lại. Sai thì trả về khay và gợi ý, chưa nói đáp án.
+Đếm số lần đúng ngay. Có nút Chơi lại và Xem đáp án.
+```
+
+### Ảnh thật
+
+```text
+Mỗi mục có một ảnh, để src="ANH_ten" (ví dụ ANH_hue). Không dùng địa chỉ ảnh từ web, không tự vẽ ảnh thay thế.
+Dưới ảnh ghi tên tác giả và giấy phép. Alt tả điều nhìn thấy.
+```
+
+Tải file về, mở [công cụ chèn ảnh](../05-bai-tap/mau-thiet-lap/chen-anh.html) rồi chọn ảnh. Nguồn ảnh nên dùng: [Wikimedia Commons](https://commons.wikimedia.org/), ảnh thầy cô tự chụp. Có sẵn [18 ảnh đã ghi nguồn](../hinh/tu-lieu/NGUON-ANH.html).
+
+### Giọng đọc
+
+```text
+Thêm nút "Nghe" ở mỗi mục và nút "Bật giọng đọc" cho cả trang, dùng speechSynthesis, giọng vi-VN.
+Nếu máy không có giọng tiếng Việt, hiện dòng "Máy này chưa có giọng đọc tiếng Việt". Có nút dừng.
+```
+
+Giọng đọc có sẵn hay không tuỳ máy và trình duyệt, nên phải thử trên chính máy học sinh sẽ dùng.
+
+### Kiểm tra tiếp cận
+
+```text
+Hãy rà trang này cho học sinh khuyết tật: chỉ dùng bàn phím; nhìn kém, phóng chữ 200%; không phân biệt được màu; dùng trình đọc màn hình.
+Liệt kê chỗ chưa dùng được, xếp theo mức cản trở, rồi chờ tôi chọn cái cần sửa.
+```
