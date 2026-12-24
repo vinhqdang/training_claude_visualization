@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô hình 3D: Hình dạng phân tử theo VSEPR</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng cho mô phỏng phân tử ---- */
+[hidden]{display:none!important}
+.san{position:relative;height:440px;border-radius:12px;overflow:hidden;background:#14302f;touch-action:none;outline:none}
+@media(max-width:520px){.san{height:340px}}
+.san canvas{position:absolute;inset:0;width:100%;height:100%}
+.lop-nhan{position:absolute;inset:0;pointer-events:none}
+.nhan3d{position:absolute;transform:translate(-50%,-50%);color:#fff;font-size:16px;font-weight:700;line-height:1;white-space:nowrap;text-shadow:0 0 3px #14302f,0 0 3px #14302f,0 0 6px #14302f}
+.nhan3d.cung{color:#ffe066}
+.thongbao{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#fff;background:#14302f;font-size:16px}
+.ghichu{font-size:14px;color:var(--mo);margin:10px 0 0}
+.luoi-ptu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.luoi-ptu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.luoi-ptu button{padding:6px 4px;font-size:16px}
+.chu-thich{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:12px}
+.chu-thich span{display:inline-flex;align-items:center;gap:6px}
+.cham{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #8aa5a2;flex:none}
+.ttin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0}
+.ttin dt{color:var(--mo)}
+.ttin dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.dapan{display:grid;gap:8px;margin-top:10px}
+.dapan button{width:100%;text-align:left}
+.dapan button.dung{background:var(--luc);border-color:var(--luc);color:#fff}
+.dapan button.sai{background:#fff5f5;border-color:#c92a2a;color:#c92a2a}
+.phanhoi{min-height:52px;margin:12px 0 0;font-weight:600}
+.phanhoi.dung{color:var(--luc)}.phanhoi.sai{color:#c92a2a}
+.diem{font-size:18px;font-weight:700;margin-top:12px}
+ul.gon{margin:6px 0 0;padding-left:20px}ul.gon li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>Mô hình 3D: Hình dạng phân tử theo VSEPR</h1><p>Hoá học 10 · Chuyên đề · Dự đoán hình dạng phân tử từ số cặp electron quanh nguyên tử trung tâm</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung">
+      <div class="san" id="san" tabindex="0" aria-label="Mô hình phân tử ba chiều. Kéo để xoay, cuộn để phóng to.">
+        <canvas id="canh"></canvas>
+        <div class="lop-nhan" id="lopNhan"></div>
+        <div class="thongbao" id="thongBao" hidden></div>
+      </div>
+      <div class="nut">
+        <button type="button" id="nutPhong">+ Phóng to</button>
+        <button type="button" id="nutThu">− Thu nhỏ</button>
+        <button type="button" id="nutTuQuay" aria-pressed="false">Tự quay: tắt</button>
+        <button type="button" id="nutGocNhin">Đặt lại góc nhìn</button>
+      </div>
+      <p class="ghichu">Kéo chuột hoặc ngón tay để xoay. Cuộn chuột hoặc chụm hai ngón để phóng. Khi đã bấm vào khung hình, dùng phím mũi tên để xoay và phím + / − để phóng.</p>
+      <div class="chu-thich" id="chuGiai" aria-label="Chú giải màu"></div>
+    </section>
+
+    <section class="khung">
+      <h2>Điều khiển</h2>
+      <div class="luoi-ptu" id="luoiPT"></div>
+      <div class="nut">
+        <button type="button" id="nutCapE" aria-pressed="true">Cặp electron riêng</button>
+        <button type="button" id="nutNhan" aria-pressed="true">Nhãn nguyên tử</button>
+        <button type="button" id="nutCung" aria-pressed="true">Cung đo góc</button>
+      </div>
+
+      <div id="khungTT" style="margin-top:16px">
+        <h2>Thông tin</h2>
+        <dl class="ttin">
+          <dt>Công thức</dt><dd id="ttCongThuc"></dd>
+          <dt>Dạng VSEPR</dt><dd id="ttVsepr"></dd>
+          <dt>Hình dạng</dt><dd id="ttHinh"></dd>
+          <dt>Góc liên kết</dt><dd id="ttGoc"></dd>
+          <dt>Độ dài liên kết</dt><dd id="ttDoDai"></dd>
+        </dl>
+      </div>
+
+      <div id="khungDo" hidden style="margin-top:16px">
+        <h2>Đố em: Hình dạng phân tử là gì?</h2>
+        <p style="margin:0">Câu <span id="doCau">1</span> / <span id="doTong">8</span>. Quan sát mô hình, chọn một trong bốn hình dạng.</p>
+        <div class="dapan" id="dapAn"></div>
+        <p class="phanhoi" id="phanHoi" aria-live="polite"></p>
+        <p class="diem" id="doDiem">Điểm: 0 / 0 câu đúng</p>
+        <div class="nut"><button type="button" class="chinh" id="nutTiep" hidden>Câu tiếp theo</button></div>
+      </div>
+
+      <div class="nut">
+        <button type="button" id="nutDo" aria-pressed="false">Chế độ Đố em</button>
+        <button type="button" id="nutDatLai">Đặt lại</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="khung nen2"><h2>Nhiệm vụ học tập</h2><div class="poe">
+    <div><h3>Dự đoán</h3><ul class="gon">
+      <li>Trước khi bấm gì, hãy đoán: CH₄ có dạng hình học nào? Vì sao bốn cặp electron liên kết cần xếp cách xa nhau nhất có thể?</li>
+      <li>Đoán góc H–O–H trong H₂O: lớn hơn, bằng hay nhỏ hơn 109,5° của CH₄?</li>
+    </ul></div>
+    <div><h3>Quan sát</h3><ul class="gon">
+      <li>Chọn H₂O, bật “Cặp electron riêng” và “Cung đo góc”. Góc H–O–H bằng bao nhiêu?</li>
+      <li>Chọn PCl₅. Có mấy loại góc giữa các liên kết? Mỗi góc nối những nguyên tử nào?</li>
+      <li>Chọn NH₃ rồi CH₄. Số cặp electron riêng thay đổi thế nào, và góc liên kết thay đổi ra sao?</li>
+    </ul></div>
+    <div><h3>Giải thích</h3><ul class="gon">
+      <li>Vì sao góc trong NH₃ (107°) và H₂O (104,5°) đều nhỏ hơn 109,5° của CH₄, dù ba phân tử này đều có cấu trúc tứ diện?</li>
+      <li>Vì sao PCl₅ có cả góc 90° và 120°, còn CH₄ chỉ có một loại góc?</li>
+      <li>Dựa vào VSEPR, hãy giải thích vì sao CO₂ là đường thẳng còn SO₂ là gấp khúc.</li>
+    </ul></div>
+  </div></section>
+
+  <details><summary>Giới hạn của mô hình</summary>
+    <ul class="gon">
+      <li>Thuyết VSEPR chỉ dự đoán hình dạng và góc liên kết gần đúng. Mô hình không cho biết năng lượng liên kết hay tính chất hoá học của chất.</li>
+      <li>Hình vẽ không theo tỉ lệ thật về kích thước nguyên tử: bán kính được chọn để dễ nhìn. Độ dài liên kết và góc lấy từ bảng số liệu của bài học.</li>
+      <li>Cặp electron riêng và liên kết được vẽ đơn giản (thuỳ trong suốt và thanh nối). Đây không phải ảnh chụp mật độ electron thật.</li>
+      <li>SO₂ được vẽ với hai liên kết đôi giống nhau để đơn giản hoá cách biểu diễn.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+
+<script src="vendor/three.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';s.onload=function(){khoiDong()};document.head.appendChild(s)"></script>
+<script>
+// ===================== DỮ LIỆU (giáo viên có thể sửa ở đây) =====================
+// Mỗi phân tử: công thức, dạng VSEPR, hình dạng, góc liên kết, độ dài liên kết (pm).
+// kieu: cách dựng hình; cap: số cặp electron riêng; bac: bậc liên kết của từng nhánh.
+const PHAN_TU = [
+  {id:'CO2',  cthuc:'CO<sub>2</sub>',  vsepr:'AX<sub>2</sub>',          kieu:'thang',     hinh:'Đường thẳng',          goc:'180°',        gocSo:[180],        dlSo:[116],      dlHien:'116 pm',                         nt:'C', ben:['O','O'],                 bac:[2,2],           cap:0},
+  {id:'BF3',  cthuc:'BF<sub>3</sub>',  vsepr:'AX<sub>3</sub>',          kieu:'phang',     hinh:'Tam giác phẳng',       goc:'120°',        gocSo:[120],        dlSo:[131],      dlHien:'131 pm',                         nt:'B', ben:['F','F','F'],             bac:[1,1,1],         cap:0},
+  {id:'SO2',  cthuc:'SO<sub>2</sub>',  vsepr:'AX<sub>2</sub>E',         kieu:'chuV',      hinh:'Gấp khúc (chữ V)',     goc:'≈ 119,5°',    gocSo:[119.5],      dlSo:[143],      dlHien:'143 pm',                         nt:'S', ben:['O','O'],                 bac:[2,2],           cap:1},
+  {id:'CH4',  cthuc:'CH<sub>4</sub>',  vsepr:'AX<sub>4</sub>',          kieu:'tuDien',    hinh:'Tứ diện đều',          goc:'109,5°',      gocSo:[109.5],      dlSo:[109],      dlHien:'109 pm',                         nt:'C', ben:['H','H','H','H'],         bac:[1,1,1,1],       cap:0},
+  {id:'NH3',  cthuc:'NH<sub>3</sub>',  vsepr:'AX<sub>3</sub>E',         kieu:'chopTG',    hinh:'Chóp tam giác',        goc:'107°',        gocSo:[107],        dlSo:[101],      dlHien:'101 pm',                         nt:'N', ben:['H','H','H'],             bac:[1,1,1],         cap:1},
+  {id:'H2O',  cthuc:'H<sub>2</sub>O',  vsepr:'AX<sub>2</sub>E<sub>2</sub>', kieu:'chuV',   hinh:'Gấp khúc (chữ V)',     goc:'104,5°',      gocSo:[104.5],      dlSo:[96],       dlHien:'96 pm',                          nt:'O', ben:['H','H'],                 bac:[1,1],           cap:2},
+  {id:'PCl5', cthuc:'PCl<sub>5</sub>', vsepr:'AX<sub>5</sub>',          kieu:'luongChop', hinh:'Lưỡng chóp tam giác',  goc:'90° và 120°', gocSo:[90,120],     dlSo:[202,214],  dlHien:'202 pm (xích đạo), 214 pm (trục)', nt:'P', ben:['Cl','Cl','Cl','Cl','Cl'], bac:[1,1,1,1,1],   cap:0},
+  {id:'SF6',  cthuc:'SF<sub>6</sub>',  vsepr:'AX<sub>6</sub>',          kieu:'botDien',   hinh:'Bát diện đều',         goc:'90°',         gocSo:[90],         dlSo:[156],      dlHien:'156 pm',                         nt:'S', ben:['F','F','F','F','F','F'], bac:[1,1,1,1,1,1],   cap:0}
+];
+// Chú giải màu nguyên tử (theo quy ước CPK) và độ lớn hiển thị
+const MAU_NGUYEN_TU = {
+  H:{mau:0xffffff, r:0.22, ten:'hydrogen'},
+  C:{mau:0x9a9a9a, r:0.36, ten:'carbon'},
+  N:{mau:0x3f63ff, r:0.36, ten:'nitrogen'},
+  O:{mau:0xff3b30, r:0.34, ten:'oxygen'},
+  F:{mau:0x90e050, r:0.32, ten:'fluorine'},
+  P:{mau:0xff8000, r:0.40, ten:'phosphorus'},
+  S:{mau:0xffd43b, r:0.42, ten:'sulfur'},
+  Cl:{mau:0x1ff01f, r:0.40, ten:'chlorine'},
+  B:{mau:0xffb5b5, r:0.36, ten:'boron'}
+};
+const THANG_PM = 0.01;            // 1 đơn vị hình vẽ = 100 pm (chỉ để hiển thị)
+const ZOOM = {mac:10.5, nho:4, lon:14};
+const HINH_DANG = ['Đường thẳng','Tam giác phẳng','Gấp khúc (chữ V)','Tứ diện đều','Chóp tam giác','Lưỡng chóp tam giác','Bát diện đều'];
+const SO_CAU_DO = 8;
+const PT_MO_DAU = 0;              // CO2 khi mở trang (không hiện sẵn đáp án của phần Dự đoán)
+// ===================== HÀM TIỆN ÍCH =====================
+const DEG = Math.PI / 180;
+function so(x, n) { return x.toFixed(n === undefined ? 1 : n).replace('.', ','); }
+function tron(mang) { const a = mang.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function kep(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+
+// Khoảng cách camera vừa khung cho phân tử đang chọn: bán kính bao quanh (kể cả thuỳ electron)
+// chiếm khoảng 82 % nửa chiều cao và nửa chiều rộng khung hình, nên phân tử luôn lớn trong khung.
+function zoomVua() {
+  const san = document.getElementById('san');
+  const aspect = san.clientWidth / Math.max(1, san.clientHeight);
+  const h = toaDo(PHAN_TU[ptHienTai]);
+  let R = 0;
+  h.nt.forEach(a => { R = Math.max(R, Math.hypot(a.pos[0], a.pos[1], a.pos[2]) + MAU_NGUYEN_TU[a.el].r); });
+  if (h.cap.length) R = Math.max(R, 1.35); // đầu thuỳ cặp electron riêng: 0,78 + 0,3·1,9 (đơn vị hình)
+  const tanNuaGoc = Math.tan(17.5 * DEG);  // góc nhìn dọc 35°
+  const zDung = R / (0.82 * tanNuaGoc), zNgang = R / (0.82 * tanNuaGoc * aspect);
+  return kep(Math.max(zDung, zNgang), ZOOM.nho, ZOOM.lon);
+}
+
+// Tính toạ độ nguyên tử từ góc và độ dài liên kết thật.
+// Nguyên tử trung tâm ở gốc (0,0,0). Trả về danh sách nguyên tử, liên kết, cặp electron riêng và cung đo góc.
+function toaDo(p) {
+  const d = p.dlSo[0] * THANG_PM;
+  const dAx = (p.dlSo[1] || p.dlSo[0]) * THANG_PM;
+  let lig = [], cap = [], cung = [];
+  switch (p.kieu) {
+    case 'thang':
+      lig = [[0, d, 0], [0, -d, 0]];
+      break;
+    case 'phang':
+      lig = [90, 210, 330].map(a => [d * Math.cos(a * DEG), d * Math.sin(a * DEG), 0]);
+      cung = [{i: 1, j: 2, nhan: p.goc}];
+      break;
+    case 'chuV': {
+      const th = p.gocSo[0] * DEG, s = Math.sin(th / 2), c = Math.cos(th / 2);
+      lig = [[-d * s, d * c, 0], [d * s, d * c, 0]];
+      if (p.cap === 1) cap = [[0, -1, 0]];
+      if (p.cap === 2) cap = [[0, -0.57735, 0.81650], [0, -0.57735, -0.81650]];
+      cung = [{i: 1, j: 2, nhan: p.goc}];
+      break;
+    }
+    case 'tuDien': {
+      const k = d / Math.sqrt(3);
+      lig = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]].map(v => [v[0] * k, v[1] * k, v[2] * k]);
+      cung = [{i: 1, j: 2, nhan: p.goc}];
+      break;
+    }
+    case 'chopTG': {
+      // Ba liên kết N–H tạo góc θ với nhau; cặp electron riêng hướng lên trên (+z).
+      // Từ cos θ = 1 − 1,5·s² suy ra s; độ dài vectơ đơn vị bằng 1 nên c = √(1 − s²).
+      const cosT = Math.cos(p.gocSo[0] * DEG);
+      const s = Math.sqrt((1 - cosT) / 1.5), c = Math.sqrt(1 - s * s);
+      lig = [90, 210, 330].map(a => [d * s * Math.cos(a * DEG), d * s * Math.sin(a * DEG), -d * c]);
+      cap = [[0, 0, 1]];
+      cung = [{i: 1, j: 2, nhan: p.goc}];
+      break;
+    }
+    case 'luongChop':
+      lig = [[0, dAx, 0], [0, -dAx, 0], [d, 0, 0],
+             [d * Math.cos(120 * DEG), 0, d * Math.sin(120 * DEG)],
+             [d * Math.cos(240 * DEG), 0, d * Math.sin(240 * DEG)]];
+      cung = [{i: 1, j: 3, nhan: '90°'}, {i: 3, j: 4, nhan: '120°'}];
+      break;
+    case 'botDien':
+      lig = [[d, 0, 0], [-d, 0, 0], [0, d, 0], [0, -d, 0], [0, 0, d], [0, 0, -d]];
+      cung = [{i: 1, j: 3, nhan: '90°'}];
+      break;
+  }
+  return {
+    nt: [{el: p.nt, pos: [0, 0, 0]}].concat(lig.map((q, k) => ({el: p.ben[k], pos: q}))),
+    lk: lig.map((_, k) => ({a: 0, b: k + 1, bac: p.bac[k]})),
+    cap: cap,
+    cung: cung
+  };
+}
+
+// ===================== TRẠNG THÁI =====================
+let ptHienTai = PT_MO_DAU, yaw = 0.6, nghieng = -0.35, zoom = ZOOM.mac;
+let tuQuay = false, hienCapE = true, hienNhan = true, hienCung = true, cheDoDo = false;
+let daKhoi = false, renderer = null, canvas = null, scene = null, camera = null, nhom = null;
+let nhomCapE = null, nhomCung = null, nhanDOM = [];
+let boCau = [], chiSoCau = 0, soDung = 0, soTra = 0, daTraLoi = false;
+
+// ===================== GIAO DIỆN (không cần three.js) =====================
+function dungLuoiPT() {
+  const luoi = document.getElementById('luoiPT');
+  luoi.innerHTML = '';
+  PHAN_TU.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = p.cthuc;
+    b.setAttribute('aria-pressed', (!cheDoDo && i === ptHienTai) ? 'true' : 'false');
+    b.disabled = cheDoDo;
+    b.addEventListener('click', () => chonPT(i));
+    luoi.appendChild(b);
+  });
+}
+function dungChuGiai() {
+  const box = document.getElementById('chuGiai');
+  let html = '';
+  Object.keys(MAU_NGUYEN_TU).forEach(k => {
+    const m = MAU_NGUYEN_TU[k];
+    html += '<span><i class="cham" style="background:#' + m.mau.toString(16).padStart(6, '0') + '"></i>' + k + ' (' + m.ten + ')</span>';
+  });
+  html += '<span><i class="cham" style="background:rgba(111,216,230,.45)"></i>Cặp electron riêng</span>';
+  box.innerHTML = html;
+}
+function capNhatTT() {
+  const p = PHAN_TU[ptHienTai];
+  document.getElementById('ttCongThuc').innerHTML = p.cthuc;
+  document.getElementById('ttVsepr').innerHTML = p.vsepr;
+  document.getElementById('ttHinh').textContent = p.hinh;
+  document.getElementById('ttGoc').textContent = p.goc;
+  document.getElementById('ttDoDai').textContent = p.dlHien;
+  const nut = document.querySelectorAll('#luoiPT button');
+  nut.forEach((b, i) => { b.setAttribute('aria-pressed', (!cheDoDo && i === ptHienTai) ? 'true' : 'false'); b.disabled = cheDoDo; });
+}
+function chonPT(i) {
+  if (cheDoDo) return;
+  ptHienTai = i;
+  capNhatTT();
+  dungCanhPT();
+}
+function dongBoNut() {
+  const bt = (id, on) => document.getElementById(id).setAttribute('aria-pressed', on ? 'true' : 'false');
+  bt('nutCapE', hienCapE); bt('nutNhan', hienNhan); bt('nutCung', hienCung); bt('nutTuQuay', tuQuay);
+  document.getElementById('nutTuQuay').textContent = 'Tự quay: ' + (tuQuay ? 'bật' : 'tắt');
+  document.getElementById('nutDo').setAttribute('aria-pressed', cheDoDo ? 'true' : 'false');
+  document.getElementById('nutDo').textContent = cheDoDo ? 'Thoát Đố em' : 'Chế độ Đố em';
+  document.getElementById('khungTT').hidden = cheDoDo;
+  document.getElementById('khungDo').hidden = !cheDoDo;
+  capNhatTT();
+}
+function hienLoi() {
+  const tb = document.getElementById('thongBao');
+  tb.hidden = false;
+  tb.innerHTML = '<p>Không tải được thư viện hình ba chiều, hoặc trình duyệt không bật được WebGL. Phần thông tin và “Đố em” vẫn dùng được.</p>';
+}
+
+// ===================== KHỐI 3D (three.js) =====================
+function khoiDong() {
+  if (daKhoi || !window.THREE) return;
+  canvas = document.getElementById('canh');
+  try {
+    renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true});
+  } catch (e) { hienLoi(); return; }
+  daKhoi = true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x14302f);
+  camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const den1 = new THREE.DirectionalLight(0xffffff, 1.6); den1.position.set(3, 4, 5); scene.add(den1);
+  const den2 = new THREE.DirectionalLight(0x9ac8ff, 0.6); den2.position.set(-4, -2, -3); scene.add(den2);
+  nhom = new THREE.Group();
+  nhom.rotation.order = 'YXZ';
+  scene.add(nhom);
+  nhomCapE = new THREE.Group(); nhomCung = new THREE.Group();
+  nhom.add(nhomCapE); nhom.add(nhomCung);
+  kichThuoc();
+  zoom = zoomVua();
+  new ResizeObserver(kichThuoc).observe(document.getElementById('san'));
+  dungCanhPT();
+  vongLap();
+}
+function kichThuoc() {
+  if (!renderer) return;
+  const san = document.getElementById('san');
+  const w = san.clientWidth, h = san.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  if (daKhoi) zoom = zoomVua();
+}
+function xoaCon(g) {
+  while (g.children.length) {
+    const c = g.children.pop();
+    if (c.geometry) c.geometry.dispose();
+    if (c.material) c.material.dispose();
+  }
+}
+function dungCanhPT() {
+  if (!daKhoi) return;
+  const p = PHAN_TU[ptHienTai];
+  const h = toaDo(p);
+  zoom = zoomVua();
+  // Xoá hình cũ
+  xoaCon(nhom); xoaCon(nhomCapE); xoaCon(nhomCung);
+  nhom.add(nhomCapE); nhom.add(nhomCung);
+  nhanDOM.forEach(n => n.el.remove());
+  nhanDOM = [];
+  // Nguyên tử
+  h.nt.forEach(a => {
+    const m = MAU_NGUYEN_TU[a.el];
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(m.r, 32, 24),
+      new THREE.MeshStandardMaterial({color: m.mau, roughness: 0.4, metalness: 0.05}));
+    mesh.position.set(a.pos[0], a.pos[1], a.pos[2]);
+    nhom.add(mesh);
+  });
+  // Liên kết: liên kết đôi vẽ hai thanh song song
+  const matLK = new THREE.MeshStandardMaterial({color: 0xdfe9e8, roughness: 0.5});
+  h.lk.forEach(lk => {
+    const A = new THREE.Vector3(...h.nt[lk.a].pos), B = new THREE.Vector3(...h.nt[lk.b].pos);
+    const dir = new THREE.Vector3().subVectors(B, A);
+    const len = dir.length(); dir.normalize();
+    const up = Math.abs(dir.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+    const perp = new THREE.Vector3().crossVectors(dir, up).normalize();
+    const lech = lk.bac === 2 ? [-0.12, 0.12] : [0];
+    lech.forEach(o => {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, len, 16), matLK);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      mesh.position.addVectors(A, B).multiplyScalar(0.5).addScaledVector(perp, o);
+      nhom.add(mesh);
+    });
+  });
+  // Cặp electron riêng: thuỳ bán trong suốt
+  const matCap = new THREE.MeshStandardMaterial({color: 0x6fd8e6, transparent: true, opacity: 0.3, depthWrite: false, roughness: 0.2});
+  h.cap.forEach(dv => {
+    const dir = new THREE.Vector3(...dv).normalize();
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.3, 28, 20), matCap);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+    mesh.scale.set(1, 1, 1.9);
+    mesh.position.copy(dir).multiplyScalar(0.78);
+    nhomCapE.add(mesh);
+  });
+  // Cung đo góc (ống mảnh màu vàng) và nhãn
+  const matCung = new THREE.MeshBasicMaterial({color: 0xffd43b});
+  h.cung.forEach(c => {
+    const u = new THREE.Vector3(...h.nt[c.i].pos).normalize();
+    const v = new THREE.Vector3(...h.nt[c.j].pos).normalize();
+    const th = Math.acos(kep(u.dot(v), -1, 1));
+    const R = 0.62, pts = [];
+    for (let k = 0; k <= 40; k++) {
+      const t = k / 40;
+      const a = Math.sin((1 - t) * th) / Math.sin(th), b = Math.sin(t * th) / Math.sin(th);
+      pts.push(new THREE.Vector3().addVectors(u.clone().multiplyScalar(a), v.clone().multiplyScalar(b)).multiplyScalar(R));
+    }
+    const ong = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.025, 8, false), matCung);
+    nhomCung.add(ong);
+    taoNhan(new THREE.Vector3().addVectors(u, v).normalize().multiplyScalar(1.05), c.nhan, 'cung', null);
+  });
+  h.nt.forEach((a, i) => taoNhan(new THREE.Vector3(...a.pos), a.el, 'nt', i));
+  nhomCapE.visible = hienCapE;
+  nhomCung.visible = hienCung && !cheDoDo;
+}
+function taoNhan(vitri, chu, loai, chiSo) {
+  const el = document.createElement('span');
+  el.className = 'nhan3d' + (loai === 'cung' ? ' cung' : '');
+  el.textContent = chu;
+  document.getElementById('lopNhan').appendChild(el);
+  nhanDOM.push({el: el, vi: vitri, loai: loai, chiSo: chiSo});
+}
+function capNhatNhan() {
+  const san = document.getElementById('san');
+  const w = san.clientWidth, h = san.clientHeight;
+  nhom.updateMatrixWorld(true);
+  const tam = new THREE.Vector3(0, 0, 0).applyMatrix4(nhom.matrixWorld).project(camera);
+  const tx = (tam.x + 1) / 2 * w, ty = (1 - tam.y) / 2 * h;
+  nhanDOM.forEach(n => {
+    const hienThi = n.loai === 'nt' ? (hienNhan && !cheDoDo) : (hienCung && !cheDoDo);
+    if (!hienThi) { n.el.style.display = 'none'; return; }
+    const pr = n.vi.clone().applyMatrix4(nhom.matrixWorld).project(camera);
+    if (pr.z > 1) { n.el.style.display = 'none'; return; }
+    let x = (pr.x + 1) / 2 * w, y = (1 - pr.y) / 2 * h;
+    if (n.loai === 'nt') {
+      // Đẩy nhãn nguyên tử ra ngoài theo hướng từ tâm, cách 24 px
+      let dx = x - tx, dy = y - ty;
+      const len = Math.hypot(dx, dy);
+      if (len < 2) { dx = 0; dy = -1; } else { dx /= len; dy /= len; }
+      x += dx * 24; y += dy * 24;
+    }
+    n.el.style.display = 'block';
+    n.el.style.left = x + 'px';
+    n.el.style.top = y + 'px';
+  });
+}
+function vongLap() {
+  if (tuQuay) yaw += 0.008;
+  nhom.rotation.set(nghieng, yaw, 0);
+  camera.position.set(0, 0, zoom);
+  camera.lookAt(0, 0, 0);
+  renderer.render(scene, camera);
+  capNhatNhan();
+  requestAnimationFrame(vongLap);
+}
+
+// ===================== ĐIỀU KHIỂN CHUỘT, CẢM ỨNG, PHÍM =====================
+const san = document.getElementById('san');
+const conTro = new Map();
+let khoangCu = 0;
+san.addEventListener('pointerdown', e => {
+  san.setPointerCapture(e.pointerId);
+  conTro.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (conTro.size === 2) { const [a, b] = [...conTro.values()]; khoangCu = Math.hypot(a.x - b.x, a.y - b.y); }
+  san.focus();
+});
+san.addEventListener('pointermove', e => {
+  if (!conTro.has(e.pointerId)) return;
+  const cu = conTro.get(e.pointerId);
+  if (conTro.size === 1) {
+    yaw += (e.clientX - cu.x) * 0.01;
+    nghieng = kep(nghieng + (e.clientY - cu.y) * 0.01, -1.45, 1.45);
+  } else if (conTro.size === 2) {
+    cu.x = e.clientX; cu.y = e.clientY;
+    const [a, b] = [...conTro.values()];
+    const khoang = Math.hypot(a.x - b.x, a.y - b.y);
+    if (khoang > 0 && khoangCu > 0) zoom = kep(zoom * khoangCu / khoang, ZOOM.nho, ZOOM.lon);
+    khoangCu = khoang;
+  }
+  cu.x = e.clientX; cu.y = e.clientY;
+});
+const huyKeo = e => { conTro.delete(e.pointerId); };
+san.addEventListener('pointerup', huyKeo);
+san.addEventListener('pointercancel', huyKeo);
+san.addEventListener('wheel', e => {
+  e.preventDefault();
+  zoom = kep(zoom * Math.exp(e.deltaY * 0.001), ZOOM.nho, ZOOM.lon);
+}, {passive: false});
+san.addEventListener('keydown', e => {
+  const buoc = 0.1;
+  if (e.key === 'ArrowLeft') yaw -= buoc;
+  else if (e.key === 'ArrowRight') yaw += buoc;
+  else if (e.key === 'ArrowUp') nghieng = kep(nghieng - buoc, -1.45, 1.45);
+  else if (e.key === 'ArrowDown') nghieng = kep(nghieng + buoc, -1.45, 1.45);
+  else if (e.key === '+' || e.key === '=') zoom = kep(zoom * 0.9, ZOOM.nho, ZOOM.lon);
+  else if (e.key === '-' || e.key === '_') zoom = kep(zoom * 1.1, ZOOM.nho, ZOOM.lon);
+  else return;
+  e.preventDefault();
+});
+document.getElementById('nutPhong').addEventListener('click', () => { zoom = kep(zoom * 0.85, ZOOM.nho, ZOOM.lon); });
+document.getElementById('nutThu').addEventListener('click', () => { zoom = kep(zoom * 1.18, ZOOM.nho, ZOOM.lon); });
+document.getElementById('nutTuQuay').addEventListener('click', () => { tuQuay = !tuQuay; dongBoNut(); });
+document.getElementById('nutGocNhin').addEventListener('click', () => { yaw = 0.6; nghieng = -0.35; zoom = zoomVua(); });
+document.getElementById('nutCapE').addEventListener('click', () => {
+  hienCapE = !hienCapE; if (nhomCapE) nhomCapE.visible = hienCapE; dongBoNut();
+});
+document.getElementById('nutNhan').addEventListener('click', () => { hienNhan = !hienNhan; dongBoNut(); });
+document.getElementById('nutCung').addEventListener('click', () => {
+  hienCung = !hienCung; if (nhomCung) nhomCung.visible = hienCung && !cheDoDo; dongBoNut();
+});
+
+// ===================== CHẾ ĐỘ ĐỐ EM =====================
+function batDauDo() {
+  cheDoDo = true;
+  boCau = tron(PHAN_TU.map((_, i) => i)).slice(0, SO_CAU_DO);
+  chiSoCau = 0; soDung = 0; soTra = 0;
+  document.getElementById('doTong').textContent = SO_CAU_DO;
+  dongBoNut();
+  dungLuoiPT();
+  cauMoi();
+}
+function thoatDo() {
+  cheDoDo = false;
+  dongBoNut();
+  dungLuoiPT();
+  dungCanhPT();
+}
+function cauMoi() {
+  daTraLoi = false;
+  const phanHoi = document.getElementById('phanHoi');
+  phanHoi.textContent = '';
+  phanHoi.className = 'phanhoi';
+  document.getElementById('nutTiep').hidden = true;
+  if (chiSoCau >= boCau.length) {
+    document.getElementById('doCau').textContent = SO_CAU_DO;
+    document.getElementById('dapAn').innerHTML = '';
+    phanHoi.textContent = 'Hoàn thành ' + SO_CAU_DO + ' câu. Bấm “Làm lại” để chơi lại.';
+    const nut = document.getElementById('nutTiep');
+    nut.textContent = 'Làm lại';
+    nut.hidden = false;
+    return;
+  }
+  ptHienTai = boCau[chiSoCau];
+  const p = PHAN_TU[ptHienTai];
+  const dapAn = tron([p.hinh].concat(tron(HINH_DANG.filter(h => h !== p.hinh)).slice(0, 3)));
+  document.getElementById('doCau').textContent = chiSoCau + 1;
+  const khung = document.getElementById('dapAn');
+  khung.innerHTML = '';
+  dapAn.forEach(h => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = h;
+    b.addEventListener('click', () => traLoi(h, b));
+    khung.appendChild(b);
+  });
+  capNhatDiem();
+  capNhatTT();
+  dungCanhPT();
+}
+function traLoi(h, nutBam) {
+  if (daTraLoi) return;
+  daTraLoi = true;
+  soTra++;
+  const p = PHAN_TU[ptHienTai];
+  const phanHoi = document.getElementById('phanHoi');
+  const cacNut = document.querySelectorAll('#dapAn button');
+  cacNut.forEach(b => { b.disabled = true; if (b.textContent === p.hinh) b.classList.add('dung'); });
+  if (h === p.hinh) {
+    soDung++;
+    phanHoi.className = 'phanhoi dung';
+    phanHoi.innerHTML = 'Đúng. ' + p.cthuc + ' có dạng ' + p.hinh.toLowerCase() + ', ' + p.vsepr + ', góc ' + p.goc + '.';
+  } else {
+    nutBam.classList.add('sai');
+    phanHoi.className = 'phanhoi sai';
+    phanHoi.innerHTML = 'Chưa đúng. Đáp án là ' + p.hinh.toLowerCase() + ': ' + p.cthuc + ' có ' + p.vsepr + ', góc ' + p.goc + '.';
+  }
+  const nut = document.getElementById('nutTiep');
+  nut.textContent = chiSoCau + 1 >= boCau.length ? 'Xem kết quả' : 'Câu tiếp theo';
+  nut.hidden = false;
+  capNhatDiem();
+}
+function capNhatDiem() {
+  document.getElementById('doDiem').textContent = 'Điểm: ' + soDung + ' / ' + soTra + ' câu đúng';
+}
+
+document.getElementById('nutDo').addEventListener('click', () => { if (cheDoDo) thoatDo(); else batDauDo(); });
+document.getElementById('nutTiep').addEventListener('click', () => {
+  if (chiSoCau >= boCau.length) { batDauDo(); return; }
+  if (!daTraLoi) return;
+  chiSoCau++;
+  cauMoi();
+});
+document.getElementById('nutDatLai').addEventListener('click', () => {
+  cheDoDo = false; ptHienTai = PT_MO_DAU; yaw = 0.6; nghieng = -0.35;
+  tuQuay = false; hienCapE = true; hienNhan = true; hienCung = true;
+  if (nhomCapE) nhomCapE.visible = true;
+  if (nhomCung) nhomCung.visible = true;
+  dongBoNut();
+  dungLuoiPT();
+  dungCanhPT();
+});
+
+// ===================== KHỞI ĐỘNG =====================
+dungLuoiPT();
+dungChuGiai();
+dongBoNut();
+if (window.THREE) khoiDong();
+window.addEventListener('load', () => { if (!daKhoi) hienLoi(); });
+</script>
+</body>
+</html>

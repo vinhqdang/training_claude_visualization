@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chèn logo vào học liệu</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+input[type=file]{width:100%;min-height:44px;font:inherit;padding:8px 0}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Riêng cho công cụ này */
+.buoc{display:flex;align-items:center;gap:10px;margin:0}
+.so-buoc{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bang);color:#fff;font-weight:700;flex:none}
+.buoc-khung{border-top:1px solid var(--vien);padding-top:14px;margin-top:14px}
+.tep{font-size:14px;color:var(--mo);margin:6px 0 0;overflow-wrap:anywhere}
+.ghi-chu{font-size:14px;color:var(--mo);margin:6px 0 0}
+.loi{color:#8a1c1c;background:#fff5f5;border:1px solid #efb1b1;border-radius:8px;padding:10px 12px;margin:12px 0 0;font-weight:600}
+.thong-bao{background:var(--nen2);border:1px solid var(--vien);border-radius:8px;padding:10px 12px;margin:12px 0 0}
+.nhan-rieng{font-weight:700;color:var(--bang)}
+.xem-truoc{width:100%;height:440px;border:1px solid var(--vien);border-radius:8px;background:#fff}
+.dung-luong{font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--nen2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.cach-dung p{margin:8px 0}
+</style>
+</head>
+<body>
+<header><h1>Chèn logo vào học liệu</h1><p>Công cụ cho giáo viên · Chọn file, chọn logo, tải file đã có logo về máy</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung" aria-labelledby="h-cai-dat">
+      <h2 id="h-cai-dat">Cài đặt</h2>
+      <p class="thong-bao" style="margin-top:0"><span class="nhan-rieng">File không rời khỏi máy của thầy cô.</span> Mọi bước xử lí diễn ra trong trình duyệt, không gửi file lên mạng.</p>
+
+      <div class="buoc-khung" style="border-top:0;margin-top:14px;padding-top:0">
+        <p class="buoc"><span class="so-buoc">1</span><strong>Chọn file HTML học liệu</strong></p>
+        <input type="file" id="fHtml" accept=".html,.htm,text/html" aria-describedby="tep-html">
+        <p class="tep" id="tep-html">Chưa chọn file.</p>
+      </div>
+
+      <div class="buoc-khung">
+        <p class="buoc"><span class="so-buoc">2</span><strong>Chọn ảnh logo</strong></p>
+        <input type="file" id="fLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg" aria-describedby="tep-logo">
+        <p class="ghi-chu">PNG, JPG, WebP hoặc SVG.</p>
+        <p class="tep" id="tep-logo">Chưa chọn ảnh.</p>
+      </div>
+
+      <div class="buoc-khung">
+        <p class="buoc"><span class="so-buoc">3</span><strong>Tuỳ chọn hiển thị</strong></p>
+        <label for="cao">Chiều cao hiển thị <output id="o-cao" for="cao">56 px</output></label>
+        <input type="range" id="cao" min="32" max="120" step="1" value="56">
+        <label for="chu-thay">Chữ thay thế (alt)</label>
+        <input type="text" id="chu-thay" value="Logo trường" maxlength="120">
+      </div>
+
+      <div class="nut">
+        <button type="button" class="chinh" id="tai" disabled>Tải file có logo</button>
+        <button type="button" id="dat-lai">Đặt lại</button>
+      </div>
+      <p class="loi" id="loi" role="alert" hidden></p>
+    </section>
+
+    <section class="khung" aria-labelledby="h-xem-truoc">
+      <h2 id="h-xem-truoc">Xem trước</h2>
+      <p class="ghi-chu" id="trang-thai" aria-live="polite">Chọn file HTML ở bước 1 và ảnh logo ở bước 2.</p>
+      <p class="dung-luong" id="dung-luong" style="margin:6px 0 10px"></p>
+      <iframe class="xem-truoc" id="xem-truoc" sandbox="allow-scripts" title="Xem trước học liệu đã chèn logo"></iframe>
+    </section>
+  </div>
+
+  <details class="cach-dung">
+    <summary>Cách dùng</summary>
+    <p>Có hai cách chèn logo:</p>
+    <p><strong>Cách 1 (khuyên dùng):</strong> trong file học liệu, chừa sẵn một chỗ ở đầu trang, ví dụ:</p>
+    <p><code>&lt;img src="LOGO_TRUONG" alt="Logo trường"&gt;</code></p>
+    <p>Công cụ sẽ thay mọi chỗ có chữ <code>LOGO_TRUONG</code> bằng logo đã chọn, và đặt chiều cao theo thanh trượt.</p>
+    <p><strong>Cách 2:</strong> không cần chừa chỗ. Công cụ tự chèn logo vào đầu thẻ <code>&lt;header&gt;</code> đầu tiên; nếu không có header thì chèn vào đầu thẻ <code>&lt;body&gt;</code>.</p>
+    <p>Logo PNG, JPG, WebP lớn sẽ được thu nhỏ còn cao tối đa 240 px để file không quá nặng. Logo SVG giữ nguyên.</p>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp. File không rời khỏi máy của thầy cô.</footer>
+
+<script>
+// ===== Cấu hình (đổi ở đây nếu cần) =====
+const CHIEU_CAO_ANH_MAX = 240;      // px: ảnh raster được thu về cao tối đa này
+const CHU_THAY_MAC_DINH = 'Logo trường';
+const CAO_MAC_DINH = 56;
+const TU_KHOA = 'LOGO_TRUONG';
+const ANH_TRONG_SUOT = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+// Trang mẫu hiện trước khi chọn file (không có logo)
+const TRANG_MAU = '<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><style>body{margin:0;font-family:sans-serif;color:#14302f}header{background:#0f3d3e;color:#fff;padding:16px 20px}h1{margin:0;font-size:22px}p{margin:16px 20px}</style></head><body><header><h1>Học liệu mẫu</h1><p style="margin:6px 0 0;color:#d5e6e4">Tiêu đề và mô tả của học liệu</p></header><p>Nội dung học liệu của thầy cô sẽ hiện ở đây.</p></body></html>';
+
+// Trạng thái làm việc
+const trangThai = { html: null, tenHtml: '', logo: null, ketQua: null };
+
+const $ = id => document.getElementById(id);
+
+function hienLoi(thongDiep) {
+  $('loi').textContent = thongDiep;
+  $('loi').hidden = false;
+}
+function xoaLoi() {
+  $('loi').textContent = '';
+  $('loi').hidden = true;
+}
+function kbTu(soByte) {
+  // Ví dụ: 12345 byte -> "12,1 KB" (dấu phẩy thập phân)
+  return (Math.round(soByte / 102.4) / 10).toString().replace('.', ',') + ' KB';
+}
+function escAttr(chuoi) {
+  return chuoi.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+// Mã hoá chuỗi UTF-8 (có tiếng Việt) sang base64 an toàn
+function base64UTF8(chuoi) {
+  const bytes = new TextEncoder().encode(chuoi);
+  let nhiPhan = '';
+  const KICH_THUOC_DOAN = 0x8000;
+  for (let i = 0; i < bytes.length; i += KICH_THUOC_DOAN) {
+    nhiPhan += String.fromCharCode.apply(null, bytes.subarray(i, i + KICH_THUOC_DOAN));
+  }
+  return btoa(nhiPhan);
+}
+function phanLoaiAnh(file) {
+  const ten = file.name.toLowerCase();
+  if (file.type === 'image/svg+xml' || /\.svg$/.test(ten)) return 'svg';
+  if (['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || /\.(png|jpe?g|webp)$/.test(ten)) return 'raster';
+  return null;
+}
+// Thu ảnh raster về cao tối đa 240 px bằng canvas, nền trong suốt, xuất PNG data URI
+function veAnhRaster(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const rong0 = img.naturalWidth, cao0 = img.naturalHeight;
+      if (!rong0 || !cao0) { URL.revokeObjectURL(url); reject(new Error('rỗng')); return; }
+      const tyLe = Math.min(1, CHIEU_CAO_ANH_MAX / cao0);
+      const rong = Math.max(1, Math.round(rong0 * tyLe));
+      const cao = Math.max(1, Math.round(cao0 * tyLe));
+      const canvas = document.createElement('canvas');
+      canvas.width = rong;
+      canvas.height = cao;
+      // Không tô nền: giữ vùng trong suốt của PNG
+      canvas.getContext('2d').drawImage(img, 0, 0, rong, cao);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('không đọc được')); };
+    img.src = url;
+  });
+}
+
+// ===== Chèn logo vào chuỗi HTML =====
+function chenLogo(html, uri, cao, chuThay) {
+  const soTuKhoa = html.split(TU_KHOA).length - 1;
+  if (soTuKhoa > 0) {
+    // Thẻ <img> có src="LOGO_TRUONG": đặt lại chiều cao, giữ các thuộc tính khác
+    let soThe = 0;
+    let ketQua = html.replace(/<img\b[^>]*\bsrc\s*=\s*["']?LOGO_TRUONG["']?[^>]*>/gi, theGoc => {
+      soThe++;
+      let the = theGoc
+        .replace(/\s(height|width)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(TU_KHOA, () => uri);
+      const coAlt = /\salt\s*=/i.test(the);
+      const duoiThe = /\/>$/.test(the) ? ' />' : '>';
+      return the.replace(/\s*\/?>$/, () =>
+        ` height="${cao}"` + (coAlt ? '' : ` alt="${escAttr(chuThay)}"`) + duoiThe);
+    });
+    // Mọi chỗ còn lại (ngoài thẻ img)
+    const soConLai = ketQua.split(TU_KHOA).length - 1;
+    ketQua = ketQua.split(TU_KHOA).join(uri);
+    return {
+      html: ketQua,
+      moTa: `Đã thay ${soTuKhoa} chỗ LOGO_TRUONG bằng logo (${soThe} thẻ img, ${soConLai} chỗ khác)`
+    };
+  }
+
+  // Không có LOGO_TRUONG: chèn thẻ img vào đầu header hoặc body
+  const the = `<img src="${uri}" alt="${escAttr(chuThay)}" height="${cao}" style="display:block;margin:0 0 12px;max-width:100%">`;
+  const viHeader = /<header\b[^>]*>/i.exec(html);
+  if (viHeader) {
+    const diem = viHeader.index + viHeader[0].length;
+    return { html: html.slice(0, diem) + the + html.slice(diem), moTa: 'Đã chèn logo vào đầu thẻ header đầu tiên' };
+  }
+  const viBody = /<body\b[^>]*>/i.exec(html);
+  if (viBody) {
+    const diem = viBody.index + viBody[0].length;
+    return { html: html.slice(0, diem) + the + html.slice(diem), moTa: 'Không có thẻ header, đã chèn logo vào đầu thẻ body' };
+  }
+  return { html: the + html, moTa: 'Không có header hay body, đã chèn logo vào đầu file' };
+}
+
+// ===== Cập nhật giao diện =====
+function capNhat() {
+  const cao = Number($('cao').value);
+  $('o-cao').textContent = cao + ' px';
+
+  if (!trangThai.html) {
+    trangTH('Chọn file HTML học liệu ở bước 1.');
+    $('xem-truoc').srcdoc = TRANG_MAU;
+    $('tai').disabled = true;
+    trangThai.ketQua = null;
+    return;
+  }
+  if (!trangThai.logo) {
+    trangTH('Đã có file học liệu. Chọn ảnh logo ở bước 2.');
+    // Xem trước tạm: thay chỗ LOGO_TRUONG bằng ảnh trong suốt 1 điểm ảnh để không tải file cục bộ
+    $('xem-truoc').srcdoc = trangThai.html.split(TU_KHOA).join(ANH_TRONG_SUOT);
+    $('tai').disabled = true;
+    trangThai.ketQua = null;
+    return;
+  }
+
+  const ketQua = chenLogo(trangThai.html, trangThai.logo.uri, cao, $('chu-thay').value.trim() || '');
+  trangThai.ketQua = ketQua;
+  $('xem-truoc').srcdoc = ketQua.html;
+  $('tai').disabled = false;
+  trangTH(ketQua.moTa + '. Tệp đã sẵn sàng để tải về.');
+  $('dung-luong').textContent = 'Dung lượng logo sau xử lí: ' + kbTu(trangThai.logo.uri.length) +
+    (trangThai.logo.loai === 'raster' ? ' (PNG, cao tối đa 240 px)' : ' (SVG giữ nguyên)');
+}
+function trangTH(thongDiep) {
+  $('trang-thai').textContent = thongDiep;
+}
+
+// ===== Sự kiện =====
+$('fHtml').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  xoaLoi();
+  if (!file) return;
+  if (!/\.html?$/i.test(file.name) && file.type !== 'text/html') {
+    hienLoi('Bước 1 cần file HTML học liệu (đuôi .html). File "' + file.name + '" không phải HTML. Hãy chọn lại.');
+    e.target.value = '';
+    return;
+  }
+  try {
+    const noiDung = await file.text();
+    if (!noiDung.trim()) throw new Error('rỗng');
+    trangThai.html = noiDung;
+    trangThai.tenHtml = file.name;
+    $('tep-html').textContent = 'Đã chọn: ' + file.name + ' (' + kbTu(file.size) + ')';
+  } catch (loi) {
+    trangThai.html = null;
+    hienLoi('Không đọc được file "' + file.name + '". Hãy thử file khác.');
+  }
+  capNhat();
+});
+
+$('fLogo').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  xoaLoi();
+  if (!file) return;
+  if (/\.html?$/i.test(file.name) || file.type === 'text/html') {
+    hienLoi('Đây là file HTML. Bước 2 cần ảnh logo (PNG, JPG, WebP hoặc SVG).');
+    e.target.value = '';
+    return;
+  }
+  const loai = phanLoaiAnh(file);
+  if (!loai) {
+    hienLoi('Ảnh logo phải là PNG, JPG, WebP hoặc SVG. File "' + file.name + '" không đúng loại. Hãy lưu logo lại thành PNG rồi chọn lại.');
+    e.target.value = '';
+    return;
+  }
+  try {
+    let uri;
+    if (loai === 'svg') {
+      const noiDung = await file.text();
+      if (!/<svg[\s>]/i.test(noiDung)) throw new Error('không phải svg');
+      uri = 'data:image/svg+xml;base64,' + base64UTF8(noiDung);
+    } else {
+      uri = await veAnhRaster(file);
+    }
+    trangThai.logo = { loai, uri, ten: file.name };
+    $('tep-logo').textContent = 'Đã chọn: ' + file.name;
+  } catch (loi) {
+    trangThai.logo = null;
+    hienLoi('Không đọc được ảnh "' + file.name + '". Hãy thử ảnh khác.');
+  }
+  capNhat();
+});
+
+$('cao').addEventListener('input', capNhat);
+$('chu-thay').addEventListener('input', capNhat);
+
+$('tai').addEventListener('click', () => {
+  const kq = trangThai.ketQua;
+  if (!kq) return;
+  const tenFile = trangThai.tenHtml.replace(/\.html?$/i, '') + '-co-logo.html';
+  const blob = new Blob([kq.html], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = tenFile;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+$('dat-lai').addEventListener('click', () => {
+  trangThai.html = null;
+  trangThai.tenHtml = '';
+  trangThai.logo = null;
+  trangThai.ketQua = null;
+  $('fHtml').value = '';
+  $('fLogo').value = '';
+  $('tep-html').textContent = 'Chưa chọn file.';
+  $('tep-logo').textContent = 'Chưa chọn ảnh.';
+  $('cao').value = CAO_MAC_DINH;
+  $('chu-thay').value = CHU_THAY_MAC_DINH;
+  $('dung-luong').textContent = '';
+  xoaLoi();
+  capNhat();
+});
+
+capNhat();
+</script>
+</body>
+</html>

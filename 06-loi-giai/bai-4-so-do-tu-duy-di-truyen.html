@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ tư duy: Cơ chế di truyền ở cấp độ phân tử</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Riêng cho sơ đồ tư duy ---- */
+#so-do{width:auto;max-width:none}
+#khung-so-do{height:auto;max-height:1000px;overflow:auto;border:1px solid var(--vien);border-radius:10px;background:#fbfdfd;cursor:grab}
+#khung-so-do.keo{cursor:grabbing}
+#so-do text{font-family:inherit}
+.nut-nhanh{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nut-nhanh input[type=search]{flex:1 1 220px;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px}
+.dem{font-weight:600;color:var(--mo);font-size:15px}
+.nhom{cursor:pointer}
+.nhom:focus-visible rect,.la:focus-visible rect{outline:none;stroke:var(--vang);stroke-width:4}
+.la{cursor:pointer}
+.khop rect{stroke:var(--vang)!important;stroke-width:4!important}
+.the-giai-thich{border-left:5px solid var(--xanh);padding:4px 0 4px 14px}
+.the-giai-thich p{margin:6px 0}
+.chu-y{font-size:14px;color:var(--mo);margin:8px 0 0}
+.tu-kiem-nut{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>Sơ đồ tư duy: Cơ chế di truyền ở cấp độ phân tử</h1><p>Sinh học 12 · Nắm sáu nhóm nội dung cốt lõi và mối liên hệ giữa chúng</p></header>
+<main>
+  <div style="display:grid;gap:20px">
+    <section class="khung">
+      <h2>Sơ đồ</h2>
+      <div class="nut-nhanh">
+        <input type="search" id="tim-kiem" placeholder="Tìm kiếm, ví dụ: ligase, lactose" aria-label="Tìm kiếm trong sơ đồ">
+        <span class="dem" id="dem-khop" aria-live="polite"></span>
+      </div>
+      <div class="nut">
+        <button type="button" id="mo-het">Mở hết</button>
+        <button type="button" id="thu-het">Thu hết</button>
+        <button type="button" id="phong-to">Phóng to</button>
+        <button type="button" id="thu-nho">Thu nhỏ</button>
+        <button type="button" id="dat-lai">Đặt lại</button>
+      </div>
+      <p class="chu-y">Bấm hoặc nhấn Enter vào nhánh để thu, mở. Bấm vào nút lá để xem giải thích. Kéo nền bằng chuột để di chuyển sơ đồ.</p>
+      <div id="khung-so-do"><svg id="so-do" role="img" aria-label="Sơ đồ tư duy về cơ chế di truyền ở cấp độ phân tử"></svg></div>
+    </section>
+
+    <div class="hai-cot">
+    <aside class="khung">
+      <h2>Giải thích</h2>
+      <div class="the-giai-thich" id="giai-thich" aria-live="polite"></div>
+      <h3>Chế độ tự kiểm tra</h3>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:600">
+        <input type="checkbox" id="bat-tu-kiem" style="width:22px;height:22px"> Che chữ các nút lá bằng “?”
+      </label>
+      <p class="dem" id="dem-nho">Đã nhớ: 0 / 0 nút lá</p>
+      <div class="tu-kiem-nut">
+        <button type="button" id="lat-het">Lật hết</button>
+        <button type="button" id="che-het">Che lại</button>
+      </div>
+      <p class="chu-y">Bấm vào “?” để lộ nội dung, rồi chọn đã nhớ hoặc chưa nhớ.</p>
+    </aside>
+    </div>
+  </div>
+
+  <section class="khung nen2"><h2>Nhiệm vụ học tập</h2><div class="poe">
+    <div><h3>Dự đoán</h3><p>Nếu một bộ ba trên mRNA bị đột biến thay thế một nucleotide, protein do nó tổng hợp có nhất thiết thay đổi không? Vì sao?</p></div>
+    <div><h3>Quan sát</h3><p>Mở nhánh “Điều hoà biểu hiện gene – operon lac”. Khi có lactose, vai trò của protein ức chế và RNA polymerase thay đổi thế nào?</p></div>
+    <div><h3>Giải thích</h3><p>Vì sao mạch dẫn đầu được tổng hợp liên tục còn mạch theo sau phải tổng hợp từng đoạn Okazaki? Liên hệ với chiều 5'→3' của DNA polymerase.</p></div>
+  </div></section>
+
+  <details><summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Sơ đồ rút gọn cơ chế, không mô tả đầy đủ các enzyme và protein phụ tham gia.</li>
+      <li>Operon lac là mô hình ở vi khuẩn E. coli. Ở sinh vật nhân thực, cơ chế điều hoà phức tạp hơn.</li>
+      <li>Mỗi nút lá chỉ có một câu giải thích ngắn. Cần đối chiếu với sách giáo khoa khi làm bài kiểm tra.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+
+<script>
+(function () {
+'use strict';
+
+/* ==== DỮ LIỆU: giáo viên có thể sửa ở đây. Mỗi nút lá có nội dung (t) và giải thích ngắn (g). ==== */
+const DU_LIEU = {
+  ten: 'Cơ chế di truyền ở cấp độ phân tử',
+  con: [
+    {ten: 'Gene và mã di truyền', con: [
+      {t: 'Mã bộ ba (3 nucleotide kế tiếp mã hoá 1 amino acid)', g: 'Mỗi bộ ba gồm 3 nucleotide liên tiếp trên mRNA, mã hoá một amino acid.'},
+      {t: 'Đọc liên tục, không gối lên nhau', g: 'Mã di truyền được đọc từng bộ ba liên tiếp từ một điểm xác định, không bỏ sót và không chồng lên nhau.'},
+      {t: 'Tính đặc hiệu (một bộ ba chỉ mã hoá một amino acid)', g: 'Mỗi bộ ba chỉ mã hoá cho một amino acid, không mã hoá cho nhiều loại.'},
+      {t: 'Tính thoái hoá (nhiều bộ ba cùng mã hoá một amino acid)', g: 'Một amino acid có thể do nhiều bộ ba khác nhau mã hoá.'},
+      {t: 'Tính phổ biến (hầu hết sinh vật dùng chung bộ mã)', g: 'Hầu hết sinh vật dùng chung một bộ mã di truyền, đó là bằng chứng về nguồn gốc chung.'}
+    ]},
+    {ten: 'Tái bản DNA', con: [
+      {t: 'Nguyên tắc bổ sung và bán bảo toàn', g: 'A liên kết với T, G liên kết với X. Mỗi phân tử DNA con giữ một mạch của DNA mẹ.'},
+      {t: 'DNA polymerase kéo dài mạch theo chiều 5\'→3\'', g: 'Enzyme chỉ tổng hợp mạch mới theo chiều 5\'→3\'.'},
+      {t: 'Mạch dẫn đầu tổng hợp liên tục', g: 'Mạch có chiều 3\'→5\' so với chạc sao chép được tổng hợp liên tục theo chạc mở.'},
+      {t: 'Mạch theo sau tổng hợp từng đoạn Okazaki', g: 'Mạch còn lại được tổng hợp gián đoạn thành các đoạn ngắn gọi là đoạn Okazaki.'},
+      {t: 'Ligase nối các đoạn Okazaki', g: 'Enzyme ligase nối các đoạn Okazaki thành mạch liên tục.'}
+    ]},
+    {ten: 'Phiên mã', con: [
+      {t: 'RNA polymerase bám vào vùng điều hoà', g: 'Enzyme nhận biết vùng khởi động của gene và bám vào để bắt đầu phiên mã.'},
+      {t: 'Mạch khuôn có chiều 3\'→5\'', g: 'Enzyme đọc mạch khuôn theo chiều 3\'→5\' nên mRNA được tổng hợp theo chiều 5\'→3\'.'},
+      {t: 'mRNA tổng hợp theo chiều 5\'→3\'', g: 'Mạch mRNA kéo dài theo chiều 5\'→3\'.'},
+      {t: 'Ở sinh vật nhân thực: cắt intron, nối exon', g: 'Các đoạn intron bị cắt bỏ, các đoạn exon được nối lại thành mRNA trưởng thành.'}
+    ]},
+    {ten: 'Dịch mã', con: [
+      {t: 'Hoạt hoá amino acid (gắn với tRNA nhờ enzyme và ATP)', g: 'Mỗi amino acid được gắn với tRNA tương ứng nhờ enzyme và năng lượng từ ATP.'},
+      {t: 'Mở đầu tại bộ ba AUG', g: 'Ribosome bắt đầu dịch mã tại bộ ba mở đầu AUG.'},
+      {t: 'Kéo dài chuỗi polypeptide', g: 'Các amino acid được nối thêm vào chuỗi polypeptide theo thứ tự trên mRNA.'},
+      {t: 'Kết thúc tại UAA, UAG hoặc UGA', g: 'Khi gặp một trong ba bộ ba kết thúc, quá trình dịch mã dừng lại.'},
+      {t: 'Polyribosome (nhiều ribosome cùng dịch một mRNA)', g: 'Nhiều ribosome cùng dịch một phân tử mRNA, giúp tăng hiệu suất tổng hợp protein.'}
+    ]},
+    {ten: 'Điều hoà biểu hiện gene – operon lac', con: [
+      {t: 'Gene lacI tổng hợp protein ức chế, không thuộc operon', g: 'Gene điều hoà nằm ngoài operon, tổng hợp protein ức chế.'},
+      {t: 'Vùng P: nơi RNA polymerase bám', g: 'Vùng P là nơi RNA polymerase bám vào để bắt đầu phiên mã.'},
+      {t: 'Vùng O: nơi protein ức chế bám', g: 'Vùng O là nơi protein ức chế bám vào và chặn RNA polymerase.'},
+      {t: 'Các gene cấu trúc lacZ, lacY, lacA', g: 'Các gene cấu trúc cùng được phiên mã thành một mRNA.'},
+      {t: 'Có lactose: protein ức chế bị bất hoạt, gene được phiên mã', g: 'Lactose gắn vào protein ức chế làm nó bất hoạt, nên các gene cấu trúc được phiên mã.'}
+    ]},
+    {ten: 'Đột biến gene', con: [
+      {t: 'Thay thế một cặp nucleotide', g: 'Một cặp nucleotide bị thay bằng cặp khác.'},
+      {t: 'Thêm hoặc mất một cặp nucleotide gây dịch khung đọc', g: 'Khung đọc bị dịch, các bộ ba phía sau bị đọc sai.'},
+      {t: 'Tác nhân vật lí, hoá học, sinh học', g: 'Đột biến có thể do tác nhân vật lí, hoá học hoặc sinh học gây ra.'},
+      {t: 'Có thể có lợi, có hại hoặc trung tính', g: 'Tuỳ tổ hợp gene và môi trường, đột biến có thể có lợi, có hại hoặc trung tính.'}
+    ]}
+  ]
+};
+
+/* ==== Hằng số bố cục (đơn vị gốc; sơ đồ được phóng theo tỉ lệ) ==== */
+const W_GOC = 1160, H_GOC = 1000, W_MOBILE = 360;
+const CO_CHU_LA = 16, CO_CHU_NHANH = 17, CO_CHU_GOC = 20;
+const RONG_LA = 240, RONG_NHANH = 170, RONG_GOC = 200;
+const RONG_M_LA = 270, RONG_M_NHANH = 300, RONG_M_GOC = 300;   // bố cục một cột trên điện thoại
+const X_NHANH = 215, X_LA = 450;    // khoảng cách từ tâm gốc
+const KHOANG_NHOM = 26;
+const CAN_LE = 10;
+const S_MIN = 0.82, S_MAX = 2.2;   // 0,82 × 16 px ≈ 13 px: chữ không nhỏ hơn 13 px
+
+/* ==== Trạng thái ==== */
+const trangThai = {
+  mo: new Set(),         // tên nhánh đang mở (đánh dấu theo chỉ số)
+  chon: null,            // đối tượng nút đang chọn
+  tyLe: 1,
+  khop: new Set(),       // nút khớp tìm kiếm
+  daLo: new Set(),       // nút lá đã lật khi tự kiểm tra
+  nhoDuoc: new Set()     // nút lá đã nhớ
+};
+
+const $ = id => document.getElementById(id);
+const svg = $('so-do');
+const khung = $('khung-so-do');
+const ctxDo = document.createElement('canvas').getContext('2d');
+function chiaDong(chuoi, rongPx, co) {
+  ctxDo.font = co + 'px "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+  const tu = chuoi.split(' ');
+  const dong = []; let cur = '';
+  tu.forEach(w => {
+    const thu = cur ? cur + ' ' + w : w;
+    if (!cur || ctxDo.measureText(thu).width <= rongPx) cur = thu;
+    else { dong.push(cur); cur = w; }
+  });
+  if (cur) dong.push(cur);
+  return dong;
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+/* Dựng cây nội bộ: mỗi nút có id, cha, con */
+let nutTatCa = [];
+let idDem = 0;
+function dungCay(nut, cha, mucSau) {
+  const o = {id: idDem++, ten: nut.ten || nut.t, g: nut.g || '', cha, mucSau, con: [], la: !nut.con};
+  if (nut.con) nut.con.forEach(c => o.con.push(dungCay(c, o, mucSau + 1)));
+  nutTatCa.push(o);
+  return o;
+}
+const GOC = dungCay(DU_LIEU, null, 0);
+if (!laDiDong()) GOC.con.forEach(n => trangThai.mo.add(n.id));   // máy tính: mở sẵn các nhánh lớn
+
+/* Đường tới gốc để hiện bối cảnh */
+function duongDan(nut) {
+  const ds = []; let c = nut;
+  while (c) { ds.unshift(c.ten); c = c.cha; }
+  return ds.join(' › ');
+}
+
+/* ==== Bố cục ==== */
+function laDiDong() { return window.matchMedia('(max-width: 640px)').matches; }
+function tyLeMacDinh() {
+  const cw = khung.clientWidth - 4;
+  return laDiDong() ? Math.min(1, cw / W_MOBILE) : Math.max(S_MIN, Math.min(1, cw / W_GOC));
+}
+function boCuc() { return laDiDong() ? boCucDoc() : boCucNgang(); }
+/* Điện thoại: gốc ở trên, sáu nhánh lớn xếp dọc; lá hiện thụt vào bên dưới nhánh */
+function boCucDoc() {
+  const pos = new Map();
+  const dongG = chiaDong(GOC.ten, RONG_M_GOC - 20, CO_CHU_GOC);
+  const hG = dongG.length * 26 + 22;
+  pos.set(GOC.id, {x: 0, y: hG / 2, w: RONG_M_GOC, h: hG, dong: dongG, nut: GOC, huong: 0});
+  let y = hG + 30;
+  GOC.con.forEach(n1 => {
+    const d1 = chiaDong(n1.ten, RONG_M_NHANH - 16, CO_CHU_NHANH);
+    const h1 = d1.length * 22 + 16;
+    pos.set(n1.id, {x: 0, y: y + h1 / 2, w: RONG_M_NHANH, h: h1, dong: d1, nut: n1, huong: 0});
+    y += h1 + 10;
+    if (trangThai.mo.has(n1.id)) {
+      n1.con.forEach(la => {
+        const dl = chiaDong(la.ten, RONG_M_LA - 16, CO_CHU_LA);
+        const hl = dl.length * 20 + 14;
+        pos.set(la.id, {x: 26, y: y + hl / 2, w: RONG_M_LA, h: hl, dong: dl, nut: la, huong: 1});
+        y += hl + 8;
+      });
+    }
+    y += 16;
+  });
+  return {pos, cao: y};
+}
+function boCucNgang() {
+  const pos = new Map();   // id -> {x,y,w,h,lines,nut}
+  const nhomTrai = GOC.con.slice(0, 3), nhomPhai = GOC.con.slice(3, 6);
+  const tinhNhom = (nhom, huong) => {
+    let y = 0;
+    nhom.forEach(n1 => {
+      const dongL1 = chiaDong(n1.ten, RONG_NHANH - 16, CO_CHU_NHANH);
+      const hL1 = dongL1.length * 22 + 16;
+      const hangLa = [];
+      if (trangThai.mo.has(n1.id)) {
+        n1.con.forEach(la => {
+          const dong = chiaDong(la.ten, RONG_LA - 16, CO_CHU_LA);
+          const h = dong.length * 20 + 14;
+          hangLa.push({nut: la, dong, h});
+        });
+      }
+      const tongLa = hangLa.reduce((s, r) => s + r.h, 0) + Math.max(0, hangLa.length - 1) * 8;
+      const cao = Math.max(hL1, tongLa);
+      const yGiua = y + cao / 2;
+      pos.set(n1.id, {x: huong * X_NHANH, y: yGiua, w: RONG_NHANH, h: hL1, dong: dongL1, nut: n1, huong});
+      let yLa = y + (cao - tongLa) / 2;
+      hangLa.forEach(r => {
+        pos.set(r.nut.id, {x: huong * X_LA, y: yLa + r.h / 2, w: RONG_LA, h: r.h, dong: r.dong, nut: r.nut, huong});
+        yLa += r.h + 8;
+      });
+      y += cao + KHOANG_NHOM;
+    });
+    return y - KHOANG_NHOM;
+  };
+  const caoTrai = tinhNhom(nhomTrai, -1), caoPhai = tinhNhom(nhomPhai, 1);
+  const cao = Math.max(caoTrai, caoPhai, 200);
+  /* Dịch để căn giữa theo chiều dọc */
+  const dong = chiaDong(GOC.ten, RONG_GOC - 20, CO_CHU_GOC);
+  pos.set(GOC.id, {x: 0, y: cao / 2, w: RONG_GOC, h: dong.length * 26 + 22, dong, nut: GOC, huong: 0});
+  return {pos, cao};
+}
+
+/* ==== Vẽ ==== */
+function ve() {
+  const {pos, cao} = boCuc();
+  const tyLe = trangThai.tyLe;
+  const MOB = laDiDong();
+  const rongGoc = MOB ? W_MOBILE : W_GOC, caoGoc = Math.max(cao + 60, 300);
+  const cx = rongGoc / 2;
+  svg.setAttribute('viewBox', `0 0 ${rongGoc} ${caoGoc}`);
+  svg.setAttribute('width', rongGoc * tyLe);
+  svg.setAttribute('height', caoGoc * tyLe);
+  let s = '';
+  const toa = (p) => ({x: cx + p.x, y: p.y + 30});
+  /* Đường cong nối */
+  pos.forEach((p, id) => {
+    if (p.nut === GOC) return;
+    const cha = pos.get(p.nut.cha.id);
+    if (!cha) return;
+    const a = toa(cha), b = toa(p);
+    if (MOB) {   // điện thoại: đường gấp khúc từ cạnh trái nhánh cha xuống nhánh con
+      const x1 = a.x - cha.w / 2 + 14, y1 = a.y + cha.h / 2, x2 = b.x - p.w / 2, y2 = b.y;
+      s += `<path d="M${x1},${y1} V${y2} H${x2}" fill="none" stroke="#0b7285" stroke-width="2.5"/>`;
+      return;
+    }
+    const x1 = a.x + (p.huong > 0 ? cha.w / 2 : -cha.w / 2);
+    const x2 = b.x + (p.huong > 0 ? -p.w / 2 : p.w / 2);
+    const mauNhanh = ['#0b7285', '#2b8a3e', '#6741d9', '#d9480f', '#1864ab', '#c2255c'][cha.nut.id % 6];
+    s += `<path d="M${x1},${a.y} C${(x1 + x2) / 2},${a.y} ${(x1 + x2) / 2},${b.y} ${x2},${b.y}" fill="none" stroke="${mauNhanh}" stroke-width="2.5"/>`;
+  });
+  /* Các nút */
+  pos.forEach((p) => {
+    const t = toa(p);
+    const laLa = p.nut.la;
+    let cl = 'nhom';
+    let nen = '#fff', vien = '#14302f', chuMau = '#14302f';
+    if (p.nut === GOC) { nen = '#0f3d3e'; vien = '#0f3d3e'; chuMau = '#fff'; cl = ''; }
+    else if (!laLa) { nen = '#e7f5ff'; vien = '#1864ab'; chuMau = '#0b3d66'; }
+    else {
+      vien = '#2b8a3e';
+      if (trangThai.bat && !trangThai.daLo.has(p.nut.id)) {
+        nen = '#fff3bf'; chuMau = '#14302f';
+      }
+      cl = 'la';
+    }
+    const x = t.x - p.w / 2, y = t.y - p.h / 2;
+    let noiDung = '';
+    if (laLa && trangThai.bat && !trangThai.daLo.has(p.nut.id)) {
+      noiDung = `<text x="${t.x}" y="${t.y + 9}" font-size="26" font-weight="700" text-anchor="middle" fill="${chuMau}">?</text>`;
+    } else {
+      const bd = p.dong.length * (p.nut === GOC ? 26 : laLa ? 20 : 22);
+      const y0 = t.y - bd / 2 + (p.nut === GOC ? 20 : laLa ? 15 : 16);
+      p.dong.forEach((d, i) => {
+        const size = p.nut === GOC ? CO_CHU_GOC : laLa ? CO_CHU_LA : CO_CHU_NHANH;
+        noiDung += `<text x="${t.x}" y="${y0 + i * (p.nut === GOC ? 26 : laLa ? 20 : 22)}" font-size="${size}" font-weight="${p.nut === GOC || !laLa ? 700 : 400}" text-anchor="middle" fill="${chuMau}">${esc(d)}</text>`;
+      });
+    }
+    const khop = trangThai.khop.has(p.nut.id) ? ' khop' : '';
+    const dau = p.nut.la ? '' : (trangThai.mo.has(p.nut.id) ? ' −' : ' +');
+    s += `<g class="${cl}${khop}" tabindex="0" role="${laLa ? 'button' : 'button'}" data-id="${p.nut.id}" aria-expanded="${laLa ? '' : String(trangThai.mo.has(p.nut.id))}" aria-label="${esc(p.nut.ten)}">`
+      + `<rect x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="10" fill="${nen}" stroke="${vien}" stroke-width="2"/>`
+      + noiDung + `</g>`;
+  });
+  svg.innerHTML = s;
+  capNhatDem();
+}
+
+/* ==== Tìm kiếm: mở các nhánh cha để nút khớp hiện ra ==== */
+function timKiem(chuoi) {
+  trangThai.khop.clear();
+  const q = chuoi.trim().toLowerCase();
+  if (q) {
+    nutTatCa.forEach(n => {
+      if (n.ten.toLowerCase().includes(q)) {
+        trangThai.khop.add(n.id);
+        let c = n.cha;
+        while (c) { trangThai.mo.add(c.id); c = c.cha; }
+      }
+    });
+  }
+  ve();
+}
+function capNhatDem() {
+  const so = trangThai.khop.size;
+  $('dem-khop').textContent = $('tim-kiem').value.trim() ? `Tìm thấy ${so} nút` : '';
+}
+
+/* ==== Chọn nút lá: giải thích ==== */
+function chonNut(id) {
+  const n = nutTatCa.find(x => x.id === id);
+  if (!n) return;
+  if (n.la) {
+    trangThai.chon = n;
+    if (trangThai.bat && !trangThai.daLo.has(n.id)) trangThai.daLo.add(n.id);
+    veGiaiThich(true);
+    ve();
+  } else {
+    if (trangThai.mo.has(n.id)) trangThai.mo.delete(n.id); else trangThai.mo.add(n.id);
+    ve();
+    trangThai.chon = n;
+    veGiaiThich(false);
+  }
+}
+function veGiaiThich() {
+  const n = trangThai.chon;
+  const box = $('giai-thich');
+  if (!n) { box.innerHTML = '<p>Bấm một nút trong sơ đồ để xem giải thích.</p>'; return; }
+  if (n.la) {
+    const an = trangThai.bat && !trangThai.daLo.has(n.id);
+    const duLieu = an ? '' : `<p><b>${esc(n.ten)}</b></p><p>${esc(n.g)}</p>`;
+    box.innerHTML = `<p class="chu-y" style="margin:0">${esc(duongDan(n.cha))}</p>` + duLieu;
+    if (trangThai.bat && !an) {
+      box.innerHTML += `<div class="tu-kiem-nut"><button type="button" class="chinh" id="nho-duoc">Đã nhớ</button><button type="button" id="chua-nho">Chưa nhớ</button></div>`;
+      $('nho-duoc').addEventListener('click', () => { trangThai.nhoDuoc.add(n.id); capNhatNho(); });
+      $('chua-nho').addEventListener('click', () => { trangThai.nhoDuoc.delete(n.id); capNhatNho(); });
+    }
+  } else {
+    box.innerHTML = `<p class="chu-y" style="margin:0">${esc(duongDan(n.cha || n))}</p><p><b>${esc(n.ten)}</b></p><p>${n.con.length} nút con.</p>`;
+  }
+}
+function capNhatNho() {
+  const tong = nutTatCa.filter(n => n.la).length;
+  const dem = trangThai.nhoDuoc.size;
+  $('dem-nho').textContent = `Đã nhớ: ${dem} / ${tong} nút lá`;
+  veGiaiThich();
+}
+
+/* ==== Sự kiện ==== */
+svg.addEventListener('click', e => {
+  if (performance.now() - lucKeo < 250) return;
+  const g = e.target.closest('g[data-id]');
+  if (g) chonNut(Number(g.dataset.id));
+});
+svg.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const g = e.target.closest && e.target.closest('g[data-id]');
+  if (g) { e.preventDefault(); chonNut(Number(g.dataset.id)); }
+});
+
+/* Kéo nền bằng chuột */
+let keo = null, lucKeo = 0;
+khung.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  keo = {x: e.clientX, y: e.clientY, sl: khung.scrollLeft, st: khung.scrollTop, daKeo: false};
+});
+window.addEventListener('pointermove', e => {
+  if (!keo) return;
+  const dx = e.clientX - keo.x, dy = e.clientY - keo.y;
+  if (Math.abs(dx) + Math.abs(dy) > 4) { keo.daKeo = true; khung.classList.add('keo'); }
+  if (keo.daKeo) { khung.scrollLeft = keo.sl - dx; khung.scrollTop = keo.st - dy; }
+});
+window.addEventListener('pointerup', () => {
+  if (keo && keo.daKeo) lucKeo = performance.now();
+  keo = null; khung.classList.remove('keo');
+});
+
+$('tim-kiem').addEventListener('input', e => timKiem(e.target.value));
+$('mo-het').addEventListener('click', () => { nutTatCa.forEach(n => { if (!n.la) trangThai.mo.add(n.id); }); ve(); });
+$('thu-het').addEventListener('click', () => { trangThai.mo.clear(); ve(); });
+$('phong-to').addEventListener('click', () => { trangThai.tyLe = Math.min(S_MAX, trangThai.tyLe * 1.2); ve(); });
+$('thu-nho').addEventListener('click', () => { trangThai.tyLe = Math.max(S_MIN, trangThai.tyLe / 1.2); ve(); });
+$('dat-lai').addEventListener('click', () => {
+  trangThai.mo = new Set(); if (!laDiDong()) GOC.con.forEach(n => trangThai.mo.add(n.id));
+  trangThai.tyLe = tyLeMacDinh();
+  trangThai.khop.clear(); $('tim-kiem').value = ''; trangThai.chon = null;
+  trangThai.daLo.clear(); trangThai.nhoDuoc.clear();
+  $('dem-nho').textContent = `Đã nhớ: 0 / ${nutTatCa.filter(n => n.la).length} nút lá`;
+  veGiaiThich(); ve();
+});
+
+/* Tự kiểm tra */
+trangThai.bat = false;
+$('bat-tu-kiem').addEventListener('change', e => {
+  trangThai.bat = e.target.checked;
+  trangThai.daLo.clear();
+  trangThai.nhoDuoc.clear();
+  $('dem-nho').textContent = `Đã nhớ: 0 / ${nutTatCa.filter(n => n.la).length} nút lá`;
+  trangThai.chon = null; veGiaiThich(); ve();
+});
+$('lat-het').addEventListener('click', () => { nutTatCa.forEach(n => { if (n.la) trangThai.daLo.add(n.id); }); ve(); });
+$('che-het').addEventListener('click', () => { trangThai.daLo.clear(); ve(); });
+
+/* Khởi động: tỉ lệ vừa khung, sau đó vẽ */
+trangThai.tyLe = tyLeMacDinh();
+$('dem-nho').textContent = `Đã nhớ: 0 / ${nutTatCa.filter(n => n.la).length} nút lá`;
+veGiaiThich();
+ve();
+khung.scrollLeft = (khung.scrollWidth - khung.clientWidth) / 2;   // khi tràn ngang (màn hình hẹp), mở ở giữa để thấy cả hai bên
+let thoiGianVeLai = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(thoiGianVeLai);
+  thoiGianVeLai = setTimeout(() => {
+    trangThai.tyLe = tyLeMacDinh();
+    ve();
+  }, 120);
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thí nghiệm ảo: Chuẩn độ acid – base</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng cho thí nghiệm ảo ---- */
+[hidden]{display:none!important}
+.canh-tn{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center}
+.canh-tn svg{width:300px;height:450px;max-width:100%}
+.ghichu{font-size:14px;color:var(--mo);margin:10px 0 0}
+.thongbao{min-height:48px;margin:12px 0 0;font-weight:600}
+.thongbao.loi{color:#c92a2a}.thongbao.dat{color:var(--luc)}
+.kiemtra{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:6px}
+.kiemtra button{align-self:stretch}
+.an-toan{border-left:6px solid var(--vang);background:#fff9e0;padding:12px 16px;border-radius:8px;font-size:15px}
+ul.gon{margin:6px 0 0;padding-left:20px}ul.gon li{margin:4px 0}
+.ban{width:100%}
+</style>
+</head>
+<body>
+<header><h1>Thí nghiệm ảo: Chuẩn độ acid – base</h1><p>Hoá học 11 · Chuẩn độ dung dịch HCl chưa biết nồng độ bằng dung dịch NaOH 0,100 M</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung">
+      <h2>Bình chuẩn độ</h2>
+      <div class="canh-tn">
+        <svg id="hinhBuret" viewBox="0 0 300 450" role="img" aria-label="Burette chứa dung dịch NaOH và bình tam giác chứa dung dịch HCl">
+          <text x="130" y="22" text-anchor="middle" font-size="14" fill="#14302f" font-weight="700">NaOH 0,100 M</text>
+          <rect x="110" y="34" width="40" height="240" rx="6" fill="#f7fbfb" stroke="#4c6664" stroke-width="2"/>
+          <rect id="bLong" x="112" y="34" width="36" height="240" fill="#cfe9f0"/>
+          <g id="vachBuret" stroke="#4c6664" stroke-width="1.5"></g>
+          <g id="soBuret" font-size="14" fill="#14302f"></g>
+          <path d="M130 274 L130 294" stroke="#4c6664" stroke-width="4"/>
+          <path d="M118 294 L118 318 L40 420 L220 420 L142 318 L142 294 Z" fill="#f7fbfb" stroke="#4c6664" stroke-width="2"/>
+          <polygon id="bBinh" points="76.7,372 183.3,372 220,420 40,420" fill="#eaf4f7"/>
+          <text x="130" y="446" text-anchor="middle" font-size="14" fill="#14302f" font-weight="700">HCl + chỉ thị</text>
+        </svg>
+        <div style="flex:1 1 220px;min-width:0">
+          <div class="so">
+            <div>Số đọc burette<b id="soDoc">0,00 mL</b></div>
+            <div>pH dung dịch<b id="soPH">1,00</b></div>
+          </div>
+          <p class="ghichu" id="ghiChuGiot">Đã thêm: 0 giọt.</p>
+          <div class="nut" style="margin-top:6px">
+            <button type="button" id="nutMot">+ 1 mL</button>
+            <button type="button" id="nutNhoHon">+ 0,1 mL</button>
+            <button type="button" id="nutGiot">+ 1 giọt (0,05 mL)</button>
+          </div>
+          <p class="thongbao" id="thongBao" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="khung">
+      <h2>Điều khiển</h2>
+      <label for="chiThi">Chất chỉ thị</label>
+      <select id="chiThi">
+        <option value="phenol">Phenolphthalein (8,2–10,0)</option>
+        <option value="metyl">Methyl orange (3,1–4,4)</option>
+        <option value="brom">Bromothymol blue (6,0–7,6)</option>
+      </select>
+      <div class="nut">
+        <button type="button" id="nutDat">Đặt lại</button>
+        <button type="button" id="nutMau">Mẫu mới</button>
+      </div>
+      <div class="nut">
+        <button type="button" id="nutGhi" class="chinh">Ghi lần chuẩn độ này</button>
+      </div>
+      <p class="ghichu">Khi màu chỉ thị đổi, bấm “Ghi lần chuẩn độ này” để lưu số mL NaOH đã dùng. Làm đủ 3 lần rồi tính trung bình.</p>
+    </section>
+  </div>
+
+  <section class="khung">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <h2 style="margin:0">Đồ thị pH – V</h2>
+      <button type="button" id="nutDoThi" aria-pressed="true">Ẩn đồ thị</button>
+    </div>
+    <div id="khungDoThi" style="margin-top:12px">
+      <canvas id="doThi" style="height:340px" aria-label="Đồ thị pH theo thể tích NaOH đã thêm"></canvas>
+    </div>
+  </section>
+
+  <section class="khung">
+    <h2>Kết quả ba lần chuẩn độ</h2>
+    <div class="cuon">
+      <table id="bangKQ">
+        <thead><tr><th>Lần</th><th>V NaOH đã dùng (mL)</th><th>Nồng độ HCl (mol/L)</th></tr></thead>
+        <tbody id="thanBang"></tbody>
+        <tfoot><tr><th>Trung bình</th><th id="tbV">—</th><th id="tbC">—</th></tr></tfoot>
+      </table>
+    </div>
+    <label for="nhapNong">Nồng độ HCl bạn tính được (mol/L)</label>
+    <div class="kiemtra">
+      <input type="text" id="nhapNong" inputmode="decimal" placeholder="Ví dụ: 0,1234">
+      <button type="button" id="nutKiem" class="chinh">Kiểm tra</button>
+    </div>
+    <p class="thongbao" id="phanHoiKiem" aria-live="polite"></p>
+  </section>
+
+  <section class="khung nen2"><h2>Nhiệm vụ học tập</h2><div class="poe">
+    <div><h3>Dự đoán</h3><ul class="gon">
+      <li>Trước khi thêm NaOH, pH của dung dịch HCl 0,100 M bằng bao nhiêu? Vì sao?</li>
+      <li>Trong ba chất chỉ thị, chỉ thị nào đổi màu gần pH 7?</li>
+    </ul></div>
+    <div><h3>Quan sát</h3><ul class="gon">
+      <li>Thêm NaOH từng giọt gần điểm đổi màu. Màu dung dịch đổi khi burette đã dùng bao nhiêu mL?</li>
+      <li>Trên đồ thị, pH tăng nhanh từ khoảng nào đến khoảng nào quanh điểm tương đương?</li>
+    </ul></div>
+    <div><h3>Giải thích</h3><ul class="gon">
+      <li>Vì sao pH tại điểm tương đương bằng 7,00 khi chuẩn độ acid mạnh bằng base mạnh?</li>
+      <li>Vì sao khoảng đổi màu của chỉ thị phải nằm trong bước nhảy pH thì việc chọn chỉ thị mới hợp lí?</li>
+      <li>Vì sao phải lấy trung bình ba lần chuẩn độ thay vì dùng một lần đo?</li>
+    </ul></div>
+  </div></section>
+
+  <section class="an-toan" role="note"><strong>Khung an toàn:</strong> mô phỏng không thay thế thực hành thật. Khi làm thí nghiệm thật, cần đeo kính bảo hộ và tuân theo quy tắc an toàn của phòng thí nghiệm.</section>
+
+  <details><summary>Giới hạn của mô hình</summary>
+    <ul class="gon">
+      <li>Mô phỏng chỉ xét acid mạnh chuẩn độ base mạnh, giả thiết phản ứng xảy ra hoàn toàn. Tích số ion của nước được lấy Kw = 1·10⁻¹⁴ như trong mô hình.</li>
+      <li>Burette chia bước một giọt (0,05 mL) để đơn giản hoá. Sai số thao tác thật, bọt khí và giọt dính thành bình không được mô phỏng.</li>
+      <li>Màu chỉ thị được nội suy tuyến tính theo pH. Mắt người có thể nhận màu khác nhau ở các giá trị trung gian.</li>
+      <li>Nồng độ HCl được chọn ngẫu nhiên trong khoảng 0,080–0,150 mol/L mỗi lần bấm “Mẫu mới”. Số liệu của mỗi lần một khác nhau.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+
+<script>
+// ===================== DỮ LIỆU (giáo viên có thể sửa ở đây) =====================
+const NONG_DO_NAOH = 0.100;      // mol/L, nồng độ dung dịch NaOH trong burette
+const THE_TICH_HCL = 10.0;       // mL, thể tích HCl trong bình tam giác
+const KW = 1e-14;                // tích số ion của nước
+const SAI_SO_CHO_PHEP = 0.02;    // sai số tương đối cho phép 2 %
+const GIOT_MAX = 500;            // 25,00 mL = 500 giọt x 0,05 mL
+const KHOANG_C = [80, 150];      // nồng độ HCl ngẫu nhiên, đơn vị 0,001 mol/L
+// Chỉ thị: khoảng đổi màu (pH) và màu [R, G, B] ở dạng axit và dạng bazơ
+const CHI_THI = {
+  phenol: {ten: 'Phenolphthalein', lo: 8.2, hi: 10.0, axit: [244, 248, 248], bazo: [232, 51, 143]},
+  metyl:  {ten: 'Methyl orange',    lo: 3.1, hi: 4.4,  axit: [214, 45, 32],  bazo: [245, 197, 24]},
+  brom:   {ten: 'Bromothymol blue', lo: 6.0, hi: 7.6,  axit: [245, 217, 10], bazo: [31, 99, 214]}
+};
+const MAU_NEN = [234, 244, 247];  // màu dung dịch không chỉ thị
+// ===================== HÀM TÍNH =====================
+// pH của dung dịch khi đã thêm V mL NaOH vào THE_TICH_HCL mL HCl nồng độ c (mol/L).
+// Đặt Δ = [H+] − [OH−] = (số mmol H+ dư) / (tổng thể tích, mL). Với [H+]·[OH−] = Kw:
+// [H+]² − Δ·[H+] − Kw = 0  →  [H+] = (Δ + √(Δ² + 4Kw)) / 2.
+function pH(c, V) {
+  const nH = c * THE_TICH_HCL;          // mmol H+ ban đầu
+  const nOH = NONG_DO_NAOH * V;         // mmol OH− đã thêm
+  const delta = (nH - nOH) / (THE_TICH_HCL + V);
+  const h = (delta + Math.sqrt(delta * delta + 4 * KW)) / 2;
+  return -Math.log10(h);
+}
+function so(x, n) { return x.toFixed(n === undefined ? 2 : n).replace('.', ','); }
+function kep(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+// Màu chỉ thị theo pH: nội suy tuyến tính trong khoảng đổi màu
+function mauChiThi(ph, key) {
+  const t = CHI_THI[key];
+  const f = kep((ph - t.lo) / (t.hi - t.lo), 0, 1);
+  return t.axit.map((v, i) => Math.round(v + (t.bazo[i] - v) * f));
+}
+function rgb(m) { return 'rgb(' + m[0] + ',' + m[1] + ',' + m[2] + ')'; }
+
+// ===================== TRẠNG THÁI =====================
+let cHCl = 0.100, giot = 0, diem = [], bang = [], daVe = false;
+let daGhi = false;      // đã ghi cho lần chuẩn độ hiện tại chưa (khoá nút Ghi)
+let daDuyet = false;    // nồng độ và trung bình chỉ hiện sau khi kiểm tra đúng
+const $ = id => document.getElementById(id);
+
+function chonMauMoi() {
+  const k = KHOANG_C[0] + Math.floor(Math.random() * (KHOANG_C[1] - KHOANG_C[0] + 1));
+  cHCl = k / 1000;
+}
+function theTichMl() { return giot / 20; }     // 1 giọt = 0,05 mL; giot/20 cho số thập phân chính xác
+function thongBao(noi, loai) {
+  const tb = $('thongBao');
+  tb.textContent = noi;
+  tb.className = 'thongbao' + (loai ? ' ' + loai : '');
+}
+function capNhatHinh() {
+  const V = theTichMl();
+  const ph = pH(cHCl, V);
+  // Burette: mức dung dịch còn lại tụt xuống theo thể tích đã dùng (đỉnh y=34, đáy y=274)
+  const dinh = 34 + (V / 25) * 240;
+  $('bLong').setAttribute('y', dinh.toFixed(2));
+  $('bLong').setAttribute('height', (274 - dinh).toFixed(2));
+  // Bình tam giác đổi màu theo chỉ thị
+  const mau = $('chiThi').value;
+  $('bBinh').setAttribute('fill', rgb(mauChiThi(ph, mau)));
+  $('soDoc').textContent = so(V) + ' mL';
+  $('soPH').textContent = so(ph);
+  $('ghiChuGiot').textContent = 'Đã thêm: ' + giot + ' giọt.';
+  $('nutGhi').disabled = daGhi || giot === 0 || bang.length >= 3;
+  veVachBuret();
+  veDoThi();
+}
+function veVachBuret() {
+  const vach = $('vachBuret'), nhan = $('soBuret');
+  if (vach.childElementCount) return;
+  let svgVach = '', svgNhan = '';
+  for (let i = 0; i <= 25; i++) {
+    const y = 34 + (i / 25) * 240;
+    const dai = i % 5 === 0 ? 14 : 7;
+    svgVach += '<line x1="150" y1="' + y + '" x2="' + (150 + dai) + '" y2="' + y + '"/>';
+    if (i % 5 === 0) svgNhan += '<text x="168" y="' + (y + 5) + '">' + i + '</text>';
+  }
+  vach.innerHTML = svgVach;
+  nhan.innerHTML = svgNhan;
+}
+
+// ===================== ĐỒ THỊ pH – V (canvas, nét theo DPR) =====================
+function veDoThi() {
+  if ($('khungDoThi').hidden) return;
+  const cv = $('doThi');
+  const dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  const L = 62, R = w - 20, T = 16, B = h - 56;
+  const x = v => L + (v / 25) * (R - L);
+  const y = p => B - (p / 14) * (B - T);
+  ctx.font = '14px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  ctx.strokeStyle = '#d9e5e3'; ctx.lineWidth = 1;
+  ctx.fillStyle = '#14302f';
+  for (let p = 0; p <= 14; p += 2) {
+    ctx.beginPath(); ctx.moveTo(L, y(p)); ctx.lineTo(R, y(p)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(String(p), L - 8, y(p));
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let v = 0; v <= 25; v += 5) {
+    ctx.beginPath(); ctx.moveTo(x(v), T); ctx.lineTo(x(v), B); ctx.stroke();
+    ctx.fillText(String(v), x(v), B + 6);
+  }
+  ctx.strokeStyle = '#14302f'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(L, T); ctx.lineTo(L, B); ctx.lineTo(R, B); ctx.stroke();
+  // Nhãn trục, có tên và đơn vị
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('Thể tích NaOH đã thêm (mL)', (L + R) / 2, h - 8);
+  ctx.save(); ctx.translate(16, (T + B) / 2); ctx.rotate(-Math.PI / 2);
+  ctx.fillText('pH', 0, 0); ctx.restore();
+  // Đường và các điểm đã đo
+  if (diem.length) {
+    ctx.strokeStyle = '#0b7285'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    diem.forEach((d, i) => { i ? ctx.lineTo(x(d.v), y(d.ph)) : ctx.moveTo(x(d.v), y(d.ph)); });
+    ctx.stroke();
+    ctx.fillStyle = '#0f3d3e';
+    diem.forEach(d => { ctx.beginPath(); ctx.arc(x(d.v), y(d.ph), 4, 0, Math.PI * 2); ctx.fill(); });
+  }
+}
+
+// ===================== THAO TÁC =====================
+function themGiot(n) {
+  if (giot >= GIOT_MAX) { thongBao('Burette đã hết ở vạch 25,00 mL. Bấm “Đặt lại” để chuẩn độ lại.', 'loi'); return; }
+  giot = Math.min(GIOT_MAX, giot + n);
+  diem.push({v: theTichMl(), ph: pH(cHCl, theTichMl())});
+  thongBao(giot === GIOT_MAX ? 'Đã đến vạch 25,00 mL.' : '', '');
+  capNhatHinh();
+}
+function datLai() {
+  giot = 0;
+  daGhi = false;
+  diem = [{v: 0, ph: pH(cHCl, 0)}];
+  thongBao('Đã đặt lại burette. Mẫu HCl giữ nguyên.', '');
+  capNhatHinh();
+}
+function mauMoi() {
+  chonMauMoi();
+  giot = 0;
+  daGhi = false;
+  daDuyet = false;
+  diem = [{v: 0, ph: pH(cHCl, 0)}];
+  bang = [];
+  veBang();
+  $('nhapNong').value = '';
+  $('phanHoiKiem').textContent = '';
+  thongBao('Đã lấy mẫu HCl mới. Hãy chuẩn độ và ghi kết quả.', '');
+  capNhatHinh();
+}
+function ghiLan() {
+  if (giot === 0) { thongBao('Chưa thêm NaOH. Hãy chuẩn độ đến khi màu đổi rồi mới ghi.', 'loi'); return; }
+  if (daGhi) { thongBao('Lần này đã ghi rồi. Bấm “Đặt lại” để chuẩn độ lần mới.', 'loi'); return; }
+  if (bang.length >= 3) { thongBao('Đã ghi đủ 3 lần. Bấm “Mẫu mới” để làm mẫu khác.', 'loi'); return; }
+  const V = theTichMl();
+  // n(HCl) = n(NaOH) tại điểm tương đương: C·10 = 0,100·V  →  C = 0,100·V / 10
+  bang.push({v: V, c: NONG_DO_NAOH * V / THE_TICH_HCL});
+  daGhi = true;
+  veBang();
+  capNhatHinh();
+  thongBao('Đã ghi lần ' + bang.length + '.', 'dat');
+}
+function veBang() {
+  const tb = $('thanBang');
+  tb.innerHTML = '';
+  bang.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + so(r.v) + '</td><td>' + (daDuyet ? so(r.c, 4) : '—') + '</td>';
+    tb.appendChild(tr);
+  });
+  if (bang.length && daDuyet) {
+    const tbV = bang.reduce((s, r) => s + r.v, 0) / bang.length;
+    const tbC = bang.reduce((s, r) => s + r.c, 0) / bang.length;
+    $('tbV').textContent = so(tbV);
+    $('tbC').textContent = so(tbC, 4);
+  } else {
+    $('tbV').textContent = '—';
+    $('tbC').textContent = '—';
+  }
+}
+function kiemTra() {
+  const raw = $('nhapNong').value.trim().replace(',', '.');
+  const x = parseFloat(raw);
+  const p = $('phanHoiKiem');
+  if (raw === '' || !isFinite(x) || x <= 0) { p.className = 'thongbao loi'; p.textContent = 'Hãy nhập một số dương, ví dụ 0,1234.'; return; }
+  const lech = Math.abs(x - cHCl) / cHCl;
+  if (lech <= SAI_SO_CHO_PHEP) {
+    p.className = 'thongbao dat';
+    p.textContent = 'Đúng: kết quả nằm trong sai số cho phép 2 %.';
+    if (!daDuyet) { daDuyet = true; veBang(); }
+  } else {
+    p.className = 'thongbao loi';
+    p.textContent = 'Chưa đúng: kết quả lệch ' + so(lech * 100, 1) + ' %. Hãy kiểm tra lại thể tích trung bình và công thức C·V(HCl) = C·V(NaOH).';
+  }
+}
+
+// ===================== GẮN SỰ KIỆN =====================
+$('nutMot').addEventListener('click', () => themGiot(20));
+$('nutNhoHon').addEventListener('click', () => themGiot(2));
+$('nutGiot').addEventListener('click', () => themGiot(1));
+$('nutDat').addEventListener('click', datLai);
+$('nutMau').addEventListener('click', mauMoi);
+$('nutGhi').addEventListener('click', ghiLan);
+$('nutKiem').addEventListener('click', kiemTra);
+$('nhapNong').addEventListener('keydown', e => { if (e.key === 'Enter') kiemTra(); });
+$('chiThi').addEventListener('change', capNhatHinh);
+$('nutDoThi').addEventListener('click', () => {
+  const an = !$('khungDoThi').hidden;
+  $('khungDoThi').hidden = an;
+  $('nutDoThi').textContent = an ? 'Hiện đồ thị' : 'Ẩn đồ thị';
+  $('nutDoThi').setAttribute('aria-pressed', an ? 'false' : 'true');
+  veDoThi();
+});
+new ResizeObserver(() => veDoThi()).observe($('doThi'));
+
+// ===================== KHỞI ĐỘNG =====================
+chonMauMoi();
+diem = [{v: 0, ph: pH(cHCl, 0)}];
+capNhatHinh();
+</script>
+</body>
+</html>

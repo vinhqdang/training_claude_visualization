@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng ném xiên (bản đã sửa)</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+canvas,svg{display:block;width:100%}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng của bài ---- */
+#quy-dao{height:340px;touch-action:none}
+#do-thi{height:clamp(200px,30vh,260px)}
+.luoi-nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.hop{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;margin-top:4px}
+.hop input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--nhan)}
+.hop span{min-width:0}
+.chu-nho{font-size:14px;color:var(--mo);margin:8px 0 0}
+.ghi-chu{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--nen2);font-size:15px;min-height:44px}
+.thong-tin{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin-top:12px}
+.thong-tin div{font-size:14px;color:var(--mo)}
+.thong-tin b{display:block;font-size:22px;color:var(--muc);font-variant-numeric:tabular-nums}
+.chu-giai{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:14px}
+.chu-giai span{display:inline-flex;align-items:center;gap:6px}
+.o-mau{display:inline-block;width:18px;height:6px;border-radius:3px}
+ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><h1>Mô phỏng ném xiên (bản đã sửa)</h1><p>Vật lí 10 · Chuyển động ném xiên từ mặt đất, không có lực cản không khí · g = 9,8 m/s²</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung">
+      <h2>Quỹ đạo</h2>
+      <canvas id="quy-dao" role="img" aria-label="Quỹ đạo ném xiên với các vectơ vx, vy và v"></canvas>
+      <div class="chu-giai" id="chu-giai-qd" aria-hidden="true"></div>
+      <div class="thong-tin">
+        <div>Tầm xa R<b id="ket-R">—</b></div>
+        <div>Độ cao cực đại H<b id="ket-H">—</b></div>
+        <div>Thời gian bay T<b id="ket-T">—</b></div>
+        <div>Gia tốc trọng trường g<b>9,8 m/s²</b></div>
+      </div>
+      <div class="thong-tin">
+        <div>v<sub>x</sub> (m/s)<b id="ket-vx">—</b></div>
+        <div>v<sub>y</sub> (m/s)<b id="ket-vy">—</b></div>
+        <div>v (m/s)<b id="ket-v">—</b></div>
+      </div>
+      <p id="ghi-chu-dinh" class="ghi-chu" aria-live="polite"></p>
+      <p class="chu-nho">Công thức: R = v₀² sin 2α / g; H = (v₀ sin α)² / (2g); T = 2v₀ sin α / g.</p>
+    </section>
+    <section class="khung">
+      <h2>Điều khiển</h2>
+      <label for="v0">Vận tốc đầu v₀ <output id="ov0"></output></label>
+      <input id="v0" type="range" min="5" max="40" step="0.5" value="20">
+      <label for="goc">Góc ném α <output id="ogoc"></output></label>
+      <input id="goc" type="range" min="5" max="85" step="1" value="45">
+      <label for="m">Khối lượng m <output id="om"></output></label>
+      <input id="m" type="range" min="0.5" max="5" step="0.1" value="1">
+      <div class="luoi-nut">
+        <button id="btn-nem" class="chinh" type="button">Ném</button>
+        <button id="btn-tam-dung" type="button" aria-pressed="false">Tạm dừng</button>
+        <button id="btn-dat-lai" type="button">Đặt lại</button>
+      </div>
+      <label for="tua">Thời gian t <output id="ot"></output></label>
+      <input id="tua" type="range" min="0" max="2.89" step="0.01" value="0">
+      <div class="luoi-nut">
+        <label class="hop" for="hop-vecto"><input id="hop-vecto" type="checkbox" checked><span>Hiện v<sub>x</sub>, v<sub>y</sub>, v</span></label>
+      </div>
+      <div class="luoi-nut">
+        <label class="hop" for="hop-cac-goc"><input id="hop-cac-goc" type="checkbox"><span>Hiện quỹ đạo 15°, 30°, 45°, 60°, 75° cùng v₀</span></label>
+      </div>
+      <p class="ghi-chu">Giải thích: Trong mô hình không có lực cản, mọi vật ở cùng nơi đều có cùng gia tốc g, nên khối lượng không làm thay đổi quỹ đạo.</p>
+    </section>
+  </div>
+
+  <section class="khung">
+    <h2>Độ cao theo thời gian</h2>
+    <canvas id="do-thi" role="img" aria-label="Đồ thị độ cao y theo thời gian t"></canvas>
+  </section>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div>
+        <h3>Dự đoán</h3>
+        <ul>
+          <li>Với cùng vận tốc đầu, hai góc 30° và 60° cho tầm xa bằng nhau hay khác nhau? Vì sao?</li>
+          <li>Nếu tăng khối lượng quả bóng, tầm xa thay đổi thế nào?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quan sát</h3>
+        <ul>
+          <li>Đặt v₀ = 20 m/s và α = 45°. So sánh R, H hiển thị với hình quỹ đạo.</li>
+          <li>Dùng thanh thời gian để dừng vật ở đỉnh quỹ đạo. Đọc v<sub>x</sub>, v<sub>y</sub>, v.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Giải thích</h3>
+        <ul>
+          <li>Tính R và H với v₀ = 20 m/s, α = 45°. Vì sao R = 40,8 m và H = 10,2 m?</li>
+          <li>Ở đỉnh, vì sao v = v<sub>x</sub>? Viết biểu thức của v theo v<sub>x</sub> và v<sub>y</sub>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Mô hình bỏ qua lực cản không khí, nên quỹ đạo là parabol đối xứng; thực tế lực cản làm tầm xa ngắn hơn.</li>
+      <li>Vật được coi là chất điểm, ném từ mặt đất (độ cao đầu bằng 0) và mặt đất phẳng.</li>
+      <li>Gia tốc g không đổi trong suốt chuyển động, đúng với vùng gần mặt đất.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Sáu lỗi đã sửa</summary>
+    <ol>
+      <li><b>Tầm xa dùng sin α thay vì sin 2α.</b> Cách phát hiện: với v₀ = 20 m/s, α = 45° thì R hiển thị khác với điểm chạm trên hình. Sửa: R = v₀² sin 2α / g, cho R ≈ 40,8 m.</li>
+      <li><b>Độ cao cực đại dùng hàm sin với góc còn tính bằng độ.</b> Cách phát hiện: H hiển thị không khớp với đỉnh trên hình. Sửa: đổi góc sang radian trước khi tính, H = (v₀ sin α)² / (2g), cho H ≈ 10,2 m.</li>
+      <li><b>Đơn vị g ghi là m/s.</b> Cách phát hiện: để ý đơn vị của gia tốc. Sửa: ghi m/s² (gia tốc có thứ nguyên là độ dài trên thời gian bình phương).</li>
+      <li><b>Khối lượng làm đổi quỹ đạo, giải thích sai.</b> Cách phát hiện: đổi m thì hình quỹ đạo đổi, trong khi mô hình không có lực cản. Sửa: vận tốc đầu dùng đúng v₀, khối lượng vẫn có trong điều khiển nhưng không đổi quỹ đạo; lời giải thích ghi rằng mọi vật có cùng gia tốc g nên khối lượng không ảnh hưởng.</li>
+      <li><b>Vectơ vận tốc ở đỉnh bị vẽ bằng 0.</b> Cách phát hiện: ở đỉnh chỉ còn vận tốc ngang, không phải bằng 0. Sửa: ở đỉnh v<sub>y</sub> = 0 và v = v<sub>x</sub>; vẽ v<sub>x</sub>, v<sub>y</sub>, v dọc đường bay, ghi rõ giá trị.</li>
+      <li><b>Trục đồ thị không có tên và đơn vị.</b> Cách phát hiện: đồ thị chỉ có số, không có tên đại lượng. Sửa: ghi x (m), y (m), t (s) cho mọi trục.</li>
+    </ol>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+<script>
+/* ========== THÔNG SỐ ========== */
+const G = 9.8;                 // m/s²
+const MAC_DINH = { v0: 20, goc: 45, m: 1 };
+const CAC_GOC = [15, 30, 45, 60, 75];
+const MAU_GOC = ['#2b8a3e', '#1864ab', '#d9480f', '#6741d9', '#a61e4d'];
+const TI_LE_VECTO = 2;         // pixel cho mỗi m/s khi vẽ vectơ
+
+/* ========== TIỆN ÍCH ========== */
+const $ = id => document.getElementById(id);
+const PI = Math.PI;
+function so(x, d) { return Number(x).toFixed(d).replace('.', ','); }
+function buocDep(giaTriMax, soKhoang) {
+  const tho = giaTriMax / soKhoang;
+  const bac = Math.pow(10, Math.floor(Math.log10(tho)));
+  const f = tho / bac;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * bac;
+}
+
+/* ========== TRẠNG THÁI ========== */
+const S = { v0: MAC_DINH.v0, goc: MAC_DINH.goc, m: MAC_DINH.m, dangNem: false, tamDung: false, t: 0, hienVecto: true, hienCacGoc: false };
+
+// Khối lượng không ảnh hưởng quỹ đạo (không có lực cản)
+function thoiGianBay(goc) {
+  if (goc === undefined) goc = S.goc;
+  return 2 * S.v0 * Math.sin(goc * PI / 180) / G;
+}
+
+function viTri(t, goc) {
+  if (goc === undefined) goc = S.goc;
+  const a = goc * PI / 180;
+  return {
+    x: S.v0 * Math.cos(a) * t,
+    y: S.v0 * Math.sin(a) * t - 0.5 * G * t * t,
+    vx: S.v0 * Math.cos(a),
+    vy: S.v0 * Math.sin(a) - G * t
+  };
+}
+
+function tamXa() { return S.v0 * S.v0 * Math.sin(2 * S.goc * PI / 180) / G; }
+function doCaoCucDai() { const a = S.goc * PI / 180; return Math.pow(S.v0 * Math.sin(a), 2) / (2 * G); }
+
+// Khung vẽ theo v0 hiện tại; khi bật các quỹ đạo phụ thì tính cả chúng
+function khungQuyDao() {
+  let maxX = 0, maxY = 0;
+  const cacGoc = S.hienCacGoc ? CAC_GOC.concat([S.goc]) : [S.goc];
+  for (const goc of cacGoc) {
+    const T = thoiGianBay(goc);
+    for (let i = 0; i <= 200; i++) {
+      const p = viTri(T * i / 200, goc);
+      maxX = Math.max(maxX, p.x);
+      maxY = Math.max(maxY, p.y);
+    }
+  }
+  return { maxX: Math.max(maxX, 10), maxY: Math.max(maxY, 10) };
+}
+
+/* ========== VẼ ========== */
+const cQD = $('quy-dao'), gQD = cQD.getContext('2d');
+const cDT = $('do-thi'), gDT = cDT.getContext('2d');
+const kich = { qd: { w: 0, h: 0 }, dt: { w: 0, h: 0 } };
+
+function chinhCanvas(c, g) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: w, h: h };
+}
+
+function veChu(g, text, x, y, kieu, mau, co) {
+  g.font = (co || 13) + 'px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  g.fillStyle = mau || '#4c6664';
+  g.textAlign = kieu || 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, x, y);
+}
+
+// Nhãn v với chỉ số dưới, có viền trắng để không bị bóng hay nét khác che
+function veVSub(chiSo, x, y, kieu, mau) {
+  const g = gQD;
+  g.font = '600 15px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  const wV = g.measureText('v').width;
+  g.font = '600 13px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  const wS = chiSo ? g.measureText(chiSo).width : 0;
+  const tong = wV + wS;
+  let x0 = kieu === 'center' ? x - tong / 2 : (kieu === 'right' ? x - tong : x);
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.lineWidth = 4;
+  g.strokeStyle = '#ffffff';
+  g.font = '600 15px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  g.strokeText('v', x0, y);
+  g.fillStyle = mau;
+  g.fillText('v', x0, y);
+  if (chiSo) {
+    g.font = '600 13px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+    g.strokeText(chiSo, x0 + wV, y + 5);
+    g.fillText(chiSo, x0 + wV, y + 5);
+  }
+}
+
+function veQuyDao() {
+  const g = gQD, w = kich.qd.w, h = kich.qd.h;
+  if (!w) return;
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+
+  const khung = khungQuyDao();
+  const gocTrai = 52, mat = h - 36;
+  const sNgang = (w - gocTrai - 24) / (khung.maxX * 1.08);
+  const s = Math.min(sNgang, (h - 60) / (khung.maxY * 1.12));
+  const X = x => gocTrai + x * s;
+  const Y = y => mat - y * s;
+
+  // lưới và số đo
+  g.strokeStyle = '#e3ecea';
+  g.lineWidth = 1;
+  const buocX = buocDep(khung.maxX * 1.08, 6), buocY = buocDep(khung.maxY * 1.12, 5);
+  for (let x = 0; x <= khung.maxX * 1.08 + 1e-9; x += buocX) {
+    g.beginPath(); g.moveTo(X(x), 10); g.lineTo(X(x), mat); g.stroke();
+    veChu(g, so(x, 0), X(x), mat + 14);
+  }
+  for (let y = 0; y <= khung.maxY * 1.12 + 1e-9; y += buocY) {
+    g.beginPath(); g.moveTo(gocTrai, Y(y)); g.lineTo(w - 10, Y(y)); g.stroke();
+    veChu(g, so(y, 0), gocTrai - 8, Y(y), 'right');
+  }
+
+  // trục, mặt đất, tên trục và đơn vị
+  g.strokeStyle = '#14302f';
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(gocTrai, mat); g.lineTo(w - 10, mat); g.stroke();
+  g.beginPath(); g.moveTo(gocTrai, 10); g.lineTo(gocTrai, mat); g.stroke();
+  veChu(g, 'x (m)', w - 12, mat - 12, 'right', '#14302f', 14);
+  veChu(g, 'y (m)', gocTrai + 8, 16, 'left', '#14302f', 14);
+
+  // các quỹ đạo phụ (cùng v₀)
+  if (S.hienCacGoc) {
+    CAC_GOC.forEach((goc, i) => {
+      const T = thoiGianBay(goc);
+      g.strokeStyle = MAU_GOC[i];
+      g.lineWidth = 2;
+      g.setLineDash([4, 4]);
+      g.beginPath();
+      for (let j = 0; j <= 200; j++) {
+        const p = viTri(T * j / 200, goc);
+        if (j === 0) g.moveTo(X(p.x), Y(p.y)); else g.lineTo(X(p.x), Y(p.y));
+      }
+      g.stroke();
+      g.setLineDash([]);
+    });
+  }
+
+  // quỹ đạo của góc đang chọn
+  const T = thoiGianBay();
+  g.strokeStyle = '#8aa5a2';
+  g.lineWidth = 2;
+  g.setLineDash([6, 5]);
+  g.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const p = viTri(T * i / 200);
+    if (i === 0) g.moveTo(X(p.x), Y(p.y)); else g.lineTo(X(p.x), Y(p.y));
+  }
+  g.stroke();
+  g.setLineDash([]);
+
+  // vệt đã bay
+  const tDang = Math.min(S.t, T);
+  if (S.t > 0) {
+    g.strokeStyle = '#0b7285';
+    g.lineWidth = 3;
+    g.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const p = viTri(tDang * i / 200);
+      if (i === 0) g.moveTo(X(p.x), Y(p.y)); else g.lineTo(X(p.x), Y(p.y));
+    }
+    g.stroke();
+  }
+
+  // vật
+  const p = viTri(tDang);
+  const px = X(p.x), py = Y(p.y);
+  g.fillStyle = '#e8590c';
+  g.beginPath(); g.arc(px, py, 9, 0, 2 * PI); g.fill();
+  g.strokeStyle = '#9a3412';
+  g.lineWidth = 2;
+  g.stroke();
+
+  // vectơ vx (ngang), vy (thẳng đứng) và v dọc đường bay
+  const dinh = Math.abs(p.vy) < G * 0.1;
+  if (S.hienVecto && S.t > 0) {
+    const kx = p.vx * TI_LE_VECTO, ky = -p.vy * TI_LE_VECTO;
+    if (Math.abs(kx) > 0.5) {
+      g.strokeStyle = '#1864ab'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(px + kx, py); g.stroke();
+      veVSub('x', px + kx / 2, py - 18, 'center', '#1864ab');
+    }
+    if (Math.abs(ky) > 0.5) {
+      g.strokeStyle = '#d9480f'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(px, py + ky); g.stroke();
+      veVSub('y', px + 12, py + ky / 2, 'left', '#d9480f');
+    }
+    g.strokeStyle = '#6741d9'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(px, py); g.lineTo(px + kx, py + ky); g.stroke();
+    veVSub('', px + kx + 10, py + ky - 12, 'left', '#6741d9');
+  }
+
+  $('ghi-chu-dinh').innerHTML = (S.dangNem && dinh && S.t > 0) ? 'Tại đỉnh: v<sub>y</sub> = 0, nên v = v<sub>x</sub>.' : '';
+}
+
+function veDoThi() {
+  const g = gDT, w = kich.dt.w, h = kich.dt.h;
+  if (!w) return;
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+
+  const T = thoiGianBay();
+  const khung = khungQuyDao();
+  const yMax = khung.maxY * 1.12;
+  const x0 = 56, x1 = w - 16, y0 = h - 48, y1 = 14;
+  const X = t => x0 + t / T * (x1 - x0);
+  const Y = y => y0 - y / yMax * (y0 - y1);
+
+  g.strokeStyle = '#e3ecea';
+  g.lineWidth = 1;
+  const buocY = buocDep(yMax, 5), buocT = buocDep(T, 4);
+  for (let y = 0; y <= yMax + 1e-9; y += buocY) {
+    g.beginPath(); g.moveTo(x0, Y(y)); g.lineTo(x1, Y(y)); g.stroke();
+    veChu(g, so(y, 0), x0 - 8, Y(y), 'right');
+  }
+  for (let t = 0; t <= T + 1e-9; t += buocT) {
+    veChu(g, so(t, buocT < 1 ? 1 : 0), X(t), y0 + 16);
+  }
+
+  g.strokeStyle = '#14302f';
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(x0, y1); g.lineTo(x0, y0); g.lineTo(x1, y0); g.stroke();
+  veChu(g, 't (s)', x1, y0 + 34, 'right', '#14302f', 14);
+  veChu(g, 'y (m)', x0 + 8, y1 + 4, 'left', '#14302f', 14);
+
+  g.strokeStyle = '#0b7285';
+  g.lineWidth = 3;
+  g.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const t = T * i / 200;
+    const p = viTri(t);
+    if (i === 0) g.moveTo(X(t), Y(p.y)); else g.lineTo(X(t), Y(p.y));
+  }
+  g.stroke();
+
+  if (S.t > 0) {
+    const tt = Math.min(S.t, T);
+    const p = viTri(tt);
+    g.fillStyle = '#e8590c';
+    g.beginPath(); g.arc(X(tt), Y(p.y), 6, 0, 2 * PI); g.fill();
+  }
+}
+
+function apDungKichThuoc() {
+  const khung = khungQuyDao();
+  const sNgang = (cQD.clientWidth - 52 - 24) / (khung.maxX * 1.08);
+  const cao = Math.round(Math.min(440, Math.max(220, khung.maxY * 1.12 * sNgang + 70)));
+  cQD.style.height = cao + 'px';
+  kich.qd = chinhCanvas(cQD, gQD);
+  kich.dt = chinhCanvas(cDT, gDT);
+  veTatCa();
+}
+
+function veTatCa() {
+  veQuyDao();
+  veDoThi();
+}
+
+function veChuGiaiCacGoc() {
+  const box = $('chu-giai-qd');
+  if (!S.hienCacGoc) { box.innerHTML = ''; return; }
+  box.innerHTML = CAC_GOC.map((goc, i) =>
+    '<span><i class="o-mau" style="background:' + MAU_GOC[i] + '"></i>' + goc + '°</span>'
+  ).join('');
+}
+
+/* ========== HIỂN THỊ ========== */
+function capNhatSo() {
+  $('ov0').textContent = so(S.v0, 1) + ' m/s';
+  $('ogoc').textContent = S.goc + '°';
+  $('om').textContent = so(S.m, 1) + ' kg';
+  $('ket-R').textContent = so(tamXa(), 1) + ' m';
+  $('ket-H').textContent = so(doCaoCucDai(), 1) + ' m';
+  $('ket-T').textContent = so(thoiGianBay(), 2) + ' s';
+  $('ot').textContent = so(S.t, 2) + ' s';
+  const p = viTri(Math.min(S.t, thoiGianBay()));
+  $('ket-vx').textContent = so(p.vx, 1);
+  $('ket-vy').textContent = so(S.t > 0 ? p.vy : S.v0 * Math.sin(S.goc * PI / 180), 1);
+  $('ket-v').textContent = so(Math.sqrt(p.vx * p.vx + p.vy * p.vy), 1);
+}
+
+function capNhatDieuKhien() {
+  $('v0').value = S.v0;
+  $('goc').value = S.goc;
+  $('m').value = S.m;
+  const tua = $('tua');
+  tua.max = String(thoiGianBay().toFixed(2));
+  tua.value = String(S.t);
+  $('hop-vecto').checked = S.hienVecto;
+  $('hop-cac-goc').checked = S.hienCacGoc;
+  $('btn-nem').setAttribute('aria-pressed', S.dangNem ? 'true' : 'false');
+  const nutTamDung = $('btn-tam-dung');
+  nutTamDung.textContent = S.tamDung ? 'Tiếp tục' : 'Tạm dừng';
+  nutTamDung.setAttribute('aria-pressed', S.tamDung ? 'true' : 'false');
+  capNhatSo();
+}
+
+function dungLaiNem() {
+  S.dangNem = false;
+  S.tamDung = false;
+  S.t = 0;
+}
+
+function thayDoiThongSo() {
+  dungLaiNem();
+  apDungKichThuoc();
+  capNhatDieuKhien();
+}
+
+/* ========== SỰ KIỆN ========== */
+$('v0').addEventListener('input', e => { S.v0 = parseFloat(e.target.value); thayDoiThongSo(); });
+$('goc').addEventListener('input', e => { S.goc = parseInt(e.target.value, 10); thayDoiThongSo(); });
+$('m').addEventListener('input', e => { S.m = parseFloat(e.target.value); capNhatDieuKhien(); });
+
+$('btn-nem').addEventListener('click', () => {
+  S.dangNem = true;
+  S.tamDung = false;
+  S.t = 0;
+  capNhatDieuKhien();
+});
+
+$('btn-tam-dung').addEventListener('click', () => {
+  if (!S.dangNem) return;
+  S.tamDung = !S.tamDung;
+  capNhatDieuKhien();
+});
+
+$('tua').addEventListener('input', e => {
+  S.t = parseFloat(e.target.value);
+  S.dangNem = true;
+  S.tamDung = true;
+  capNhatDieuKhien();
+  veTatCa();
+});
+
+$('btn-dat-lai').addEventListener('click', () => {
+  S.v0 = MAC_DINH.v0; S.goc = MAC_DINH.goc; S.m = MAC_DINH.m;
+  thayDoiThongSo();
+});
+
+$('hop-vecto').addEventListener('change', e => { S.hienVecto = e.target.checked; veTatCa(); });
+$('hop-cac-goc').addEventListener('change', e => { S.hienCacGoc = e.target.checked; veChuGiaiCacGoc(); apDungKichThuoc(); });
+
+window.addEventListener('resize', apDungKichThuoc);
+
+/* ========== VÒNG LẶP ========== */
+let lanTruoc = performance.now();
+function khungHinh(now) {
+  const dt = Math.min(0.05, (now - lanTruoc) / 1000);
+  lanTruoc = now;
+  if (S.dangNem && !S.tamDung) {
+    S.t += dt;
+    if (S.t >= thoiGianBay()) {
+      S.t = thoiGianBay();
+      S.dangNem = false;
+      S.tamDung = false;
+      capNhatDieuKhien();
+    } else {
+      $('tua').value = String(S.t);
+      $('ot').textContent = so(S.t, 2) + ' s';
+    }
+  }
+  capNhatSo();
+  veTatCa();
+  requestAnimationFrame(khungHinh);
+}
+
+/* ========== KHỞI ĐỘNG ========== */
+apDungKichThuoc();
+veChuGiaiCacGoc();
+capNhatDieuKhien();
+requestAnimationFrame(khungHinh);
+</script>
+</body>
+</html>

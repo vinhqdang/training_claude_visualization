@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cấp số cộng</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+th{color:var(--mo);font-weight:600}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.poe ul{margin:0;padding-left:20px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Riêng cho trang này */
+.tieu-de{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tieu-de img{width:64px;height:64px;flex:none;background:#fff;border-radius:50%}
+.tieu-de div{min-width:0}
+.cong-thuc{font-size:17px;line-height:1.8;background:var(--nen2);border-radius:8px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.cong-thuc small{display:block;font-size:14px;color:var(--mo);line-height:1.4}
+.nhan-xet{font-weight:600;color:var(--bang);margin:10px 0 0}
+.nhan-xet.tang{color:var(--luc)}.nhan-xet.giam{color:var(--nhan)}
+.chu-thich{font-size:14px;color:var(--mo);margin:6px 0 0}
+.truc-ro{font-weight:600}
+</style>
+</head>
+<body>
+<header class="tieu-de">
+  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpZXUtZGUtbG9nbyI+Cjx0aXRsZSBpZD0idGlldS1kZS1sb2dvIj5Mb2dvIG3huqt1IGdp4bqjIMSR4buLbmg6IExPR08gVFLGr+G7nE5HPC90aXRsZT4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBGM0QzRSIvPgo8cGF0aCBkPSJNMTAwIDYyQzg4IDU0IDcwIDUyIDUyIDU2VjkyQzcwIDg4IDg4IDkwIDEwMCA5OFoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggZD0iTTEwMCA2MkMxMTIgNTQgMTMwIDUyIDE0OCA1NlY5MkMxMzAgODggMTEyIDkwIDEwMCA5OFoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggaWQ9ImN1bmctY2h1IiBkPSJNMzAgMTIyUTEwMCAxOTYgMTcwIDEyMiIgZmlsbD0ibm9uZSIvPgo8dGV4dCBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNGRkZGRkYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0UGF0aCBocmVmPSIjY3VuZy1jaHUiIHN0YXJ0T2Zmc2V0PSI1MCUiPkxPR08gVFLGr+G7nE5HPC90ZXh0UGF0aD48L3RleHQ+Cjwvc3ZnPgo=" alt="Logo trường">
+  <div><h1>Cấp số cộng</h1><p>Tổ Toán · Lớp 11</p></div>
+</header>
+<main>
+  <div class="hai-cot">
+    <section class="khung" aria-labelledby="h-do-thi">
+      <h2 id="h-do-thi">Đồ thị các điểm (n; uₙ)</h2>
+      <div id="khung-do-thi"></div>
+      <div class="cong-thuc" id="cong-thuc-un"></div>
+      <div class="cong-thuc" id="cong-thuc-sn"></div>
+      <p class="nhan-xet" id="nhan-xet"></p>
+      <div class="cuon" style="margin-top:12px">
+        <table aria-describedby="chu-thich-bang">
+          <thead><tr><th>n</th><th>uₙ</th><th>Sₙ</th></tr></thead>
+          <tbody id="bang-gia-tri"></tbody>
+        </table>
+      </div>
+      <p class="chu-thich" id="chu-thich-bang">Sₙ là tổng n số hạng đầu tiên: Sₙ = u₁ + u₂ + … + uₙ.</p>
+    </section>
+
+    <section class="khung" aria-labelledby="h-dieu-khien">
+      <h2 id="h-dieu-khien">Điều khiển</h2>
+      <label for="u1">Số hạng đầu u₁ <output id="o-u1" for="u1"></output></label>
+      <input type="range" id="u1" min="-10" max="10" step="1" value="2">
+      <label for="d">Công sai d <output id="o-d" for="d"></output></label>
+      <input type="range" id="d" min="-5" max="5" step="0.5" value="3">
+      <label for="n">Số số hạng n <output id="o-n" for="n"></output></label>
+      <input type="range" id="n" min="3" max="15" step="1" value="10">
+      <div class="nut">
+        <button type="button" class="chinh" id="dat-lai">Đặt lại</button>
+      </div>
+      <div class="so" style="margin-top:18px">
+        <div>u<span id="chi-so-n1">₁₀</span><b id="so-un">29</b></div>
+        <div>S<span id="chi-so-n2">₁₀</span><b id="so-sn">155</b></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="khung nen2" aria-labelledby="h-nhiem-vu">
+    <h2 id="h-nhiem-vu">Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div>
+        <h3>Dự đoán</h3>
+        <p>Đặt u₁ = 2, d = 3, n = 10 nhưng chưa xem kết quả. Đoán u₁₀ bằng bao nhiêu? Nếu d = −3 thì các điểm đi lên hay đi xuống?</p>
+      </div>
+      <div>
+        <h3>Quan sát</h3>
+        <p>Đọc u₁₀ và S₁₀ trong bảng, so với dự đoán. Kéo d qua 0 rồi sang số âm: đồ thị và dòng nhận xét đổi thế nào? Với d = 0, các điểm nằm ở đâu?</p>
+      </div>
+      <div>
+        <h3>Giải thích</h3>
+        <p>Vì sao các điểm (n; uₙ) luôn nằm trên một đường thẳng? Dựa vào uₙ = u₁ + (n − 1)d, hãy giải thích vì sao độ dốc của đường đó bằng d.</p>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Dãy chỉ có n hữu hạn (từ 1 đến 15). Các đoạn nối giữa các điểm chỉ để nhìn xu hướng; giá trị giữa hai số hạng liên tiếp không có ý nghĩa.</li>
+      <li>Mô hình giả định công sai d không đổi suốt dãy. Nhiều hiện tượng thực tế tăng hay giảm theo cách khác, không đều.</li>
+      <li>Các số minh hoạ do học liệu chọn sẵn, không phải số liệu thực đo.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+
+<script>
+// ===== Dữ liệu mặc định (đổi ở đây nếu cần) =====
+const MAC_DINH = { u1: 2, d: 3, n: 10 };
+const N_TOI_DA = 15;               // biểu đồ luôn có trục n từ 0 đến 15
+
+const CHI_SO = '₀₁₂₃₄₅₆₇₈₉';
+const $ = id => document.getElementById(id);
+
+// Đổi số thành chuỗi có dấu phẩy thập phân và dấu trừ "−"
+function so(x) {
+  const chuoi = String(Math.round(x * 1000) / 1000).replace('.', ',');
+  return chuoi.replace('-', '−');
+}
+// Số trong biểu thức: số âm đặt trong ngoặc
+function soTrongNgoac(x) {
+  return x < 0 ? '(' + so(x) + ')' : so(x);
+}
+function chiSo(k) {
+  return String(k).split('').map(c => CHI_SO[Number(c)]).join('');
+}
+
+// Các số hạng u_k = u₁ + (k − 1)d, k = 1..n
+function soHang(u1, d, k) {
+  return u1 + (k - 1) * d;
+}
+
+// Chọn bước chia trục y đẹp (số nguyên) để có khoảng 4–9 vạch
+function buocTruc(khoangCach) {
+  const cacBuoc = [1, 2, 5, 10, 20, 25, 50, 100];
+  for (const b of cacBuoc) if (khoangCach / b <= 8) return b;
+  return 100;
+}
+
+// ===== Vẽ đồ thị (vẽ lại khi đổi kích thước) =====
+function veDoThi() {
+  const u1 = Number($('u1').value), d = Number($('d').value), n = Number($('n').value);
+  const khung = $('khung-do-thi');
+  const rong = Math.max(280, Math.floor(khung.clientWidth));
+  const cao = rong < 420 ? 300 : 340;
+  const le = 56, re = 16, te = 16, be = 46;   // lề trái, phải, trên, dưới (px)
+  const x0 = le, x1 = rong - re, y0 = te, y1 = cao - be;
+
+  // Miền giá trị y tính trên mọi số hạng 1..N_TOI_DA để trục không nhảy khi đổi n
+  let lo = 0, hi = 0;
+  for (let k = 1; k <= N_TOI_DA; k++) {
+    const u = soHang(u1, d, k);
+    lo = Math.min(lo, u);
+    hi = Math.max(hi, u);
+  }
+  const buoc = buocTruc(hi - lo || 1);
+  let yMin = Math.floor(lo / buoc) * buoc;
+  let yMax = Math.ceil(hi / buoc) * buoc;
+  if (yMax === yMin) yMax = yMin + buoc;
+
+  const toaDoX = k => x0 + (k / N_TOI_DA) * (x1 - x0);
+  const toaDoY = v => y1 - ((v - yMin) / (yMax - yMin)) * (y1 - y0);
+
+  const buocNhanX = (x1 - x0) / N_TOI_DA < 26 ? 2 : 1;   // thưa nhãn trên màn hình nhỏ
+  let s = `<svg viewBox="0 0 ${rong} ${cao}" role="img" aria-label="Đồ thị các điểm n và uₙ, với n từ 1 đến ${n}">`;
+
+  // Lưới ngang và nhãn trục uₙ
+  for (let v = yMin; v <= yMax; v += buoc) {
+    const y = toaDoY(v);
+    const laTrucKhong = v === 0;
+    s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${laTrucKhong ? '#4c6664' : '#dde8e6'}" stroke-width="${laTrucKhong ? 1.5 : 1}"/>`;
+    s += `<text x="${x0 - 8}" y="${y + 5}" font-size="14" fill="#14302f" text-anchor="end">${so(v)}</text>`;
+  }
+  // Nhãn trục n
+  for (let k = 0; k <= N_TOI_DA; k += buocNhanX) {
+    const x = toaDoX(k);
+    s += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y1 + 5}" stroke="#4c6664"/>`;
+    s += `<text x="${x}" y="${y1 + 21}" font-size="14" fill="#14302f" text-anchor="middle">${k}</text>`;
+  }
+  // Hai trục
+  s += `<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}" stroke="#14302f" stroke-width="1.5"/>`;
+  s += `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#14302f" stroke-width="1.5"/>`;
+  s += `<text x="${x1}" y="${y1 + 40}" font-size="15" font-weight="700" fill="#14302f" text-anchor="end">n</text>`;
+  s += `<text x="${x0 + 6}" y="${y0 + 14}" font-size="15" font-weight="700" fill="#14302f">uₙ</text>`;
+
+  // Đường nối các điểm 1..n
+  const diem = [];
+  for (let k = 1; k <= n; k++) diem.push([toaDoX(k), toaDoY(soHang(u1, d, k))]);
+  if (diem.length > 1) {
+    s += `<polyline points="${diem.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#17595a" stroke-width="1.5"/>`;
+  }
+  // Các điểm; điểm thứ n tô màu nổi bật
+  diem.forEach((p, i) => {
+    const laCuoi = i === diem.length - 1;
+    s += `<circle cx="${p[0]}" cy="${p[1]}" r="${laCuoi ? 6 : 4}" fill="${laCuoi ? '#d9480f' : '#0f3d3e'}"/>`;
+  });
+  s += '</svg>';
+  khung.innerHTML = s;
+}
+
+// ===== Cập nhật bảng, công thức và nhận xét =====
+function capNhat() {
+  const u1 = Number($('u1').value), d = Number($('d').value), n = Number($('n').value);
+  $('o-u1').textContent = so(u1);
+  $('o-d').textContent = so(d);
+  $('o-n').textContent = String(n);
+
+  // Bảng giá trị
+  let hang = '';
+  let tong = 0;
+  for (let k = 1; k <= n; k++) {
+    const uk = soHang(u1, d, k);
+    tong += uk;
+    hang += `<tr><td>${k}</td><td>${so(uk)}</td><td>${so(tong)}</td></tr>`;
+  }
+  $('bang-gia-tri').innerHTML = hang;
+
+  // Phép thay số cho số hạng thứ n
+  const un = soHang(u1, d, n);
+  const sn = n * (u1 + un) / 2;
+  $('chi-so-n1').textContent = chiSo(n);
+  $('chi-so-n2').textContent = chiSo(n);
+  $('so-un').textContent = so(un);
+  $('so-sn').textContent = so(sn);
+  $('cong-thuc-un').innerHTML =
+    `u${chiSo(n)} = u₁ + (n − 1)d<br>` +
+    `u${chiSo(n)} = ${so(u1)} + (${n} − 1)·${soTrongNgoac(d)} = ${so(u1)} + ${soTrongNgoac((n - 1) * d)} = <b>${so(un)}</b>` +
+    `<small>Công thức: số hạng thứ n bằng u₁ cộng (n − 1) lần công sai.</small>`;
+  $('cong-thuc-sn').innerHTML =
+    `S${chiSo(n)} = n(u₁ + uₙ)/2<br>` +
+    `S${chiSo(n)} = ${n}·(${so(u1)} + ${soTrongNgoac(un)})/2 = ${n}·${soTrongNgoac(u1 + un)}/2 = <b>${so(sn)}</b>` +
+    `<small>Công thức: tổng bằng số số hạng nhân trung bình cộng của số hạng đầu và số hạng cuối.</small>`;
+
+  // Nhận xét theo dấu của d
+  const nx = $('nhan-xet');
+  if (d > 0) {
+    nx.className = 'nhan-xet tang';
+    nx.textContent = `d = ${so(d)} > 0: dãy tăng. Mỗi số hạng hơn số hạng đứng trước ${so(d)}.`;
+  } else if (d < 0) {
+    nx.className = 'nhan-xet giam';
+    nx.textContent = `d = ${so(d)} < 0: dãy giảm. Mỗi số hạng kém số hạng đứng trước ${so(Math.abs(d))}.`;
+  } else {
+    nx.className = 'nhan-xet';
+    nx.textContent = `d = 0: dãy không đổi. Mọi số hạng đều bằng u₁ = ${so(u1)}.`;
+  }
+
+  veDoThi();
+}
+
+// ===== Sự kiện =====
+['u1', 'd', 'n'].forEach(id => $(id).addEventListener('input', capNhat));
+$('dat-lai').addEventListener('click', () => {
+  $('u1').value = MAC_DINH.u1;
+  $('d').value = MAC_DINH.d;
+  $('n').value = MAC_DINH.n;
+  capNhat();
+});
+window.addEventListener('resize', veDoThi);
+
+capNhat();
+</script>
+</body>
+</html>

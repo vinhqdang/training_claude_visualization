@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mô phỏng và trực quan hoá kiến thức với Claude Artifacts</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+article img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--vien)}article h2{margin:14px 0 6px}article p{margin:8px 0}article span{color:var(--mo);font-size:14px}
+a{color:var(--xanh);font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>Mô phỏng và trực quan hoá kiến thức với Claude Artifacts</h1><p>Tập huấn giáo viên THPT, 3 giờ, sáu chủ đề. Bấm vào ảnh để mở demo.</p></header>
+<main>
+  <div class="luoi">
+  <article class="khung">
+    <a href="04-demo/01-vat-li-con-lac-don.html"><img src="hinh/demo-1.jpg" alt="Ảnh chụp demo Con lắc đơn, đo g" width="640" height="400"></a>
+    <h2>1. Thí nghiệm ảo</h2>
+    <p><a href="04-demo/01-vat-li-con-lac-don.html">Demo: Con lắc đơn, đo g</a><br><span>Vật lí 11</span></p>
+    <p><a href="06-loi-giai/bai-1-chuan-do-axit-bazo.html">Lời giải bài 1: Chuẩn độ acid – base</a><br><span>Hoá học 11</span></p>
+  </article>
+  <article class="khung">
+    <a href="04-demo/02-hoa-hoc-phan-tu-3d.html"><img src="hinh/demo-2.jpg" alt="Ảnh chụp demo Hình dạng phân tử" width="640" height="400"></a>
+    <h2>2. Mô hình 3D</h2>
+    <p><a href="04-demo/02-hoa-hoc-phan-tu-3d.html">Demo: Hình dạng phân tử</a><br><span>Hoá học 10</span></p>
+    <p><a href="06-loi-giai/bai-2-hinh-chop-thiet-dien.html">Lời giải bài 2: Hình chóp và thiết diện</a><br><span>Toán 11</span></p>
+  </article>
+  <article class="khung">
+    <a href="04-demo/03-toan-khao-sat-ham-so.html"><img src="hinh/demo-3.jpg" alt="Ảnh chụp demo Hàm số bậc ba" width="640" height="400"></a>
+    <h2>3. Đồ thị động</h2>
+    <p><a href="04-demo/03-toan-khao-sat-ham-so.html">Demo: Hàm số bậc ba</a><br><span>Toán 12</span></p>
+    <p><a href="06-loi-giai/bai-3-do-thi-dao-dong.html">Lời giải bài 3: Dao động điều hoà</a><br><span>Vật lí 11</span></p>
+  </article>
+  <article class="khung">
+    <a href="04-demo/04-ngu-van-so-do-tu-duy.html"><img src="hinh/demo-4.jpg" alt="Ảnh chụp demo Chí Phèo" width="640" height="400"></a>
+    <h2>4. Sơ đồ tư duy</h2>
+    <p><a href="04-demo/04-ngu-van-so-do-tu-duy.html">Demo: Truyện ngắn Chí Phèo</a><br><span>Ngữ văn 11</span></p>
+    <p><a href="06-loi-giai/bai-4-so-do-tu-duy-di-truyen.html">Lời giải bài 4: Cơ chế di truyền phân tử</a><br><span>Sinh học 12</span></p>
+  </article>
+  <article class="khung">
+    <a href="04-demo/05-lich-su-dong-thoi-gian.html"><img src="hinh/demo-5.jpg" alt="Ảnh chụp demo Việt Nam 1945 – 1975" width="640" height="400"></a>
+    <h2>5. Dòng thời gian</h2>
+    <p><a href="04-demo/05-lich-su-dong-thoi-gian.html">Demo: Việt Nam 1945 – 1975</a><br><span>Lịch sử 12</span></p>
+    <p><a href="06-loi-giai/bai-5-dong-thoi-gian-dien-bien-phu.html">Lời giải bài 5: Chiến dịch Điện Biên Phủ</a><br><span>Lịch sử 12</span></p>
+  </article>
+  <article class="khung">
+    <a href="04-demo/06-dia-li-ban-do-34-tinh.html"><img src="hinh/demo-6.jpg" alt="Ảnh chụp demo 34 tỉnh, thành phố" width="640" height="400"></a>
+    <h2>6. Bản đồ tương tác</h2>
+    <p><a href="04-demo/06-dia-li-ban-do-34-tinh.html">Demo: 34 tỉnh, thành phố</a><br><span>Địa lí 12</span></p>
+    <p><a href="06-loi-giai/bai-6-ban-do-di-san.html">Lời giải bài 6: Di sản thế giới tại Việt Nam</a><br><span>Địa lí 12</span></p>
+  </article>
+  </div>
+  <section class="khung"><h2>Bài 0. Thiết lập và logo trường</h2>
+    <p><a href="05-bai-tap/mau-thiet-lap/chen-logo.html">Công cụ chèn logo vào học liệu</a> · <a href="05-bai-tap/mau-thiet-lap/hoc-lieu-truong.zip">Skill mẫu (zip)</a> · <a href="06-loi-giai/bai-0-cap-so-cong-co-logo.html">Lời giải bài 0: Cấp số cộng, có logo</a></p></section>
+  <section class="khung nen2"><h2>Bài 7. Tìm sáu lỗi</h2>
+    <p><a href="05-bai-tap/bai-7-nem-xien-co-loi.html">Mở mô phỏng ném xiên</a>. Trang này cố ý chứa lỗi khoa học, không dùng để dạy kiến thức. Làm xong hãy xem <a href="06-loi-giai/bai-7-nem-xien-da-sua.html">bản đã sửa</a>.</p></section>
+  <section class="khung"><h2>Tài liệu</h2>
+    <p><a href="01-tai-lieu-dao-tao/dem-gio-thuc-hanh.html">Trang đếm giờ thực hành</a> · <a href="03-slides/tap-huan-claude-artifacts.pdf">Slide (PDF)</a> · <a href="ban-in/so-tay-hoc-vien.docx">Sổ tay học viên (Word)</a> · <a href="ban-in/lam-quen-va-thiet-lap-claude.docx">Làm quen và thiết lập Claude (Word)</a> · <a href="ban-in/thu-vien-prompt.docx">Thư viện prompt (Word)</a> · <a href="ban-in/bai-tap.docx">Bài tập (Word)</a> · <a href="ban-in/cac-phieu.docx">Các phiếu để in (Word)</a></p></section>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+</body>
+</html>

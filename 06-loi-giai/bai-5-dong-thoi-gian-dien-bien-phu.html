@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dòng thời gian: Chiến dịch Điện Biên Phủ 1954</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* CSS riêng của dòng thời gian */
+#truc{margin:0}
+#truc [data-k]{cursor:pointer}
+#truc [data-k]:focus{outline:none}
+#truc [data-k]:focus .diem-moc{stroke:var(--vang);stroke-width:4}
+.chu-chu{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px}
+.chu-chu span{display:inline-flex;align-items:center;gap:6px}
+.o-mau{width:14px;height:14px;border-radius:3px;display:inline-block}
+.thanh{height:18px;background:var(--vien);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.thanh>div{height:100%;width:0;background:var(--nhan);transition:width .3s}
+.cau{border:0;padding:0;margin:0 0 16px}
+.cau legend{font-weight:600;margin:0 0 6px;padding:0}
+.phuong-an{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phuong-an button{font-size:15px;padding:6px 8px}
+.dung{background:var(--luc)!important;color:#fff!important;border-color:var(--luc)!important}
+.sai{background:#fdeee6!important;color:#8a2e06!important;border-color:var(--nhan)!important}
+.phan-hoi{margin:6px 0 0;min-height:24px;font-size:15px}
+.hang-nut{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.ghi-chu{margin:6px 0 0;color:var(--mo);font-size:15px}
+</style>
+</head>
+<body>
+<header><h1>Dòng thời gian: Chiến dịch Điện Biên Phủ 1954</h1><p>Lịch sử 12 · Dòng thời gian · Ba đợt tiến công và các mốc quan trọng</p></header>
+<main>
+  <section class="khung">
+    <h2>Trục thời gian</h2>
+    <div class="nut">
+      <button type="button" id="nut-truoc">Mốc trước</button>
+      <button type="button" id="nut-sau">Mốc sau</button>
+      <button type="button" id="nut-phat" class="chinh" aria-pressed="false">Phát</button>
+      <button type="button" id="nut-dat-lai">Đặt lại</button>
+      <button type="button" id="nut-phong">Phóng vào 56 ngày đêm</button>
+    </div>
+    <div class="cuon" style="margin-top:12px"><svg id="truc" role="group" aria-label="Trục thời gian chiến dịch Điện Biên Phủ"></svg></div>
+    <div class="chu-chu" aria-label="Chú giải">
+      <span><i class="o-mau" style="background:#0b7285"></i>Đợt 1: 13/3–17/3</span>
+      <span><i class="o-mau" style="background:#6741d9"></i>Đợt 2: 30/3–26/4</span>
+      <span><i class="o-mau" style="background:#c2255c"></i>Đợt 3: 1/5–7/5</span>
+      <span><i class="o-mau" style="background:#6c7f7d"></i>Ngoài chiến dịch</span>
+    </div>
+    <p class="ghi-chu">Khi phóng vào chiến dịch, kéo ngang để xem; bấm mốc để xem chi tiết. Có thể dùng phím mũi tên trái và phải.</p>
+  </section>
+
+  <div class="hai-cot">
+    <section class="khung" aria-live="polite">
+      <h2>Mốc đang chọn</h2>
+      <p class="ghi-chu" id="the-moc"></p>
+      <p><strong id="the-ngay"></strong></p>
+      <p id="the-ten" style="font-size:18px;margin:4px 0 8px"></p>
+      <p id="the-dot" class="ghi-chu"></p>
+      <div class="thanh" role="progressbar" aria-label="Tiến độ trong chiến dịch" aria-valuemin="0" aria-valuemax="56" aria-valuenow="0"><div id="tien-do"></div></div>
+      <p id="nhan-tien-do"></p>
+    </section>
+
+    <section class="khung">
+      <h2>Câu hỏi nhanh</h2>
+      <div id="cau-hoi"></div>
+      <div class="hang-nut">
+        <p style="margin:0">Điểm: <strong id="diem">0/4</strong></p>
+        <button type="button" id="nut-lam-lai">Làm lại</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div><h3>Dự đoán</h3><p>Trước khi bấm Phát, hãy đoán: đợt tiến công nào kéo dài nhiều ngày nhất? Đợt 2 kéo dài khoảng bao nhiêu ngày?</p></div>
+      <div><h3>Quan sát</h3><p>Bấm Phát và dừng khi tới mốc "Mở đợt 3, tổng công kích". Ghi lại số "Ngày thứ n" ở thanh tiến độ.</p></div>
+      <div><h3>Giải thích</h3><p>Dựa vào trục thời gian, hãy nêu hai mốc trước ngày 7/5/1954 góp phần dẫn tới việc Bộ chỉ huy tập đoàn cứ điểm đầu hàng.</p></div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Trục chỉ có 12 mốc được chọn lọc, không đầy đủ diễn biến chiến dịch. Ví dụ, đợt 2 kết thúc ngày 26/4 nhưng ngày này không có mốc riêng trên trục.</li>
+      <li>Khoảng cách trên trục tỉ lệ theo ngày, nhưng độ dài nét vẽ không thể hiện mức độ quan trọng của từng sự kiện.</li>
+      <li>"Ngày thứ n" tính theo lịch dương, lấy 13/3/1954 là ngày 1 và 7/5/1954 là ngày 56.</li>
+      <li>Câu hỏi nhanh chỉ kiểm tra việc ghi nhớ mốc thời gian, không đánh giá được hiểu biết sâu về chiến dịch.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* ===== DỮ LIỆU: sửa nội dung tại đây ===== */
+  var SU_KIEN = [
+    { ngay: '20/11/1953', ten: 'Quân Pháp nhảy dù chiếm Điện Biên Phủ' },
+    { ngay: '6/12/1953', ten: 'Bộ Chính trị quyết định mở chiến dịch Điện Biên Phủ' },
+    { ngay: '26/1/1954', ten: 'Đại tướng Võ Nguyên Giáp quyết định chuyển phương châm từ "đánh nhanh, thắng nhanh" sang "đánh chắc, tiến chắc"' },
+    { ngay: '13/3/1954', ten: 'Mở màn chiến dịch, tiến công cứ điểm Him Lam' },
+    { ngay: '15/3/1954', ten: 'Làm chủ cứ điểm Độc Lập' },
+    { ngay: '17/3/1954', ten: 'Làm chủ Bản Kéo, kết thúc đợt 1' },
+    { ngay: '30/3/1954', ten: 'Mở đợt 2, đánh các cao điểm phía đông khu trung tâm' },
+    { ngay: '1/5/1954', ten: 'Mở đợt 3, tổng công kích' },
+    { ngay: '6/5/1954', ten: 'Khối bộc phá gần một tấn nổ trên đồi A1' },
+    { ngay: '7/5/1954', ten: 'Bộ chỉ huy tập đoàn cứ điểm đầu hàng, chiến dịch toàn thắng' },
+    { ngay: '8/5/1954', ten: 'Hội nghị Giơ-ne-vơ bắt đầu thảo luận vấn đề Đông Dương' },
+    { ngay: '21/7/1954', ten: 'Hiệp định Giơ-ne-vơ được kí kết' }
+  ];
+  var DOT = [
+    { ten: 'Đợt 1', tu: '13/3/1954', den: '17/3/1954', mau: '#0b7285' },
+    { ten: 'Đợt 2', tu: '30/3/1954', den: '26/4/1954', mau: '#6741d9' },
+    { ten: 'Đợt 3', tu: '1/5/1954', den: '7/5/1954', mau: '#c2255c' }
+  ];
+  var CAU_HOI = [
+    { hoi: 'Đợt 2 của chiến dịch mở đầu vào ngày nào?', dapAn: ['13/3/1954', '30/3/1954', '1/5/1954', '7/5/1954'], dung: 1 },
+    { hoi: 'Khối bộc phá gần một tấn nổ trên đồi nào?', dapAn: ['Him Lam', 'Độc Lập', 'A1', 'Bản Kéo'], dung: 2 },
+    { hoi: 'Bộ chỉ huy tập đoàn cứ điểm đầu hàng vào ngày nào?', dapAn: ['6/5/1954', '7/5/1954', '8/5/1954', '21/7/1954'], dung: 1 },
+    { hoi: 'Hiệp định Giơ-ne-vơ được kí kết vào ngày nào?', dapAn: ['8/5/1954', '21/7/1954', '20/11/1953', '6/12/1953'], dung: 1 }
+  ];
+  var PX = 18;          // số điểm ảnh cho một ngày (tự tính khi ở chế độ toàn bộ trục)
+  var PX_CHIEN = 18;    // số điểm ảnh khi phóng vào 56 ngày chiến dịch
+  var CHE_DO = 'toan';  // 'toan': vừa khung toàn bộ trục; 'chien': phóng vào chiến dịch
+  var LE = 40;          // lề trái và phải của trục
+  var TRUC_Y = 112;     // toạ độ y của trục
+  var CAO = 260;        // chiều cao khung vẽ
+  var BUOC_PHAT = 1600; // mili giây giữa hai mốc khi Phát
+
+  /* ===== TÍNH TOÁN NGÀY ===== */
+  var NGAY = 24 * 3600 * 1000;
+  function ms(s) { var p = s.split('/').map(Number); return Date.UTC(p[2], p[1] - 1, p[0]); }
+  DOT.forEach(function (d) { d.tuT = ms(d.tu); d.denT = ms(d.den); });
+  var T0 = ms('20/11/1953') - 10 * NGAY;
+  var T1 = ms('21/7/1954') + 10 * NGAY;
+  var TC_DAU = ms('13/3/1954');
+  var TC_CUOI = ms('7/5/1954');
+  var SO_NGAY = (TC_CUOI - TC_DAU) / NGAY + 1;   // 56 ngày
+  function xNgay(t) { return LE + (t - T0) / NGAY * PX; }
+  function dotCua(t) {
+    for (var j = 0; j < DOT.length; j++) { if (t >= DOT[j].tuT && t <= DOT[j].denT) return DOT[j]; }
+    return null;
+  }
+  function ngayNgan(s) { return s.split('/').slice(0, 2).join('/'); }
+  function thoat(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ===== TRẠNG THÁI ===== */
+  var chon = 3;          // mốc đang chọn (13/3/1954)
+  var dangPhat = null;   // bộ đếm thời gian khi Phát
+  var svg = document.getElementById('truc');
+  var nutPhong = document.getElementById('nut-phong');
+  var cuon = svg.parentElement;
+
+  /* ===== VẼ TRỤC ===== */
+  function ve() {
+    /* toàn bộ trục vừa khung, hoặc phóng vào 56 ngày chiến dịch */
+    var NGAY_TRUC = (T1 - T0) / NGAY;
+    PX = CHE_DO === 'toan' ? Math.max(0.5, (cuon.clientWidth - 2 * LE) / NGAY_TRUC) : PX_CHIEN;
+    var W = Math.round(xNgay(T1) + LE);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', CAO);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + CAO);
+    svg.style.width = W + 'px';
+
+    var s = '';
+    /* ba đợt tiến công: nhãn nằm phía trên dải, bỏ nhãn nếu trùng */
+    /* "Đợt 2" luôn có nhãn; hai đợt còn lại chỉ có nhãn khi không trùng */
+    var daDat = [], nhanDot = DOT.map(function (d) {
+      var x1 = xNgay(d.tuT), x2 = xNgay(d.denT) + PX;
+      s += '<rect x="' + x1 + '" y="24" width="' + (x2 - x1) + '" height="24" rx="6" fill="' + d.mau + '"/>';
+      return { ten: d.ten, cx: (x1 + x2) / 2, w: d.ten.length * 8 };
+    });
+    var thuTu = [1, 0, 2];
+    thuTu.forEach(function (j) {
+      var n = nhanDot[j];
+      var trung = daDat.some(function (v) { return n.cx - n.w / 2 < v[1] + 6 && n.cx + n.w / 2 + 6 > v[0]; });
+      if (j === 1 || !trung) {
+        s += '<text x="' + n.cx + '" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#14302f">' + n.ten + '</text>';
+        daDat.push([n.cx - n.w / 2, n.cx + n.w / 2]);
+      }
+    });
+    /* trục và đoạn chiến dịch */
+    s += '<line x1="' + LE + '" y1="' + TRUC_Y + '" x2="' + (W - LE) + '" y2="' + TRUC_Y + '" stroke="#8aa5a2" stroke-width="2"/>';
+    s += '<line x1="' + xNgay(TC_DAU) + '" y1="' + TRUC_Y + '" x2="' + (xNgay(TC_CUOI) + PX) + '" y2="' + TRUC_Y +
+         '" stroke="#0f3d3e" stroke-width="6"/>';
+    /* vạch tháng */
+    var thang = new Date(Date.UTC(1953, 10, 1));
+    var lastThang = -1e9;
+    while (thang.getTime() <= T1) {
+      var tx = xNgay(thang.getTime());
+      var nhanThang = (thang.getUTCMonth() + 1) + '/' + thang.getUTCFullYear();
+      if (tx >= LE - 1 && tx <= W - LE + 1) {
+        s += '<line x1="' + tx + '" y1="' + (CAO - 46) + '" x2="' + tx + '" y2="' + (CAO - 34) + '" stroke="#8aa5a2" stroke-width="1.5"/>';
+        if (tx > lastThang) {
+          s += '<text x="' + tx + '" y="' + (CAO - 12) + '" text-anchor="start" font-size="13" fill="#4c6664">' + nhanThang + '</text>';
+          lastThang = tx + nhanThang.length * 7.6 + 8;
+        }
+      }
+      thang = new Date(Date.UTC(thang.getUTCFullYear(), thang.getUTCMonth() + 1, 1));
+    }
+    /* mốc: nhãn ngày xen kẽ trên và dưới trục; nhãn nào trùng nhãn trước thì bỏ, trừ mốc đang chọn */
+    /* mốc đang chọn và 7/5 luôn có nhãn; các mốc khác chỉ có nhãn khi không trùng */
+    var lastLane = { tren: -1e9, duoi: -1e9 };
+    var nhan = SU_KIEN.map(function (e, k) {
+      var cx = xNgay(ms(e.ngay)) + PX / 2;
+      var lane = k % 2 === 0 ? 'tren' : 'duoi';
+      var txt = ngayNgan(e.ngay), w = txt.length * 7.6;
+      return { k: k, cx: cx, lane: lane, txt: txt, w: w, hien: false };
+    });
+    [chon, 9].forEach(function (k) {
+      if (k < 0) return;
+      nhan[k].hien = true;
+      lastLane[nhan[k].lane] = Math.max(lastLane[nhan[k].lane], nhan[k].cx + nhan[k].w / 2);
+    });
+    nhan.forEach(function (n) {
+      if (n.hien) return;
+      if (n.cx - n.w / 2 > lastLane[n.lane] + 6) { n.hien = true; lastLane[n.lane] = n.cx + n.w / 2; }
+    });
+    SU_KIEN.forEach(function (e, k) {
+      var t = ms(e.ngay);
+      var cx = xNgay(t) + PX / 2;
+      var dot = dotCua(t);
+      var mau = dot ? dot.mau : '#6c7f7d';
+      var duocChon = k === chon;
+      var r = duocChon ? 11 : Math.min(8, Math.max(3, PX / 2 - 1));
+      var yNhan = k % 2 === 0 ? TRUC_Y - 22 : TRUC_Y + 34;
+      s += '<g role="button" tabindex="0" data-k="' + k + '" aria-label="Mốc ' + (k + 1) + ', ' + e.ngay + ': ' + thoat(e.ten) + '">';
+      s += '<rect x="' + (cx - Math.max(PX, 10) / 2) + '" y="' + (TRUC_Y - 40) + '" width="' + Math.max(PX, 10) + '" height="80" fill="transparent"/>';
+      s += '<circle class="diem-moc" cx="' + cx + '" cy="' + TRUC_Y + '" r="' + r + '" fill="' + mau +
+           '" stroke="' + (duocChon ? '#14302f' : '#ffffff') + '" stroke-width="' + (duocChon ? 3 : 2) + '"/>';
+      if (nhan[k].hien) {
+        s += '<text x="' + cx + '" y="' + yNhan + '" text-anchor="middle" font-size="13" font-weight="' +
+             (duocChon ? 700 : 400) + '" fill="#14302f">' + nhan[k].txt + '</text>';
+      }
+      s += '</g>';
+    });
+    var luuK = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-k') : null;
+    svg.innerHTML = s;
+    if (luuK !== null) {
+      var g = svg.querySelector('[data-k="' + luuK + '"]');
+      if (g) g.focus({ preventScroll: true });
+    }
+    nutPhong.textContent = CHE_DO === 'toan' ? 'Phóng vào 56 ngày đêm' : 'Xem toàn bộ trục';
+  }
+
+  /* ===== THẺ THÔNG TIN VÀ TIẾN ĐỘ ===== */
+  function capNhatThe() {
+    var e = SU_KIEN[chon];
+    var t = ms(e.ngay);
+    var dot = dotCua(t);
+    document.getElementById('the-moc').textContent = 'Mốc ' + (chon + 1) + ' trên ' + SU_KIEN.length;
+    document.getElementById('the-ngay').textContent = e.ngay;
+    document.getElementById('the-ten').textContent = e.ten;
+    document.getElementById('the-dot').textContent = dot ? 'Thuộc ' + dot.ten + ' (' + dot.tu + ' – ' + dot.den + ')' : '';
+    var thanh = document.getElementById('tien-do');
+    var khung = thanh.parentElement;
+    var nhan = document.getElementById('nhan-tien-do');
+    if (t >= TC_DAU && t <= TC_CUOI) {
+      var n = Math.round((t - TC_DAU) / NGAY) + 1;
+      thanh.style.width = (n / SO_NGAY * 100) + '%';
+      khung.setAttribute('aria-valuenow', String(n));
+      nhan.textContent = 'Ngày thứ ' + n + '/' + SO_NGAY;
+    } else {
+      thanh.style.width = '0%';
+      khung.setAttribute('aria-valuenow', '0');
+      nhan.textContent = t < TC_DAU ? 'Mốc này nằm trước chiến dịch (trước ngày 13/3/1954).'
+                                    : 'Mốc này nằm sau chiến dịch (sau ngày 7/5/1954).';
+    }
+  }
+
+  /* ===== CHỌN MỐC ===== */
+  function chonMoc(k, cuonToi) {
+    if (k < 0 || k >= SU_KIEN.length) return;
+    chon = k;
+    ve();
+    capNhatThe();
+    if (cuonToi) {
+      var viTri = xNgay(ms(SU_KIEN[k].ngay)) - cuon.clientWidth / 2;
+      cuon.scrollTo({ left: Math.max(0, viTri), behavior: 'smooth' });
+    }
+  }
+  function tatPhat() {
+    if (dangPhat) { clearInterval(dangPhat); dangPhat = null; }
+    var nut = document.getElementById('nut-phat');
+    nut.textContent = 'Phát';
+    nut.setAttribute('aria-pressed', 'false');
+  }
+  function batPhat() {
+    if (dangPhat) { tatPhat(); return; }
+    if (chon >= SU_KIEN.length - 1) chon = -1;
+    var nut = document.getElementById('nut-phat');
+    nut.textContent = 'Tạm dừng';
+    nut.setAttribute('aria-pressed', 'true');
+    dangPhat = setInterval(function () {
+      if (chon >= SU_KIEN.length - 1) { tatPhat(); return; }
+      chonMoc(chon + 1, true);
+    }, BUOC_PHAT);
+    chonMoc(chon + 1, true);
+  }
+
+  /* bấm bất kì đâu trên trục: chọn mốc có vị trí gần điểm bấm nhất */
+  function mocGanNhat(clientX) {
+    var ctm = svg.getScreenCTM();
+    var x = (clientX - ctm.e) / ctm.a;
+    var kq = 0, nho = Infinity;
+    SU_KIEN.forEach(function (e, k) {
+      var cx = xNgay(ms(e.ngay)) + PX / 2;
+      if (Math.abs(cx - x) < nho) { nho = Math.abs(cx - x); kq = k; }
+    });
+    return kq;
+  }
+  svg.addEventListener('click', function (e) {
+    tatPhat();
+    chonMoc(mocGanNhat(e.clientX), false);
+  });
+  svg.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var g = e.target.closest('[data-k]');
+    if (g) { e.preventDefault(); tatPhat(); chonMoc(parseInt(g.getAttribute('data-k'), 10), false); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft') { tatPhat(); chonMoc(chon - 1, true); }
+    if (e.key === 'ArrowRight') { tatPhat(); chonMoc(chon + 1, true); }
+  });
+
+  document.getElementById('nut-truoc').addEventListener('click', function () { tatPhat(); chonMoc(chon - 1, true); });
+  document.getElementById('nut-sau').addEventListener('click', function () { tatPhat(); chonMoc(chon + 1, true); });
+  document.getElementById('nut-phat').addEventListener('click', batPhat);
+  nutPhong.addEventListener('click', function () {
+    tatPhat();
+    CHE_DO = CHE_DO === 'toan' ? 'chien' : 'toan';
+    ve();
+    cuon.scrollLeft = CHE_DO === 'chien' ? Math.max(0, xNgay(TC_DAU) - 60) : 0;
+  });
+  document.getElementById('nut-dat-lai').addEventListener('click', function () {
+    tatPhat(); CHE_DO = 'toan'; chon = 3; ve(); capNhatThe();
+    cuon.scrollLeft = 0;
+  });
+
+  /* ===== CÂU HỎI NHANH ===== */
+  var diem = 0;
+  var daTra = [];
+  function veCauHoi() {
+    var box = document.getElementById('cau-hoi');
+    box.innerHTML = '';
+    CAU_HOI.forEach(function (q, i) {
+      var f = document.createElement('fieldset');
+      f.className = 'cau';
+      var lg = document.createElement('legend');
+      lg.textContent = (i + 1) + '. ' + q.hoi;
+      f.appendChild(lg);
+      var luoi = document.createElement('div');
+      luoi.className = 'phuong-an';
+      q.dapAn.forEach(function (da, j) {
+        var nut = document.createElement('button');
+        nut.type = 'button';
+        nut.textContent = da;
+        nut.addEventListener('click', function () { traLoi(i, j); });
+        luoi.appendChild(nut);
+      });
+      f.appendChild(luoi);
+      var ph = document.createElement('p');
+      ph.className = 'phan-hoi';
+      ph.id = 'phan-hoi-' + i;
+      ph.setAttribute('aria-live', 'polite');
+      f.appendChild(ph);
+      box.appendChild(f);
+    });
+    capNhatDiem();
+  }
+  function traLoi(i, j) {
+    if (daTra[i] !== undefined) return;
+    daTra[i] = j;
+    var q = CAU_HOI[i];
+    var nuts = document.querySelectorAll('#cau-hoi fieldset')[i].querySelectorAll('.phuong-an button');
+    nuts.forEach(function (nut, k) {
+      nut.disabled = true;
+      if (k === q.dung) nut.classList.add('dung');
+      else if (k === j) nut.classList.add('sai');
+    });
+    var ph = document.getElementById('phan-hoi-' + i);
+    if (j === q.dung) {
+      diem++;
+      ph.textContent = 'Đúng.';
+    } else {
+      ph.textContent = 'Chưa đúng. Đáp án: ' + q.dapAn[q.dung] + '.';
+    }
+    capNhatDiem();
+  }
+  function capNhatDiem() {
+    var da = daTra.filter(function (v) { return v !== undefined; }).length;
+    document.getElementById('diem').textContent = diem + '/' + CAU_HOI.length +
+      (da < CAU_HOI.length ? ' (đã trả lời ' + da + ')' : '');
+  }
+  document.getElementById('nut-lam-lai').addEventListener('click', function () {
+    diem = 0; daTra = []; veCauHoi();
+  });
+
+  window.addEventListener('resize', function () { ve(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ve(); });
+
+  ve();
+  capNhatThe();
+  veCauHoi();
+  cuon.scrollLeft = 0;
+})();
+</script>
+</body>
+</html>

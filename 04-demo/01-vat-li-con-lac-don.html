@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thí nghiệm ảo: Đo gia tốc trọng trường bằng con lắc đơn</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng của bài ---- */
+#mp{height:clamp(260px,50vh,420px);touch-action:none;cursor:grab}
+#mdt{height:clamp(240px,40vh,320px)}
+.so-chu b{font-size:20px}
+.hai-cot-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot-2{grid-template-columns:minmax(0,1fr)}}
+.khoi{border:1px solid var(--vien);border-radius:10px;padding:12px;margin-top:12px}
+.ket-qua{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--nen2);font-size:15px;min-height:44px}
+.thong-bao{min-height:24px;margin:10px 0 0;color:var(--nhan);font-weight:600}
+.chu-nho{font-size:14px;color:var(--mo);margin:8px 0 0}
+.luoi-nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>Thí nghiệm ảo: Đo gia tốc trọng trường bằng con lắc đơn</h1><p>Vật lí 11 · Con lắc đơn dao động · Mục tiêu: đo chu kì và tính g từ đồ thị T² – l</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung">
+      <h2>Con lắc đơn</h2>
+      <canvas id="mp" role="img" aria-label="Con lắc đơn đang dao động quanh vị trí cân bằng"></canvas>
+      <div class="so so-chu" style="margin-top:12px">
+        <div>Chiều dài l<b id="so-l">1,00 m</b></div>
+        <div>Góc lệch θ<b id="so-goc">0,0°</b></div>
+        <div>Khối lượng<b id="so-m">200 g</b></div>
+        <div>Nơi làm thí nghiệm<b id="so-noi">Hà Nội</b></div>
+        <div>Thời gian mô phỏng<b id="so-tg">0,00 s</b></div>
+      </div>
+      <p class="chu-nho">Kéo quả nặng bằng chuột hoặc ngón tay để thả con lắc từ vị trí khác. Phím cách: tạm dừng hoặc tiếp tục.</p>
+    </section>
+    <section class="khung">
+      <h2>Điều khiển</h2>
+      <label for="il">Chiều dài dây l <output id="ol"></output></label>
+      <input id="il" type="range" min="0.2" max="2" step="0.01" value="1">
+      <label for="ig">Biên độ góc <output id="og"></output></label>
+      <input id="ig" type="range" min="2" max="60" step="1" value="10">
+      <label for="im">Khối lượng quả nặng <output id="om"></output></label>
+      <input id="im" type="range" min="50" max="500" step="10" value="200">
+      <label for="ino">Nơi làm thí nghiệm</label>
+      <select id="ino">
+        <option value="0">Hà Nội</option>
+        <option value="1">Mặt Trăng</option>
+        <option value="2">Sao Hoả</option>
+        <option value="3">Hành tinh X</option>
+      </select>
+      <div class="nut">
+        <button id="btn-tha" class="chinh" type="button">Thả con lắc</button>
+        <button id="btn-tamdung" type="button" aria-pressed="false">Tạm dừng</button>
+        <button id="btn-datlai" type="button">Đặt lại</button>
+      </div>
+      <p id="thong-bao" class="thong-bao" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="khung">
+    <h2>Đo chu kì T</h2>
+    <div class="hai-cot-2">
+      <div>
+        <div class="khoi">
+          <h3>Bấm giờ bằng tay (học sinh bấm)</h3>
+          <p class="chu-nho">Bấm <b>Bắt đầu</b> khi con lắc đi qua vị trí cân bằng. Mỗi lần con lắc đi qua vị trí cân bằng theo cùng một chiều được tính là một dao động. Bấm <b>Dừng</b> sau khi đếm đủ số dao động.</p>
+          <div class="so so-chu" style="margin-top:10px">
+            <div>Thời gian<b id="bg-t">0,00 s</b></div>
+            <div>Số dao động<b id="bg-n">0</b></div>
+          </div>
+          <div class="luoi-nut">
+            <button id="bg-bd" class="chinh" type="button">Bắt đầu</button>
+            <button id="bg-dung" type="button">Dừng</button>
+          </div>
+          <div id="bg-kq" class="ket-qua">Chưa có kết quả</div>
+        </div>
+        <div class="khoi">
+          <h3>Đo tự động 10 dao động</h3>
+          <p class="chu-nho">Phép đo có sai số ngẫu nhiên nhỏ, khoảng ±0,1 s trên tổng thời gian 10 dao động.</p>
+          <div class="luoi-nut"><button id="btn-tu-dong" type="button">Đo tự động 10 dao động</button></div>
+          <div id="tu-dong-tong" class="ket-qua">Chưa đo tự động.</div>
+        </div>
+        <div class="khoi">
+          <h3>Ghi kết quả</h3>
+          <div id="do-gan" class="ket-qua">Chưa có kết quả đo mới.</div>
+          <div class="luoi-nut"><button id="btn-ghi" class="chinh" type="button">Ghi vào bảng</button></div>
+        </div>
+      </div>
+      <div>
+        <h3>Bảng số liệu</h3>
+        <div class="cuon">
+          <table>
+            <thead><tr><th>STT</th><th>l (m)</th><th>T (s)</th><th>T² (s²)</th><th><span class="chu-nho">Xoá</span></th></tr></thead>
+            <tbody id="bang-than"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="khung">
+    <h2>Đồ thị T² theo l và gia tốc trọng trường g</h2>
+    <canvas id="mdt" role="img" aria-label="Đồ thị T bình phương theo chiều dài l, đường thẳng qua gốc tọa độ"></canvas>
+    <div class="so so-chu" style="margin-top:12px">
+      <div>Hệ số góc k<b id="kq-k">—</b></div>
+      <div>g = 4π²/k<b id="kq-g">—</b></div>
+      <div>Sai lệch so với giá trị đã chọn<b id="kq-sl">—</b></div>
+    </div>
+    <div id="dap-an" class="ket-qua" aria-live="polite"></div>
+    <div class="luoi-nut"><button id="btn-dap-an" type="button">Xem đáp án</button></div>
+  </section>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div>
+        <h3>Dự đoán</h3>
+        <ul>
+          <li>Khi tăng chiều dài dây lên 4 lần, chu kì tăng hay giảm? Tăng (giảm) bao nhiêu lần?</li>
+          <li>Khối lượng quả nặng có làm thay đổi chu kì không? Vì sao em nghĩ như vậy?</li>
+          <li>Giữ l = 1,00 m, tăng biên độ từ 10° lên 60° thì chu kì đo được thay đổi thế nào?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quan sát</h3>
+        <ul>
+          <li>Đo T ở l = 0,50 m; 1,00 m; 1,50 m (biên độ 10°), ghi vào bảng.</li>
+          <li>Đổi khối lượng sang 50 g rồi 500 g, đo lại T ở l = 1,00 m. So sánh hai kết quả.</li>
+          <li>Đồ thị T²–l có dạng gì? Đường thẳng có đi qua gốc toạ độ không?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Giải thích</h3>
+        <ul>
+          <li>Dùng công thức T = 2π√(l/g), hãy giải thích vì sao T² tỉ lệ thuận với l.</li>
+          <li>Tính g = 4π²/k từ hệ số góc k. So với giá trị của nơi đã chọn, sai lệch bao nhiêu phần trăm? Nguyên nhân có thể là gì?</li>
+          <li>Vì sao nên chọn biên độ góc nhỏ khi đo?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Mô hình lí tưởng: dây không dãn, khối lượng dây bằng 0, không có ma sát và lực cản không khí, nên con lắc dao động mãi.</li>
+      <li>Công thức T = 2π√(l/g) chỉ gần đúng khi biên độ nhỏ. Ở biên độ 60° chu kì dài hơn khoảng 7 %; mô phỏng tính theo phương trình phi tuyến đúng với hiện tượng này.</li>
+      <li>Khối lượng quả nặng không ảnh hưởng đến chu kì trong mô hình lí tưởng. Trong thực tế, quả nặng quá nhẹ có thể bị ảnh hưởng bởi lực cản.</li>
+      <li>Sai số đo ngẫu nhiên ±0,1 s trên tổng 10 dao động là do mô phỏng giả lập. Trên thực tế, sai số còn đến từ phản ứng bấm giờ của người đo.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+<script>
+/* ========== DỮ LIỆU ĐẦU VÀO: giáo viên có thể sửa tại đây ========== */
+const NOI_THI_NGHIEM = [
+  { ten: 'Hà Nội', g: 9.79, an: false },
+  { ten: 'Mặt Trăng', g: 1.62, an: false },
+  { ten: 'Sao Hoả', g: 3.71, an: false },
+  { ten: 'Hành tinh X', g: 6.20, an: true }   // g ẩn: chỉ hiện khi bấm "Xem đáp án"
+];
+// Số liệu mẫu cho Hà Nội (g = 9,79 m/s²), biên độ nhỏ
+const BANG_MAU = [
+  { l: 0.5, T: 1.420 },
+  { l: 1.0, T: 2.008 },
+  { l: 1.5, T: 2.459 }
+];
+const MAC_DINH = { l: 1.0, goc: 10, m: 200, noi: 0 };
+const L_MIN = 0.2, L_MAX = 2.0;          // m
+const GOC_MIN = 2, GOC_MAX = 60;         // độ
+const M_MIN = 50, M_MAX = 500;           // g
+const SAI_SO_10_DAO_DONG = 0.1;          // s, sai số ngẫu nhiên tối đa trên tổng thời gian 10 dao động
+const BUOC_RK4 = 0.001;                  // s, bước tích phân
+
+/* ========== TIỆN ÍCH ========== */
+const PI = Math.PI;
+const $ = id => document.getElementById(id);
+function so(x, d) { return Number(x).toFixed(d).replace('.', ','); }   // dấu phẩy thập phân
+function gioiHan(x, a, b) { return Math.min(b, Math.max(a, x)); }
+
+/* ========== TRẠNG THÁI ========== */
+const S = {
+  l: MAC_DINH.l, goc: MAC_DINH.goc, m: MAC_DINH.m, noi: MAC_DINH.noi,
+  goc0: MAC_DINH.goc,          // biên độ (độ) của lần thả gần nhất
+  theta: 0, omega: 0,          // góc (rad) và tốc độ góc (rad/s)
+  tSim: 0,                     // thời gian mô phỏng (s)
+  dungLai: false,              // tạm dừng con lắc
+  keo: false,                  // đang kéo quả nặng bằng chuột
+  bamGio: taoBamGio(),
+  doGan: null,                 // kết quả đo gần nhất {l, T}, chưa ghi vào bảng
+  bang: []                     // các dòng {l, T}
+};
+
+function taoBamGio() {          // n: số chu kì đầy đủ; tDau, tCuoi: thời điểm qua vị trí cân bằng đầu tiên và lần cuối
+  return { chay: false, t: 0, n: 0, tDau: null, tCuoi: null, ketQua: null };
+}
+
+function gHienTai() { return NOI_THI_NGHIEM[S.noi].g; }
+
+function thaCon() {            // thả con lắc từ biên độ đang đặt, vận tốc bằng 0
+  S.goc0 = S.goc;
+  S.theta = S.goc * PI / 180;
+  S.omega = 0;
+}
+
+function xoaDoDac() {         // đổi thông số thì bỏ kết quả đo cũ
+  S.bamGio = taoBamGio();
+  S.doGan = null;
+  $('tu-dong-tong').textContent = 'Chưa đo tự động.';
+}
+
+function thongBao(noiDung) { $('thong-bao').textContent = noiDung; }
+
+/* ========== VẬT LÍ ========== */
+// Phương trình θ'' = −(g/l)·sinθ, giải bằng RK4
+function buocRK4(th, w, h, l, g) {
+  const f = (a, b) => [b, -(g / l) * Math.sin(a)];     // (θ', ω') = (ω, −(g/l) sin θ)
+  const k1 = f(th, w);
+  const k2 = f(th + h / 2 * k1[0], w + h / 2 * k1[1]);
+  const k3 = f(th + h / 2 * k2[0], w + h / 2 * k2[1]);
+  const k4 = f(th + h * k3[0], w + h * k3[1]);
+  return [
+    th + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+    w + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+  ];
+}
+
+// Tích phân elliptic toàn phần K(k) bằng trung bình cộng – nhân (AGM)
+function tichPhanK(k) {
+  let a = 1, b = Math.sqrt(1 - k * k);
+  for (let i = 0; i < 40; i++) { const a2 = (a + b) / 2; b = Math.sqrt(a * b); a = a2; }
+  return PI / (2 * a);
+}
+
+// Chu kì đúng với biên độ θ0: T = 4·√(l/g)·K(sin(θ0/2))  (khi θ0 nhỏ: T ≈ 2π√(l/g))
+function chuKiDung(l, goc0Do, g) {
+  return 4 * Math.sqrt(l / g) * tichPhanK(Math.sin(goc0Do * PI / 360));
+}
+
+/* ========== ĐO ========== */
+function batDauBamGio() {
+  S.bamGio = taoBamGio();
+  S.bamGio.chay = true;
+  S.doGan = null;
+}
+
+function dungBamGio() {
+  if (!S.bamGio.chay) return;
+  S.bamGio.chay = false;
+  if (S.bamGio.n > 0) {
+    // T = (thời điểm qua cân bằng lần cuối − lần đầu) / số chu kì đầy đủ
+    const T = (S.bamGio.tCuoi - S.bamGio.tDau) / S.bamGio.n;
+    S.bamGio.ketQua = T;
+    S.doGan = { l: S.l, T: T };
+  } else {
+    thongBao('Con lắc chưa qua vị trí cân bằng lần nào. Hãy đo lại.');
+  }
+}
+
+function doTuDong() {
+  const T = chuKiDung(S.l, S.goc0, gHienTai());
+  const tong = 10 * T + (Math.random() * 2 - 1) * SAI_SO_10_DAO_DONG;   // sai số ngẫu nhiên
+  S.doGan = { l: S.l, T: tong / 10 };
+  S.bamGio = taoBamGio();
+  $('tu-dong-tong').textContent = 'Tổng thời gian 10 dao động: ' + so(tong, 2) + ' s; T = ' + so(tong / 10, 3) + ' s';
+}
+
+function ghiVaoBang() {
+  if (!S.doGan) { thongBao('Chưa có kết quả đo. Hãy bấm giờ tay hoặc đo tự động trước khi ghi.'); return; }
+  S.bang.push({ l: S.doGan.l, T: S.doGan.T });
+  S.doGan = null;
+  S.bamGio = taoBamGio();
+  $('tu-dong-tong').textContent = 'Chưa đo tự động.';
+  thongBao('Đã ghi thêm 1 dòng vào bảng.');
+  veBang();
+  capNhatKetQuaKhop();
+}
+
+function xoaDong(i) {
+  S.bang.splice(i, 1);
+  veBang();
+  capNhatKetQuaKhop();
+}
+
+function veBang() {
+  const than = $('bang-than');
+  if (!S.bang.length) {
+    than.innerHTML = '<tr><td colspan="5">Bảng trống. Hãy đo và ghi số liệu vào bảng.</td></tr>';
+    return;
+  }
+  than.innerHTML = S.bang.map((r, i) =>
+    '<tr><td>' + (i + 1) + '</td><td>' + so(r.l, 2) + '</td><td>' + so(r.T, 3) +
+    '</td><td>' + so(r.T * r.T, 3) + '</td><td><button type="button" data-xoa="' + i +
+    '" aria-label="Xoá dòng ' + (i + 1) + '">Xoá</button></td></tr>'
+  ).join('');
+}
+
+// Đường thẳng qua gốc khớp bình phương tối thiểu: k = Σ(l·T²) / Σ(l²)
+function heSoGoc(rows) {
+  let sxy = 0, sxx = 0;
+  for (const r of rows) { sxy += r.l * r.T * r.T; sxx += r.l * r.l; }
+  return sxy / sxx;
+}
+
+function capNhatKetQuaKhop() {
+  const noi = NOI_THI_NGHIEM[S.noi];
+  if (!S.bang.length) {
+    $('kq-k').textContent = '—';
+    $('kq-g').textContent = '—';
+    $('kq-sl').textContent = '—';
+  } else {
+    const k = heSoGoc(S.bang);
+    const g = 4 * PI * PI / k;
+    $('kq-k').textContent = so(k, 3) + ' s²/m';
+    $('kq-g').textContent = so(g, 2) + ' m/s²';
+    if (noi.an) {
+      $('kq-sl').textContent = 'Không tính (giá trị ẩn)';
+    } else {
+      $('kq-sl').textContent = so(Math.abs(g - noi.g) / noi.g * 100, 1) + ' %';
+    }
+  }
+  veDoThi();
+}
+
+/* ========== HÌNH HỌC VÀ VẼ ========== */
+const cMP = $('mp'), gMP = cMP.getContext('2d');
+const cDT = $('mdt'), gDT = cDT.getContext('2d');
+const kich = { mp: { w: 0, h: 0 }, dt: { w: 0, h: 0 } };
+
+function chinhCanvas(c, g) {   // canvas nét trên màn hình retina
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: w, h: h };
+}
+
+// Tỉ lệ cố định để con lắc dài ngắn khác nhau nhìn thấy rõ
+function hinhHocMP() {
+  const w = kich.mp.w, h = kich.mp.h;
+  const Lref = Math.max(S.l, 1.0);     // khung vừa với dây dài nhất trong khoảng 1 m trở lên
+  const pxMoiMet = Math.min((w / 2 - 30) / (Lref * 0.87), (h - 50) / (Lref * 1.1));
+  return { px: w / 2, py: 30, s: pxMoiMet };
+}
+
+function veMP() {
+  const g = gMP, w = kich.mp.w, h = kich.mp.h;
+  if (!w) return;
+  const hh = hinhHocMP();
+  const px = hh.px, py = hh.py;
+  const L = S.l * hh.s;                                  // chiều dài dây theo pixel
+  const bx = px + L * Math.sin(S.theta);
+  const by = py + L * Math.cos(S.theta);
+
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+
+  // giá treo
+  g.fillStyle = '#14302f';
+  g.fillRect(px - 60, py - 10, 120, 10);
+
+  // đường thẳng đứng qua vị trí cân bằng
+  g.setLineDash([6, 6]);
+  g.strokeStyle = '#8aa5a2';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(px, py);
+  g.lineTo(px, py + L);
+  g.stroke();
+  g.setLineDash([]);
+
+  // cung góc θ
+  const a1 = PI / 2, a2 = PI / 2 - S.theta;
+  g.strokeStyle = '#0b7285';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(px, py, 50, Math.min(a1, a2), Math.max(a1, a2));
+  g.stroke();
+  const am = (a1 + a2) / 2;
+  g.fillStyle = '#0b7285';
+  g.font = '700 16px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText('θ', px + 16, py + 62);
+
+  // dây
+  g.strokeStyle = '#495057';
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(px, py);
+  g.lineTo(bx, by);
+  g.stroke();
+
+  // quả nặng (bán kính tăng theo khối lượng cho dễ nhìn)
+  const banKinh = 11 + 9 * (S.m - M_MIN) / (M_MAX - M_MIN);
+  g.fillStyle = '#e8590c';
+  g.beginPath();
+  g.arc(bx, by, banKinh, 0, 2 * PI);
+  g.fill();
+  g.strokeStyle = '#9a3412';
+  g.lineWidth = 2;
+  g.stroke();
+
+  // điểm treo
+  g.fillStyle = '#14302f';
+  g.beginPath();
+  g.arc(px, py, 5, 0, 2 * PI);
+  g.fill();
+}
+
+// Đồ thị T² theo l: trục có tên và đơn vị, đường khớp qua gốc
+function buocDep(giaTriMax, soKhoang) {
+  const tho = giaTriMax / soKhoang;
+  const bac = Math.pow(10, Math.floor(Math.log10(tho)));
+  const f = tho / bac;
+  return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * bac;
+}
+
+function veDoThi() {
+  const g = gDT, w = kich.dt.w, h = kich.dt.h;
+  if (!w) return;
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+
+  const x0 = 72, x1 = w - 16, y0 = h - 54, y1 = 14;
+  const lMax = L_MAX;
+  let maxT2 = 0;
+  for (const r of S.bang) maxT2 = Math.max(maxT2, r.T * r.T);
+  const yCao = Math.max(1, maxT2 * 1.1);
+  const buoc = buocDep(yCao, 5);
+  const yMax = Math.ceil(yCao / buoc) * buoc;
+  const soThapPhan = buoc < 1 ? Math.round(-Math.log10(buoc)) : 0;
+  const X = l => x0 + l / lMax * (x1 - x0);
+  const Y = v => y0 - v / yMax * (y0 - y1);
+
+  g.font = '14px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+
+  // lưới ngang và nhãn trục T²
+  g.strokeStyle = '#dbe6e4';
+  g.lineWidth = 1;
+  g.fillStyle = '#4c6664';
+  g.textAlign = 'right';
+  g.textBaseline = 'middle';
+  for (let v = 0; v <= yMax + 1e-9; v += buoc) {
+    const yy = Y(v);
+    g.beginPath(); g.moveTo(x0, yy); g.lineTo(x1, yy); g.stroke();
+    g.fillText(so(v, soThapPhan), x0 - 8, yy);
+  }
+
+  // lưới đứng và nhãn trục l
+  g.textAlign = 'center';
+  g.textBaseline = 'top';
+  for (let l = 0; l <= lMax + 1e-9; l += 0.5) {
+    const xx = X(l);
+    g.strokeStyle = '#dbe6e4';
+    g.beginPath(); g.moveTo(xx, y1); g.lineTo(xx, y0); g.stroke();
+    g.fillStyle = '#4c6664';
+    g.fillText(so(l, 1), xx, y0 + 8);
+  }
+
+  // trục
+  g.strokeStyle = '#14302f';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(x0, y1); g.lineTo(x0, y0); g.lineTo(x1, y0);
+  g.stroke();
+
+  // tên trục và đơn vị
+  g.fillStyle = '#14302f';
+  g.font = '600 15px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'bottom';
+  g.fillText('Chiều dài dây l (m)', (x0 + x1) / 2, h - 2);
+  g.save();
+  g.translate(18, (y0 + y1) / 2);
+  g.rotate(-PI / 2);
+  g.fillText('Bình phương chu kì T² (s²)', 0, 0);
+  g.restore();
+
+  if (S.bang.length) {
+    const k = heSoGoc(S.bang);
+    const lCuoi = Math.min(lMax, yMax / k);
+    g.strokeStyle = '#e8590c';
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(X(0), Y(0));
+    g.lineTo(X(lCuoi), Y(k * lCuoi));
+    g.stroke();
+    g.fillStyle = '#0f3d3e';
+    for (const r of S.bang) {
+      g.beginPath();
+      g.arc(X(r.l), Y(r.T * r.T), 6, 0, 2 * PI);
+      g.fill();
+    }
+  } else {
+    g.fillStyle = '#4c6664';
+    g.font = '16px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('Chưa có số liệu trong bảng', (x0 + x1) / 2, (y0 + y1) / 2);
+  }
+}
+
+function apDungKichThuoc() {
+  // chiều cao khung theo chiều dài dây, để không có khoảng trống thừa
+  const Lref = Math.max(S.l, 1.0);
+  const sW = (cMP.clientWidth / 2 - 30) / (Lref * 0.87);
+  const s = Math.min(sW, 370 / (Lref * 1.1));
+  cMP.style.height = Math.round(Math.max(220, Math.min(420, Lref * s * 1.1 + 50))) + 'px';
+  kich.mp = chinhCanvas(cMP, gMP);
+  kich.dt = chinhCanvas(cDT, gDT);
+  veMP();
+  veDoThi();
+}
+
+/* ========== HIỂN THỊ ĐIỀU KHIỂN ========== */
+function capNhatDieuKhien() {
+  $('il').value = S.l;
+  $('ol').textContent = so(S.l, 2) + ' m';
+  $('ig').value = S.goc;
+  $('og').textContent = S.goc + '°';
+  $('im').value = S.m;
+  $('om').textContent = S.m + ' g';
+  $('ino').value = String(S.noi);
+  $('so-l').textContent = so(S.l, 2) + ' m';
+  $('so-m').textContent = S.m + ' g';
+  $('so-noi').textContent = NOI_THI_NGHIEM[S.noi].ten;
+  $('btn-tamdung').setAttribute('aria-pressed', S.dungLai ? 'true' : 'false');
+  $('btn-tamdung').textContent = S.dungLai ? 'Tiếp tục' : 'Tạm dừng';
+  hienKetQuaDoGan();
+}
+
+function hienKetQuaDoGan() {
+  $('do-gan').textContent = S.doGan
+    ? 'Kết quả đo: T = ' + so(S.doGan.T, 3) + ' s (l = ' + so(S.doGan.l, 2) + ' m). Bấm "Ghi vào bảng" để lưu.'
+    : 'Chưa có kết quả đo mới.';
+  const b = S.bamGio;
+  $('bg-t').textContent = so(b.t, 2) + ' s';
+  $('bg-n').textContent = String(b.n);
+  if (b.chay) $('bg-kq').textContent = 'Đang đo…';
+  else if (b.ketQua !== null) $('bg-kq').textContent = 'T = ' + so(b.ketQua, 3) + ' s';
+  else $('bg-kq').textContent = 'Chưa có kết quả';
+}
+
+/* ========== VÒNG LẶP ========== */
+let lanTruoc = performance.now();
+function khungHinh(now) {
+  const dt = Math.min(0.05, (now - lanTruoc) / 1000);
+  lanTruoc = now;
+  if (!S.dungLai && !S.keo) {
+    const soBuoc = Math.max(1, Math.ceil(dt / BUOC_RK4));
+    const h = dt / soBuoc;
+    const g = gHienTai();
+    for (let i = 0; i < soBuoc; i++) {
+      const thetaCu = S.theta;
+      const ketQua = buocRK4(S.theta, S.omega, h, S.l, g);
+      S.theta = ketQua[0];
+      S.omega = ketQua[1];
+      S.tSim += h;
+      if (S.bamGio.chay) {
+        S.bamGio.t += h;
+        if (thetaCu < 0 && S.theta >= 0) {                  // qua vị trí cân bằng cùng chiều
+          if (S.bamGio.tDau === null) S.bamGio.tDau = S.bamGio.t;
+          else { S.bamGio.n += 1; S.bamGio.tCuoi = S.bamGio.t; }
+        }
+      }
+    }
+  }
+  veMP();
+  $('so-goc').textContent = so(S.theta * 180 / PI, 1) + '°';
+  $('so-tg').textContent = so(S.tSim, 2) + ' s';
+  if (S.bamGio.chay) {
+    $('bg-t').textContent = so(S.bamGio.t, 2) + ' s';
+    $('bg-n').textContent = String(S.bamGio.n);
+  }
+  requestAnimationFrame(khungHinh);
+}
+
+/* ========== SỰ KIỆN ========== */
+$('il').addEventListener('input', e => {
+  S.l = parseFloat(e.target.value);
+  thaCon();
+  xoaDoDac();
+  $('dap-an').textContent = '';
+  apDungKichThuoc();
+  capNhatDieuKhien();
+});
+
+$('ig').addEventListener('input', e => {
+  S.goc = parseInt(e.target.value, 10);
+  thaCon();
+  xoaDoDac();
+  capNhatDieuKhien();
+});
+
+$('im').addEventListener('input', e => {
+  S.m = parseInt(e.target.value, 10);
+  xoaDoDac();
+  capNhatDieuKhien();
+});
+
+$('ino').addEventListener('change', e => {
+  S.noi = parseInt(e.target.value, 10);
+  S.bang = [];
+  thaCon();
+  xoaDoDac();
+  $('dap-an').textContent = '';
+  thongBao('Đã đổi nơi thí nghiệm: bảng số liệu đã được xoá. Hãy đo lại.');
+  veBang();
+  capNhatDieuKhien();
+  capNhatKetQuaKhop();
+});
+
+$('btn-tha').addEventListener('click', () => {
+  thaCon();
+  xoaDoDac();
+  capNhatDieuKhien();
+});
+
+$('btn-tamdung').addEventListener('click', () => {
+  S.dungLai = !S.dungLai;
+  capNhatDieuKhien();
+});
+
+$('btn-datlai').addEventListener('click', () => {
+  S.l = MAC_DINH.l;
+  S.goc = MAC_DINH.goc;
+  S.m = MAC_DINH.m;
+  S.noi = MAC_DINH.noi;
+  S.bang = BANG_MAU.map(r => ({ l: r.l, T: r.T }));
+  S.dungLai = false;
+  S.tSim = 0;
+  thaCon();
+  $('dap-an').textContent = '';
+  xoaDoDac();
+  thongBao('Đã đặt lại thí nghiệm và bảng số liệu mẫu.');
+  veBang();
+  capNhatDieuKhien();
+  capNhatKetQuaKhop();
+});
+
+$('bg-bd').addEventListener('click', () => {
+  batDauBamGio();
+  thongBao('');
+  hienKetQuaDoGan();
+});
+
+$('bg-dung').addEventListener('click', () => {
+  dungBamGio();
+  hienKetQuaDoGan();
+});
+
+$('btn-tu-dong').addEventListener('click', () => {
+  doTuDong();
+  hienKetQuaDoGan();
+});
+
+$('btn-ghi').addEventListener('click', () => {
+  ghiVaoBang();
+  hienKetQuaDoGan();
+});
+
+$('bang-than').addEventListener('click', e => {
+  const nut = e.target.closest('button[data-xoa]');
+  if (nut) xoaDong(parseInt(nut.getAttribute('data-xoa'), 10));
+});
+
+$('btn-dap-an').addEventListener('click', () => {
+  const noi = NOI_THI_NGHIEM[S.noi];
+  $('dap-an').textContent = 'Đáp án: gia tốc trọng trường của ' + noi.ten + ' là g = ' + so(noi.g, 2) + ' m/s².';
+});
+
+// Kéo quả nặng bằng chuột hoặc ngón tay để thả con lắc từ vị trí khác
+function gocTuDiem(e) {
+  const r = cMP.getBoundingClientRect();
+  const hh = hinhHocMP();
+  return Math.atan2(e.clientX - r.left - hh.px, e.clientY - r.top - hh.py);   // đo từ phương thẳng đứng
+}
+
+function gioiHanGoc(rad) {
+  return gioiHan(rad, -GOC_MAX * PI / 180, GOC_MAX * PI / 180);
+}
+
+cMP.addEventListener('pointerdown', e => {
+  S.keo = true;
+  cMP.setPointerCapture(e.pointerId);
+  S.theta = gioiHanGoc(gocTuDiem(e));
+  S.omega = 0;
+});
+
+cMP.addEventListener('pointermove', e => {
+  if (!S.keo) return;
+  S.theta = gioiHanGoc(gocTuDiem(e));
+  S.omega = 0;
+});
+
+function ketThucKeo() {
+  if (!S.keo) return;
+  S.keo = false;
+  const doLech = Math.abs(S.theta) * 180 / PI;
+  S.goc = Math.round(gioiHan(doLech, GOC_MIN, GOC_MAX));
+  S.goc0 = S.goc;
+  S.theta = (S.theta < 0 ? -1 : 1) * S.goc * PI / 180;
+  S.omega = 0;
+  xoaDoDac();
+  capNhatDieuKhien();
+}
+cMP.addEventListener('pointerup', ketThucKeo);
+cMP.addEventListener('pointercancel', ketThucKeo);
+
+// Phím cách: tạm dừng hoặc tiếp tục con lắc
+document.addEventListener('keydown', e => {
+  const loai = e.target.tagName;
+  if (e.code === 'Space' && !['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(loai)) {
+    e.preventDefault();
+    S.dungLai = !S.dungLai;
+    capNhatDieuKhien();
+  }
+});
+
+window.addEventListener('resize', apDungKichThuoc);
+
+/* ========== KHỞI ĐỘNG ========== */
+(function khoiDong() {
+  const luaChon = $('ino');
+  NOI_THI_NGHIEM.forEach((n, i) => {
+    if (luaChon.options[i]) luaChon.options[i].textContent = n.an ? 'Hành tinh X (giá trị ẩn)' : n.ten;
+  });
+  S.bang = BANG_MAU.map(r => ({ l: r.l, T: r.T }));
+  thaCon();
+  veBang();
+  capNhatDieuKhien();
+  apDungKichThuoc();
+  capNhatKetQuaKhop();
+  requestAnimationFrame(khungHinh);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sơ đồ tư duy: Truyện ngắn Chí Phèo (Nam Cao)</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* CSS riêng của sơ đồ tư duy */
+.cuon-so{padding-bottom:6px}
+#so-do{margin:0 auto}
+.hai-o-nho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.hai-o-nho h3{margin-top:0}
+@media(max-width:820px){.hai-o-nho{grid-template-columns:minmax(0,1fr)}}
+#so-do text{font-family:inherit}
+#so-do [data-key]{cursor:pointer}
+#so-do [data-key]:focus{outline:none}
+#so-do [data-key]:focus .hop{stroke:var(--vang);stroke-width:5}
+#do-chu{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden}
+.ghi-chu{margin:10px 0 0;color:var(--mo);font-size:15px}
+.hop-goi{background:var(--nen2);border-radius:10px;padding:4px 14px 12px;margin-top:12px}
+.hop-goi p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header><h1>Sơ đồ tư duy: Truyện ngắn Chí Phèo (Nam Cao)</h1><p>Ngữ văn 11 · Sơ đồ tư duy · Hệ thống hoá nhân vật, giá trị và nghệ thuật</p></header>
+<main>
+  <section class="khung" aria-live="polite">
+    <h2>Nhánh đang chọn: <span id="ten-nhanh"></span></h2>
+    <div class="hai-o-nho">
+      <div><h3>Gợi ý phân tích</h3><p id="goi-y"></p></div>
+      <div><h3>Câu hỏi thảo luận</h3><p id="cau-hoi"></p></div>
+    </div>
+  </section>
+
+  <section class="khung">
+    <h2>Sơ đồ</h2>
+    <div class="nut">
+      <button type="button" id="nut-mo-het">Mở hết</button>
+      <button type="button" id="nut-thu-het">Thu hết</button>
+      <button type="button" id="nut-dat-lai">Đặt lại</button>
+    </div>
+    <div class="cuon cuon-so"><svg id="so-do" role="group" aria-label="Sơ đồ tư duy truyện ngắn Chí Phèo"></svg></div>
+    <p class="ghi-chu">Bấm tên một nhánh lớn để chọn. Bấm dấu − hoặc + để thu hoặc mở nhánh. Có thể dùng phím Tab và Enter.</p>
+  </section>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div><h3>Dự đoán</h3><p>Trước khi bấm nút, hãy dự đoán: nhân vật nào trong sơ đồ thay đổi nhiều nhất? Thay đổi theo chiều nào?</p></div>
+      <div><h3>Quan sát</h3><p>Mở nhánh "Nhân vật Chí Phèo" và đếm các giai đoạn. Bấm nhánh "Thị Nở và bát cháo hành", ghi lại nhân vật hoặc chi tiết nào được nhắc ở cả hai nhánh.</p></div>
+      <div><h3>Giải thích</h3><p>Vì sao có thể coi Thị Nở và bát cháo hành là bước ngoặt trong đời Chí Phèo? Dùng ít nhất một chi tiết trong sơ đồ để trả lời.</p></div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Sơ đồ chỉ tóm tắt các ý chính, không thay thế việc đọc nguyên văn truyện.</li>
+      <li>Gợi ý phân tích và câu hỏi thảo luận chỉ có tính gợi mở, không phải đáp án chuẩn. Học sinh có thể lí giải khác nếu dẫn được chi tiết trong truyện.</li>
+      <li>Sơ đồ có cấu trúc cây, nên không thể hiện đầy đủ các quan hệ chéo giữa các nhánh.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+<svg id="do-chu" aria-hidden="true" focusable="false"><text x="0" y="0">.</text></svg>
+<script>
+(function () {
+  'use strict';
+
+  /* ===== DỮ LIỆU: sửa nội dung tại đây ===== */
+  var TIEU_DE_GOC = 'Truyện ngắn Chí Phèo';
+  var NHANH = [
+    {
+      ten: 'Tác giả – tác phẩm', mau: '#0b7285',
+      la: ['Nam Cao (1917 – 1951) tên thật Trần Hữu Tri', 'Nhan đề đầu tiên: Cái lò gạch cũ', 'In lần đầu năm 1941 với tên Đôi lứa xứng đôi', 'Bối cảnh: làng Vũ Đại'],
+      goiY: 'Hãy so sánh hai tên gọi trong sơ đồ: "Cái lò gạch cũ" và "Đôi lứa xứng đôi". Mỗi tên hướng sự chú ý của người đọc vào điều gì?',
+      cauHoi: 'Bối cảnh làng Vũ Đại giúp người đọc hiểu số phận nhân vật như thế nào?'
+    },
+    {
+      ten: 'Nhân vật Chí Phèo', mau: '#d9480f',
+      la: ['Bị bỏ rơi, lớn lên lương thiện, làm canh điền cho nhà Bá Kiến', 'Bị đẩy đi tù vì cơn ghen của Bá Kiến', 'Ra tù: tha hoá cả nhân hình lẫn nhân tính, thành tay sai', 'Gặp Thị Nở: thức tỉnh, khao khát lương thiện', 'Bị cự tuyệt: giết Bá Kiến rồi tự kết liễu'],
+      goiY: 'Đọc năm giai đoạn theo thứ tự như một chuỗi biến đổi. Ở mỗi giai đoạn, tìm một chi tiết cho thấy trạng thái của nhân vật, rồi chỉ ra bước ngoặt làm đổi hướng đi của Chí Phèo.',
+      cauHoi: 'Điều gì đẩy Chí Phèo từ người lương thiện thành tay sai? Theo bạn, trách nhiệm thuộc về cá nhân hay hoàn cảnh xã hội nhiều hơn? Vì sao?'
+    },
+    {
+      ten: 'Nhân vật Bá Kiến', mau: '#2b8a3e',
+      la: ['Địa chủ cường hào gian hùng', 'Thủ đoạn dùng người trị người', 'Đại diện cho thế lực đẩy người nông dân vào đường cùng'],
+      goiY: 'Hãy tìm trong truyện những việc Bá Kiến giao cho người khác làm. Các việc đó minh hoạ thủ đoạn "dùng người trị người" như thế nào?',
+      cauHoi: 'Vì sao có thể coi Bá Kiến là đại diện cho thế lực đẩy người nông dân vào đường cùng? Nêu một chi tiết làm minh chứng.'
+    },
+    {
+      ten: 'Thị Nở và bát cháo hành', mau: '#6741d9',
+      la: ['Tình người mộc mạc', 'Bát cháo hành: chi tiết đánh thức nhân tính', 'Bà cô: định kiến xã hội'],
+      goiY: 'Đặt tình người mộc mạc của Thị Nở cạnh định kiến của bà cô. Bát cháo hành là chi tiết nhỏ nhưng mang ý nghĩa gì trong hành trình của Chí Phèo?',
+      cauHoi: 'Vì sao một bát cháo hành có thể đánh thức nhân tính nơi Chí Phèo, trong khi định kiến xã hội lại đẩy Chí ra xa?'
+    },
+    {
+      ten: 'Giá trị nội dung', mau: '#c2255c',
+      la: ['Hiện thực: xung đột giai cấp, bi kịch tha hoá', 'Nhân đạo: tin vào bản chất lương thiện của người nông dân'],
+      goiY: 'Tách hai giá trị. Với hiện thực, tìm chi tiết thể hiện xung đột giai cấp. Với nhân đạo, tìm chi tiết cho thấy niềm tin vào phần lương thiện còn lại của con người.',
+      cauHoi: 'Niềm tin vào bản chất lương thiện có làm nỗi đau trong tác phẩm nhẹ bớt đi không? Vì sao?'
+    },
+    {
+      ten: 'Đặc sắc nghệ thuật', mau: '#8a6d00',
+      la: ['Xây dựng nhân vật điển hình', 'Miêu tả tâm lí tinh tế', 'Kết cấu vòng tròn với hình ảnh lò gạch cũ', 'Ngôn ngữ trần thuật linh hoạt, đa giọng điệu'],
+      goiY: 'Với kết cấu vòng tròn, hãy đọc lại phần mở đầu và phần kết thúc để xem hai đầu được nối với nhau bằng chi tiết nào. Với ngôn ngữ đa giọng điệu, tìm một đoạn có lời kể và lời nhân vật đan xen.',
+      cauHoi: 'Hình ảnh lò gạch cũ gợi cho bạn suy nghĩ gì về số phận nhân vật?'
+    }
+  ];
+  var CO = { goc: 20, nhanh: 16, la: 15 };   // cỡ chữ (px)
+  var KHOANG_NGANG = 40;                     // khoảng cách ngang từ gốc tới cột nhánh
+  var KHOANG_LA = 10;                        // khoảng cách dọc giữa các lá
+  var KHOANG_NHOM = 18;                      // khoảng cách dọc giữa các nhánh cùng một bên
+  var PAD_X = 14, PAD_Y = 8;                 // lề trong của hộp chữ
+  var NUT_R = 11;                            // bán kính nút − / +
+
+  /* ===== TRẠNG THÁI ===== */
+  var dangMotPhia = false;   // đang vẽ bố cục một phía hay không
+  var mo = NHANH.map(function () { return true; });
+  var chon = 0;
+  var daCanGiua = false;
+
+  var svg = document.getElementById('so-do');
+  var chuDo = document.querySelector('#do-chu text');
+
+  /* Đo chữ bằng chính trình duyệt để hộp luôn vừa với chữ */
+  function rongChu(s, co, dam) {
+    chuDo.textContent = s;
+    chuDo.setAttribute('font-size', co);
+    chuDo.setAttribute('font-weight', dam ? '700' : '400');
+    return chuDo.getComputedTextLength();
+  }
+  function tachDong(s, co, dam, rongMax) {
+    var dong = [], cur = '';
+    s.split(' ').forEach(function (t) {
+      var thu = cur ? cur + ' ' + t : t;
+      if (cur && rongChu(thu, co, dam) > rongMax) { dong.push(cur); cur = t; }
+      else { cur = thu; }
+    });
+    if (cur) dong.push(cur);
+    return dong;
+  }
+  function hopChu(s, co, dam, rongMax) {
+    var dong = tachDong(s, co, dam, rongMax);
+    var rong = Math.max.apply(null, dong.map(function (d) { return rongChu(d, co, dam); })) + 2 * PAD_X;
+    var dongCao = co * 1.35;
+    return { dong: dong, co: co, dam: dam, rong: rong, dongCao: dongCao, cao: dong.length * dongCao + 2 * PAD_Y };
+  }
+  function caoLa(danhSachLa) {
+    var tong = 0;
+    danhSachLa.forEach(function (l) { tong += l.cao; });
+    return tong + KHOANG_LA * Math.max(0, danhSachLa.length - 1);
+  }
+
+  /* Chuỗi SVG: hộp + chữ căn giữa */
+  function veHop(x, y, hop, fill, stroke, sw, chuMau, lop, key) {
+    var s = '<g' + (key ? ' role="button" tabindex="0" data-key="' + key + '"' : '') + '>';
+    s += '<rect class="hop' + (lop ? ' ' + lop : '') + '" x="' + x + '" y="' + y + '" width="' + hop.rong + '" height="' + hop.cao +
+         '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+    hop.dong.forEach(function (d, k) {
+      var yGiua = y + PAD_Y + k * hop.dongCao + hop.dongCao / 2 + hop.co * 0.35;
+      s += '<text x="' + (x + hop.rong / 2) + '" y="' + yGiua + '" text-anchor="middle" font-size="' + hop.co +
+           '" font-weight="' + (hop.dam ? 700 : 400) + '" fill="' + chuMau + '">' + thoat(d) + '</text>';
+    });
+    return s + '</g>';
+  }
+  function thoat(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function cong(x1, y1, x2, y2, mau, dd) {
+    var mx = (x1 + x2) / 2;
+    return '<path d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 +
+           '" fill="none" stroke="' + mau + '" stroke-width="' + dd + '" stroke-linecap="round"/>';
+  }
+
+  /* ===== VẼ SƠ ĐỒ ===== */
+  /* Màn hình hẹp (dưới 700px): gốc bên trái, mọi nhánh sang phải, lá nằm dưới nhánh */
+  function veMotPhia() {
+    var goc = hopChu(TIEU_DE_GOC, 18, true, 100);
+    var ds = NHANH.map(function (n, i) {
+      return { n: n, i: i, h: hopChu(n.ten, 16, true, 130),
+               la: n.la.map(function (t) { return hopChu(t, 15, false, 128); }) };
+    });
+    var xGoc = 8, xNhanh = xGoc + goc.rong + 14;
+    var bNhanh = Math.max.apply(null, ds.map(function (d) { return d.h.rong; }));
+    var xNut = xNhanh + bNhanh + 10;
+    var xLa = xNhanh + 22;
+    var lMax = Math.max.apply(null, ds.map(function (d) {
+      return Math.max.apply(null, d.la.map(function (l) { return l.rong; })); }));
+    var W = Math.ceil(Math.max(xNut + NUT_R + 8, xLa + lMax + 8));
+    var y = 12, dong = [];
+    ds.forEach(function (d) {
+      var dangMo = mo[d.i];
+      var tongLa = dangMo ? caoLa(d.la) : 0;
+      dong.push({ d: d, top: y, tongLa: tongLa, dangMo: dangMo });
+      y += d.h.cao + (dangMo ? 8 + tongLa : 0) + 16;
+    });
+    var H = Math.ceil(y + 4), cy = H / 2;
+    var canh = '', hopS = '';
+    dong.forEach(function (p) {
+      var d = p.d, i = d.i, mau = d.n.mau, chonNow = i === chon;
+      var yc = p.top + d.h.cao / 2;
+      canh += cong(xGoc + goc.rong, cy, xNhanh, yc, mau, 3);
+      hopS += veHop(xNhanh, p.top, d.h, mau, chonNow ? '#14302f' : mau, chonNow ? 4 : 2, '#ffffff', '', 'n' + i);
+      canh += '<line x1="' + (xNhanh + d.h.rong) + '" y1="' + yc + '" x2="' + (xNut - NUT_R) + '" y2="' + yc +
+              '" stroke="' + mau + '" stroke-width="2"/>';
+      hopS += '<g role="button" tabindex="0" data-key="t' + i + '" aria-label="' +
+              (p.dangMo ? 'Thu nhánh ' : 'Mở nhánh ') + thoat(d.n.ten) + '">' +
+              '<circle cx="' + xNut + '" cy="' + yc + '" r="' + NUT_R + '" fill="#ffffff" stroke="' + mau + '" stroke-width="2"/>' +
+              '<text x="' + xNut + '" y="' + (yc + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + mau + '">' +
+              (p.dangMo ? '\u2212' : '+') + '</text></g>';
+      if (p.dangMo) {
+        var xTruc = xNhanh + 12, yDau = p.top + d.h.cao, yl = yDau + 8, yCuoi = yl;
+        d.la.forEach(function (l) {
+          var ycl = yl + l.cao / 2;
+          canh += '<line x1="' + xTruc + '" y1="' + ycl + '" x2="' + xLa + '" y2="' + ycl + '" stroke="#8aa5a2" stroke-width="1.5"/>';
+          hopS += veHop(xLa, yl, l, '#ffffff', mau, 2, '#14302f', '', '');
+          yCuoi = ycl;
+          yl += l.cao + KHOANG_LA;
+        });
+        canh += '<line x1="' + xTruc + '" y1="' + yDau + '" x2="' + xTruc + '" y2="' + yCuoi + '" stroke="#8aa5a2" stroke-width="1.5"/>';
+      }
+    });
+    var hopGoc = veHop(xGoc, cy - goc.cao / 2, goc, '#0f3d3e', '#0f3d3e', 2, '#ffffff', '', '');
+    var luuKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.style.width = W + 'px';
+    svg.innerHTML = canh + hopGoc + hopS;
+    svg.parentElement.scrollLeft = 0;
+    if (luuKey) {
+      var phanTu = svg.querySelector('[data-key="' + luuKey + '"]');
+      if (phanTu) phanTu.focus({ preventScroll: true });
+    }
+  }
+
+  function ve() {
+    var goc = hopChu(TIEU_DE_GOC, CO.goc, true, 150);
+    var ds = NHANH.map(function (n, i) {
+      return { n: n, i: i, h: hopChu(n.ten, CO.nhanh, true, 170),
+               la: n.la.map(function (t) { return hopChu(t, CO.la, false, 190); }) };
+    });
+    var bNhanh = Math.max.apply(null, ds.map(function (d) { return d.h.rong; }));
+    var bLa = Math.max.apply(null, ds.map(function (d) {
+      return Math.max.apply(null, d.la.map(function (l) { return l.rong; })); }));
+    var nuaGoc = goc.rong / 2;
+    var xNhanh = nuaGoc + KHOANG_NGANG;      // mép trong cột nhánh (tính từ tâm)
+    var xNut = xNhanh + bNhanh + NUT_R + 2;  // tâm nút − / +
+    var xLa = xNhanh + bNhanh + 2 * NUT_R + 24; // mép trong cột lá
+    var ngoai = xLa + bLa;
+    var W = Math.ceil(2 * ngoai) + 8;
+    var cx = W / 2;
+    /* khung hẹp hơn sơ đồ hai phía thì chuyển sang bố cục một phía */
+    var rongKhung = document.querySelector('.cuon-so').clientWidth;
+    if (rongKhung && W > rongKhung) {
+      if (!dangMotPhia) mo = mo.map(function () { return false; });
+      dangMotPhia = true;
+      veMotPhia();
+      return;
+    }
+    dangMotPhia = false;
+
+    /* chia nhánh: số chẵn sang phải, số lẻ sang trái */
+    var cot = [{ s: 1, nhom: [] }, { s: -1, nhom: [] }];
+    var tongCot = [0, 0];
+    ds.forEach(function (d) {
+      var k = d.i % 2 === 0 ? 0 : 1;
+      var caoL = mo[d.i] ? caoLa(d.la) : 0;
+      var cao = Math.max(d.h.cao, caoL);
+      cot[k].nhom.push({ d: d, cao: cao, caoL: caoL });
+      tongCot[k] += cao;
+    });
+    cot.forEach(function (c, k) {
+      tongCot[k] += KHOANG_NHOM * Math.max(0, c.nhom.length - 1);
+    });
+    var cao = Math.ceil(Math.max(tongCot[0], tongCot[1]) + 80);
+    var cy = cao / 2;
+
+    function X(s, v) { return s > 0 ? cx + v : cx - v; }
+
+    var canh = '', hopGoc = '', hopNhanh = '';
+    cot.forEach(function (c, k) {
+      var s = c.s;
+      var y = (cao - tongCot[k]) / 2;
+      c.nhom.forEach(function (g) {
+        var d = g.d, i = d.i, mau = d.n.mau;
+        var yNhanh = y + g.cao / 2;
+        var xMep = X(s, xNhanh);
+        var xHop = s > 0 ? xMep : xMep - d.h.rong;
+        /* nối gốc tới nhánh */
+        canh += cong(X(s, nuaGoc), cy, xMep, yNhanh, mau, 3);
+        /* hộp nhánh */
+        var chonNow = i === chon;
+        hopNhanh += veHop(xHop, yNhanh - d.h.cao / 2, d.h, mau, chonNow ? '#14302f' : mau,
+                          chonNow ? 4 : 2, '#ffffff', '', 'n' + i);
+        /* nối nhánh với nút − / + */
+        var mepNgoai = s > 0 ? xHop + d.h.rong : xHop;
+        var xNutNow = X(s, xNut);
+        canh += '<line x1="' + mepNgoai + '" y1="' + yNhanh + '" x2="' + (xNutNow - s * NUT_R) + '" y2="' + yNhanh +
+                '" stroke="' + mau + '" stroke-width="2"/>';
+        /* nút − / + */
+        hopNhanh += '<g role="button" tabindex="0" data-key="t' + i + '" aria-label="' +
+                    (mo[i] ? 'Thu nhánh ' : 'Mở nhánh ') + thoat(d.n.ten) + '">' +
+                    '<circle cx="' + xNutNow + '" cy="' + yNhanh + '" r="' + NUT_R + '" fill="#ffffff" stroke="' + mau + '" stroke-width="2"/>' +
+                    '<text x="' + xNutNow + '" y="' + (yNhanh + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + mau + '">' +
+                    (mo[i] ? '\u2212' : '+') + '</text></g>';
+        /* các lá */
+        if (mo[i]) {
+          var yLa = yNhanh - g.caoL / 2;
+          d.la.forEach(function (l) {
+            var yc = yLa + l.cao / 2;
+            var xLeaf = s > 0 ? X(s, xLa) : X(s, xLa) - l.rong;
+            canh += cong(xNutNow + s * NUT_R, yNhanh, X(s, xLa), yc, '#8aa5a2', 1.5);
+            hopNhanh += veHop(xLeaf, yLa, l, '#ffffff', mau, 2, '#14302f', '', '');
+            yLa += l.cao + KHOANG_LA;
+          });
+        }
+        y += g.cao + KHOANG_NHOM;
+      });
+    });
+
+    /* gốc ở giữa */
+    hopGoc = veHop(cx - goc.rong / 2, cy - goc.cao / 2, goc, '#0f3d3e', '#0f3d3e', 2, '#ffffff', '', '');
+
+    var luuKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + cao);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', cao);
+    svg.style.width = W + 'px';
+    svg.innerHTML = canh + hopGoc + hopNhanh;
+    if (!daCanGiua && svg.parentElement) {
+      /* lần đầu: đặt khung cuộn ở giữa để thấy gốc trên màn hình hẹp */
+      svg.parentElement.scrollLeft = Math.max(0, (W - svg.parentElement.clientWidth) / 2);
+      daCanGiua = true;
+    }
+    if (luuKey) {
+      var phanTu = svg.querySelector('[data-key="' + luuKey + '"]');
+      if (phanTu) phanTu.focus({ preventScroll: true });
+    }
+  }
+
+  /* ===== BẢNG GỢI Ý ===== */
+  function capNhatBang() {
+    var n = NHANH[chon];
+    document.getElementById('ten-nhanh').textContent = n.ten;
+    document.getElementById('goi-y').textContent = n.goiY;
+    document.getElementById('cau-hoi').textContent = n.cauHoi;
+  }
+
+  function kichHoat(key) {
+    var i = parseInt(key.slice(1), 10);
+    if (key.charAt(0) === 't') {
+      mo[i] = !mo[i];
+    } else {
+      chon = i;
+    }
+    ve();
+    capNhatBang();
+  }
+
+  svg.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-key]');
+    if (g) kichHoat(g.getAttribute('data-key'));
+  });
+  svg.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var g = e.target.closest('[data-key]');
+    if (g) { e.preventDefault(); kichHoat(g.getAttribute('data-key')); }
+  });
+
+  document.getElementById('nut-mo-het').addEventListener('click', function () {
+    mo = mo.map(function () { return true; }); ve();
+  });
+  document.getElementById('nut-thu-het').addEventListener('click', function () {
+    mo = mo.map(function () { return false; }); ve();
+  });
+  document.getElementById('nut-dat-lai').addEventListener('click', function () {
+    mo = mo.map(function () { return !dangMotPhia; });
+    chon = 0;
+    ve(); capNhatBang();
+  });
+
+  window.addEventListener('resize', ve);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ve);
+
+  capNhatBang();
+  ve();
+})();
+</script>
+</body>
+</html>

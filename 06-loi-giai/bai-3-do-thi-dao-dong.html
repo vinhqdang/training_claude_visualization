@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đồ thị động: Dao động điều hoà x = A cos(ωt + φ)</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng của bài ---- */
+#vtron{height:clamp(280px,46vh,380px)}
+#dthi{height:clamp(280px,46vh,380px);touch-action:none}
+.luoi-dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px}
+.luoi-nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.hop{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;margin-top:4px}
+.hop input{width:22px;height:22px;accent-color:var(--nhan)}
+.chu-nho{font-size:14px;color:var(--mo);margin:8px 0 0}
+.ket-qua{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--nen2);font-size:15px}
+.luoi-tt{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
+.luoi-tt div{background:var(--nen2);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--mo)}
+.luoi-tt b{display:block;font-size:22px;color:var(--muc);font-variant-numeric:tabular-nums}
+.chu-giai{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:10px}
+.chu-giai span{display:inline-flex;align-items:center;gap:8px}
+.chu-giai i{display:inline-block;width:28px;height:0;border-top:4px solid #0b7285}
+</style>
+</head>
+<body>
+<header><h1>Đồ thị động: Dao động điều hoà x = A cos(ωt + φ)</h1><p>Vật lí 11 · Toán 11 (hàm số lượng giác) · Mục tiêu: liên hệ vòng tròn lượng giác, đồ thị x–t và các đại lượng v, a</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung">
+      <h2>Vòng tròn lượng giác</h2>
+      <canvas id="vtron" role="img" aria-label="Vòng tròn lượng giác với vectơ quay, hình chiếu lên trục Ox nằm ngang"></canvas>
+      <p class="chu-nho">Vectơ quay có độ dài bằng biên độ A (vòng tròn ngoài tương ứng với 10 cm). Hình chiếu của đầu mút lên trục Ox cho giá trị x(t).</p>
+      <div class="luoi-tt">
+        <div>Li độ x<b id="tt-x">—</b></div>
+        <div>Pha ωt + φ<b id="tt-pha">—</b></div>
+      </div>
+    </section>
+    <section class="khung">
+      <h2>Đồ thị theo thời gian</h2>
+      <canvas id="dthi" role="img" aria-label="Đồ thị li độ theo thời gian trong hai chu kì; khi bật v hoặc a thì trục tung là giá trị chuẩn hoá"></canvas>
+      <div class="chu-giai" id="chuGiai" aria-label="Chú giải đường đồ thị"></div>
+      <div class="luoi-tt">
+        <div>Vận tốc v (cm/s)<b id="tt-v">—</b></div>
+        <div>Gia tốc a (cm/s²)<b id="tt-a">—</b></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="khung">
+    <h2>Điều khiển</h2>
+    <div class="luoi-dk">
+      <div>
+        <label for="ha">Biên độ A <output id="oa"></output></label>
+        <input id="ha" type="range" min="1" max="10" step="0.1" value="4">
+      </div>
+      <div>
+        <label for="hT">Chu kì T <output id="oT"></output></label>
+        <input id="hT" type="range" min="0.5" max="4" step="0.1" value="2">
+      </div>
+      <div>
+        <label for="hphi">Pha ban đầu φ <output id="ophi"></output></label>
+        <input id="hphi" type="range" min="-12" max="12" step="1" value="4">
+      </div>
+      <div>
+        <label for="tua">Thời gian t <output id="ot"></output></label>
+        <input id="tua" type="range" min="0" max="4" step="0.01" value="0">
+      </div>
+    </div>
+    <div class="luoi-nut">
+      <button id="btn-phat" class="chinh" type="button" aria-pressed="false">Phát</button>
+      <button id="btn-dat-lai" type="button">Đặt lại</button>
+      <label class="hop" for="hop-v"><input id="hop-v" type="checkbox">Hiện v (chuẩn hoá)</label>
+      <label class="hop" for="hop-a"><input id="hop-a" type="checkbox">Hiện a (chuẩn hoá)</label>
+    </div>
+    <div id="thong-so" class="ket-qua" aria-live="polite"></div>
+    <p class="chu-nho">Mặc định đồ thị chỉ vẽ li độ x (cm) trên trục tung cố định từ −10 đến 10 cm. Khi bật v hoặc a, trục tung chuyển sang giá trị chuẩn hoá, không thứ nguyên: x/A, v/(ωA) và a/(ω²A). Mỗi đại lượng được chia cho biên độ cực đại của chính nó, nên nằm trong khoảng từ −1 đến 1. Giá trị thật được ghi ở các ô phía trên.</p>
+  </section>
+
+  <section class="khung nen2">
+    <h2>Nhiệm vụ học tập</h2>
+    <div class="poe">
+      <div>
+        <h3>Dự đoán</h3>
+        <ul>
+          <li>Khi φ = 0, li độ lúc t = 0 bằng bao nhiêu? Khi φ = π/2 thì sao?</li>
+          <li>Nếu giữ biên độ, tăng chu kì T lên gấp đôi thì đồ thị x–t thay đổi thế nào?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Quan sát</h3>
+        <ul>
+          <li>Bật v và a. Khi x = A, vận tốc v và gia tốc a bằng bao nhiêu? Khi x = 0 thì sao?</li>
+          <li>Kéo thanh thời gian và đọc giá trị x, v, a. Đầu mút vectơ quay ở đâu khi x đạt cực đại?</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Giải thích</h3>
+        <ul>
+          <li>Vì sao v sớm pha π/2 so với x? Dùng hình chiếu của vectơ quay để giải thích.</li>
+          <li>Vì sao gia tốc luôn cùng chiều với −x và có độ lớn a = ω²|x|?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Mô hình là dao động điều hoà lí tưởng: không có ma sát, biên độ không tắt dần.</li>
+      <li>Vectơ quay chỉ là công cụ biểu diễn toán học, không phải chuyển động có thật của vật.</li>
+      <li>Đồ thị chuẩn hoá làm mất đơn vị; muốn so sánh độ lớn thật phải đọc các giá trị x, v, a bằng số.</li>
+      <li>Pha φ chỉ xác định đến bội 2π; mô phỏng chọn φ trong khoảng từ −π đến π.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+<script>
+/* ========== DỮ LIỆU ĐẦU VÀO: giáo viên có thể sửa tại đây ========== */
+const MAC_DINH = { A: 4, T: 2, k: 4 };     // k: φ = k·π/12
+const A_MIN = 1, A_MAX = 10;               // cm
+const T_MIN = 0.5, T_MAX = 4;              // s
+const K_MIN = -12, K_MAX = 12;             // φ thuộc [−π; π], bước π/12
+const A_VONG_TRON = 10;                    // vòng tròn ngoài tương ứng với biên độ 10 cm
+
+/* ========== TIỆN ÍCH ========== */
+const PI = Math.PI;
+const $ = id => document.getElementById(id);
+function so(x, d) { return Number(x).toFixed(d).replace('.', ','); }   // dấu phẩy thập phân
+function uocChung(a, b) { return b === 0 ? a : uocChung(b, a % b); }
+
+// Hiển thị φ dạng phân số của π: k·π/12
+function phiChu(k) {
+  if (k === 0) return '0';
+  const dau = k < 0 ? '−' : '';
+  const n = Math.abs(k);
+  const g = uocChung(n, 12);
+  const tu = n / g, mau = 12 / g;
+  const soPi = tu === 1 ? '' : String(tu);
+  return mau === 1 ? dau + soPi + 'π' : dau + soPi + 'π/' + mau;
+}
+
+/* ========== TRẠNG THÁI ========== */
+const S = {
+  A: MAC_DINH.A, T: MAC_DINH.T, k: MAC_DINH.k,
+  t: 0,                    // thời gian hiện tại (s), nằm trong [0; 2T]
+  dangPhat: false,
+  hienV: false, hienA: false,
+  keo: false
+};
+
+function omega() { return 2 * PI / S.T; }
+function phi() { return S.k * PI / 12; }
+
+// x = A cos(ωt + φ); v = −Aω sin(ωt + φ); a = −Aω² cos(ωt + φ)
+function liDo(t) { return S.A * Math.cos(omega() * t + phi()); }
+function vanToc(t) { return -S.A * omega() * Math.sin(omega() * t + phi()); }
+function giaToc(t) { return -S.A * omega() * omega() * Math.cos(omega() * t + phi()); }
+
+/* ========== VẼ ========== */
+const cVT = $('vtron'), gVT = cVT.getContext('2d');
+const cDT = $('dthi'), gDT = cDT.getContext('2d');
+const kich = { vt: { w: 0, h: 0 }, dt: { w: 0, h: 0 } };
+
+function chinhCanvas(c, g) {   // canvas nét trên màn hình retina
+  const dpr = window.devicePixelRatio || 1;
+  const w = c.clientWidth, h = c.clientHeight;
+  c.width = Math.round(w * dpr);
+  c.height = Math.round(h * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { w: w, h: h };
+}
+
+function nhan(g, text, x, y, kieu, mau, co) {
+  g.font = (co || 15) + 'px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  g.fillStyle = mau || '#14302f';
+  g.textAlign = kieu || 'left';
+  g.textBaseline = 'middle';
+  g.fillText(text, x, y);
+}
+
+// Chọn vị trí nhãn ωt+φ: nằm giữa cung pha, cách tâm 58 px, không đè lên trục Ox, Oy,
+// hình chiếu nét đứt hay vectơ quay. Thử lần lượt các góc gần phân giác cho tới khi thoả.
+function viTriNhanPha(gocHien, cx, cy, tipX, tipY) {
+  const banKinh = 58, buoc = 2 * PI / 72;
+  const trung = -gocHien / 2;                       // phân giác cung pha (toạ độ canvas, y hướng xuống)
+  const dvVecto = (px, py) => {                     // khoảng cách từ P đến đoạn O–đầu mút
+    const dx = tipX - cx, dy = tipY - cy;
+    const t = Math.max(0, Math.min(1, ((px - cx) * dx + (py - cy) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(px - (cx + t * dx), py - (cy + t * dy));
+  };
+  const xungDot = (px, py) => {
+    if (Math.abs(py - cy) < 14) return true;                       // trục Ox
+    if (Math.abs(px - cx) < 30) return true;                       // trục Oy
+    if (Math.abs(px - tipX) < 14 && (py - cy) * (tipY - cy) >= 0) return true; // hình chiếu nét đứt
+    return dvVecto(px, py) < 16;                                   // vectơ quay
+  };
+  for (let j = 0; j < 72; j++) {
+    const ang = trung + (j % 2 ? 1 : -1) * Math.ceil(j / 2) * buoc;
+    const px = cx + banKinh * Math.cos(ang), py = cy + banKinh * Math.sin(ang);
+    if (!xungDot(px, py)) return { x: px, y: py };
+  }
+  return { x: cx + banKinh * Math.cos(trung), y: cy + banKinh * Math.sin(trung) };
+}
+
+// Vòng tròn lượng giác: trục Ox nằm ngang, Oy thẳng đứng
+function veVongTron() {
+  const g = gVT, w = kich.vt.w, h = kich.vt.h;
+  if (!w) return;
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
+  const R = Math.max(60, Math.min(w / 2 - 52, h / 2 - 40));   // bán kính ứng với 10 cm; chừa chỗ cho nhãn Ox, Oy
+  const r = R * S.A / A_VONG_TRON;                    // độ dài vectơ quay ứng với A
+
+  // trục toạ độ
+  g.strokeStyle = '#14302f';
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(cx - R - 24, cy); g.lineTo(cx + R + 24, cy); g.stroke();
+  g.beginPath(); g.moveTo(cx, cy + R + 22); g.lineTo(cx, cy - R - 22); g.stroke();
+  nhan(g, 'Ox', cx + R + 30, cy + 14, 'left', '#14302f', 15);
+  nhan(g, 'Oy', cx + 8, cy - R - 16, 'left', '#14302f', 15);
+  nhan(g, 'O', cx - 10, cy + 14, 'right', '#14302f', 15);
+
+  // vòng tròn 10 cm
+  g.strokeStyle = '#8aa5a2';
+  g.lineWidth = 1.5;
+  g.beginPath(); g.arc(cx, cy, R, 0, 2 * PI); g.stroke();
+
+  const theta = omega() * S.t + phi();
+  const tipX = cx + r * Math.cos(theta), tipY = cy - r * Math.sin(theta);
+
+  // hình chiếu lên Ox (đường nét đứt)
+  g.setLineDash([6, 5]);
+  g.strokeStyle = '#d9480f';
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(tipX, tipY); g.lineTo(tipX, cy); g.stroke();
+  g.setLineDash([]);
+  g.fillStyle = '#d9480f';
+  g.beginPath(); g.arc(tipX, cy, 5, 0, 2 * PI); g.fill();
+
+  // vectơ quay
+  g.strokeStyle = '#0b7285';
+  g.lineWidth = 3;
+  g.beginPath(); g.moveTo(cx, cy); g.lineTo(tipX, tipY); g.stroke();
+  g.fillStyle = '#0b7285';
+  g.beginPath(); g.arc(tipX, tipY, 7, 0, 2 * PI); g.fill();
+
+  // cung pha từ 0 đến ωt + φ
+  g.strokeStyle = '#6741d9';
+  g.lineWidth = 2;
+  // góc hiển thị đưa về khoảng (−π; π]; canvas đo góc theo chiều kim đồng hồ nên đổi dấu
+  const gocHien = Math.atan2(Math.sin(theta), Math.cos(theta));
+  g.beginPath();
+  g.arc(cx, cy, 34, 0, -gocHien, gocHien > 0);
+  g.stroke();
+  const vtNhan = viTriNhanPha(gocHien, cx, cy, tipX, tipY);
+  nhan(g, 'ωt+φ', vtNhan.x, vtNhan.y, 'center', '#6741d9', 14);
+}
+
+// Đồ thị theo thời gian trong hai chu kì.
+// Mặc định: li độ x (cm), trục tung cố định −10 … 10 cm.
+// Khi bật v hoặc a: trục tung là giá trị chuẩn hoá x/A, v/(ωA), a/(ω²A), khoảng −1,1 … 1,1.
+let khoaChuGiai = '';
+function capNhatChuGiai(chuan) {
+  const dsach = [[chuan ? 'x/A' : 'x (cm)', '#0b7285', 'solid']];
+  if (chuan && S.hienV) dsach.push(['v/(ωA)', '#d9480f', 'dashed']);
+  if (chuan && S.hienA) dsach.push(['a/(ω²A)', '#6741d9', 'dotted']);
+  const khoa = dsach.map(d => d[0]).join('|');
+  if (khoa === khoaChuGiai) return;
+  khoaChuGiai = khoa;
+  $('chuGiai').innerHTML = dsach.map(d =>
+    '<span><i style="border-top-style:' + d[2] + ';border-top-color:' + d[1] + '"></i>' + d[0] + '</span>').join('');
+}
+function veDoThi() {
+  const g = gDT, w = kich.dt.w, h = kich.dt.h;
+  if (!w) return;
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, w, h);
+  const chuan = S.hienV || S.hienA;
+  const lo = chuan ? -1.1 : -10, hi = chuan ? 1.1 : 10;
+  const x0 = 58, x1 = w - 18, y0 = h - 58, y1 = 26;
+  const tMax = 2 * S.T;
+  const X = t => x0 + t / tMax * (x1 - x0);
+  const Y = v => y0 + (v - lo) / (hi - lo) * (y1 - y0);
+
+  // lưới và nhãn trục tung
+  const mocTrucTung = chuan ? [-1, -0.5, 0, 0.5, 1] : [-10, -5, 0, 5, 10];
+  g.strokeStyle = '#dbe6e4';
+  g.lineWidth = 1;
+  for (const v of mocTrucTung) {
+    g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke();
+    nhan(g, so(v, chuan ? 1 : 0), x0 - 8, Y(v), 'right', '#4c6664', 14);
+  }
+  for (let i = 0; i <= 4; i++) {
+    const t = i * S.T / 2;
+    g.beginPath(); g.moveTo(X(t), y1); g.lineTo(X(t), y0); g.stroke();
+    nhan(g, so(t, 2), X(t), y0 + 16, 'center', '#4c6664', 14);
+  }
+
+  // trục
+  g.strokeStyle = '#14302f';
+  g.lineWidth = 2;
+  g.beginPath(); g.moveTo(x0, y1); g.lineTo(x0, y0); g.lineTo(x1, y0); g.stroke();
+  g.beginPath(); g.moveTo(x0, Y(0)); g.lineTo(x1, Y(0)); g.stroke();
+
+  // tên trục và đơn vị
+  nhan(g, 'Thời gian t (s)', (x0 + x1) / 2, h - 10, 'center', '#14302f', 15);
+  g.save();
+  g.translate(16, (y0 + y1) / 2);
+  g.rotate(-PI / 2);
+  nhan(g, chuan ? 'Giá trị chuẩn hoá (không thứ nguyên)' : 'Li độ x (cm)', 0, 0, 'center', '#14302f', 14);
+  g.restore();
+
+  // đường cong
+  const dinhNet = (ham, mau, nets) => {
+    g.strokeStyle = mau;
+    g.lineWidth = 3;
+    g.setLineDash(nets || []);
+    g.beginPath();
+    for (let i = 0; i <= 400; i++) {
+      const t = tMax * i / 400;
+      const px = X(t), py = Y(ham(t));
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke();
+    g.setLineDash([]);
+  };
+  const hamX = chuan ? (t => liDo(t) / S.A) : (t => liDo(t));
+  dinhNet(hamX, '#0b7285');
+  if (S.hienV) dinhNet(t => vanToc(t) / (omega() * S.A), '#d9480f', [9, 5]);
+  if (S.hienA) dinhNet(t => giaToc(t) / (omega() * omega() * S.A), '#6741d9', [3, 4]);
+
+  // vị trí hiện tại
+  const px = X(S.t);
+  g.strokeStyle = '#14302f';
+  g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(px, y1); g.lineTo(px, y0); g.stroke();
+  const dot = (ham, mau) => {
+    g.fillStyle = mau;
+    g.beginPath(); g.arc(px, Y(ham(S.t)), 6, 0, 2 * PI); g.fill();
+  };
+  dot(hamX, '#0b7285');
+  if (S.hienV) dot(t => vanToc(t) / (omega() * S.A), '#d9480f');
+  if (S.hienA) dot(t => giaToc(t) / (omega() * omega() * S.A), '#6741d9');
+
+  capNhatChuGiai(chuan);
+}
+
+function apDungKichThuoc() {
+  kich.vt = chinhCanvas(cVT, gVT);
+  kich.dt = chinhCanvas(cDT, gDT);
+  veTatCa();
+}
+
+function veTatCa() {
+  veVongTron();
+  veDoThi();
+}
+
+/* ========== HIỂN THỊ SỐ ========== */
+function capNhatSo() {
+  const x = liDo(S.t), v = vanToc(S.t), a = giaToc(S.t);
+  $('tt-x').textContent = so(x, 2) + ' cm';
+  $('tt-pha').textContent = so(omega() * S.t + phi(), 2) + ' rad';
+  $('tt-v').textContent = so(v, 2) + ' cm/s';
+  $('tt-a').textContent = so(a, 2) + ' cm/s²';
+  $('ot').textContent = so(S.t, 2) + ' s';
+  $('thong-so').innerHTML =
+    'ω = 2π/T = ' + so(omega(), 2) + ' rad/s; biên độ A = ' + so(S.A, 1) + ' cm; ' +
+    'vận tốc cực đại v<sub>max</sub> = ωA = ' + so(omega() * S.A, 2) + ' cm/s; ' +
+    'gia tốc cực đại a<sub>max</sub> = ω²A = ' + so(omega() * omega() * S.A, 2) + ' cm/s²; φ = ' + phiChu(S.k) + '.';
+}
+
+function capNhatDieuKhien() {
+  $('ha').value = S.A;
+  $('oa').textContent = so(S.A, 1) + ' cm';
+  $('hT').value = S.T;
+  $('oT').textContent = so(S.T, 1) + ' s';
+  $('hphi').value = S.k;
+  $('ophi').textContent = phiChu(S.k) + ' rad';
+  const tua = $('tua');
+  tua.max = String(2 * S.T);
+  tua.value = String(S.t);
+  $('btn-phat').textContent = S.dangPhat ? 'Tạm dừng' : 'Phát';
+  $('btn-phat').setAttribute('aria-pressed', S.dangPhat ? 'true' : 'false');
+  $('hop-v').checked = S.hienV;
+  $('hop-a').checked = S.hienA;
+}
+
+function capNhatTatCa() {
+  if (S.t > 2 * S.T) S.t = S.t % (2 * S.T);
+  capNhatDieuKhien();
+  capNhatSo();
+  veTatCa();
+}
+
+/* ========== SỰ KIỆN ========== */
+$('ha').addEventListener('input', e => {
+  S.A = Math.round(parseFloat(e.target.value) * 10) / 10;
+  capNhatTatCa();
+});
+$('hT').addEventListener('input', e => {
+  S.T = Math.round(parseFloat(e.target.value) * 10) / 10;
+  capNhatTatCa();
+});
+$('hphi').addEventListener('input', e => {
+  S.k = parseInt(e.target.value, 10);
+  capNhatTatCa();
+});
+$('tua').addEventListener('input', e => {
+  S.t = parseFloat(e.target.value);
+  capNhatTatCa();
+});
+$('btn-phat').addEventListener('click', () => {
+  S.dangPhat = !S.dangPhat;
+  capNhatDieuKhien();
+});
+$('btn-dat-lai').addEventListener('click', () => {
+  S.A = MAC_DINH.A; S.T = MAC_DINH.T; S.k = MAC_DINH.k;
+  S.t = 0; S.dangPhat = false; S.hienV = false; S.hienA = false;
+  capNhatTatCa();
+});
+$('hop-v').addEventListener('change', e => { S.hienV = e.target.checked; veDoThi(); });
+$('hop-a').addEventListener('change', e => { S.hienA = e.target.checked; veDoThi(); });
+
+// Phím cách: phát hoặc tạm dừng
+document.addEventListener('keydown', e => {
+  const loai = e.target.tagName;
+  if (e.code === 'Space' && !['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA', 'A'].includes(loai)) {
+    e.preventDefault();
+    S.dangPhat = !S.dangPhat;
+    capNhatDieuKhien();
+  }
+});
+
+// Kéo trên đồ thị để tua thời gian
+function tDuTu(e) {
+  const r = cDT.getBoundingClientRect();
+  const x0 = 58, x1 = kich.dt.w - 18;
+  const frac = Math.min(1, Math.max(0, (e.clientX - r.left - x0) / (x1 - x0)));
+  return frac * 2 * S.T;
+}
+cDT.addEventListener('pointerdown', e => {
+  S.keo = true;
+  S.dangPhat = false;
+  cDT.setPointerCapture(e.pointerId);
+  S.t = tDuTu(e);
+  capNhatTatCa();
+});
+cDT.addEventListener('pointermove', e => {
+  if (!S.keo) return;
+  S.t = tDuTu(e);
+  capNhatTatCa();
+});
+function ketThucKeo() { S.keo = false; }
+cDT.addEventListener('pointerup', ketThucKeo);
+cDT.addEventListener('pointercancel', ketThucKeo);
+
+window.addEventListener('resize', apDungKichThuoc);
+
+/* ========== VÒNG LẶP ========== */
+let lanTruoc = performance.now();
+function khungHinh(now) {
+  const dt = Math.min(0.05, (now - lanTruoc) / 1000);
+  lanTruoc = now;
+  if (S.dangPhat) {
+    S.t += dt;
+    if (S.t >= 2 * S.T) S.t -= 2 * S.T;   // lặp lại sau hai chu kì
+    $('tua').value = String(S.t);
+  }
+  capNhatSo();
+  veTatCa();
+  requestAnimationFrame(khungHinh);
+}
+
+/* ========== KHỞI ĐỘNG ========== */
+apDungKichThuoc();
+capNhatTatCa();
+requestAnimationFrame(khungHinh);
+</script>
+</body>
+</html>

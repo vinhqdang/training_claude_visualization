@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dòng thời gian: Việt Nam 1945 – 1975</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Riêng cho dòng thời gian ---- */
+.dieu-khien{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dieu-khien .nhan{font-weight:600;margin-right:4px}
+.loai-mau{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+[hidden]{display:none!important}
+.dieu-khien .nhan{white-space:nowrap}
+#truc{height:548px}
+.danh-sach{max-height:300px;overflow:auto;padding-right:4px}
+.cham{cursor:pointer}
+.cham:focus-visible .vong{stroke:var(--vang);stroke-width:4}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:14px;font-weight:600}
+.the-ngay{font-size:18px;font-weight:700;color:var(--bang2)}
+.the-ten{font-size:22px;font-weight:700;line-height:1.3;margin:6px 0}
+.ds-doc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ds-doc button{width:100%;text-align:left;display:block;background:#fff;color:var(--muc);border-color:var(--vien);font-weight:500}
+.ds-doc button[aria-pressed=true]{background:var(--bang);color:#fff;border-color:var(--bang)}
+.ds-doc .ngay{font-weight:700}
+.ds-doc button[aria-pressed=true] .ngay{color:#fff!important}
+.tro ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.tro li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--vien);border-radius:10px;padding:8px 10px;background:#fff}
+.tro .mo-ta{font-size:14px;color:var(--mo)}
+.tro .nut-doi{display:flex;gap:6px}
+.tro .nut-doi button{min-width:64px;padding:6px 10px}
+.tro li.dung{border-color:var(--luc);background:#ebfbee}
+.tro li.sai{border-color:var(--nhan);background:#fff4e6}
+.ket-qua{font-weight:600;min-height:1.6em;margin:10px 0 0}
+.nut-tro{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chu-y{font-size:14px;color:var(--mo);margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><h1>Dòng thời gian: Việt Nam 1945 – 1975</h1><p>Lịch sử 12 · Đặt các sự kiện đúng tỉ lệ thời gian để thấy nhịp của hai cuộc kháng chiến</p></header>
+<main>
+  <section class="khung">
+    <h2>Trục thời gian</h2>
+    <div class="dieu-khien">
+      <span class="nhan">Hiển thị:</span>
+      <button type="button" class="loc" data-loai="Quân sự" aria-pressed="true"><span class="loai-mau" style="background:#c92a2a"></span>Quân sự</button>
+      <button type="button" class="loc" data-loai="Chính trị" aria-pressed="true"><span class="loai-mau" style="background:#1864ab"></span>Chính trị</button>
+      <button type="button" class="loc" data-loai="Ngoại giao" aria-pressed="true"><span class="loai-mau" style="background:#2b8a3e"></span>Ngoại giao</button>
+      <button type="button" id="phong-to" class="chi-rong">Phóng to</button>
+      <button type="button" id="thu-nho" class="chi-rong">Thu nhỏ</button>
+      <button type="button" id="dat-lai">Đặt lại</button>
+      <label class="chi-rong" style="display:flex;align-items:center;gap:14px;margin:0;flex:1;min-width:240px"><span class="nhan" style="white-space:nowrap;flex:none">Di chuyển</span><input type="range" id="thanh-cuon" min="0" max="100" value="0" step="1" style="height:44px"></label>
+    </div>
+    <p class="chu-y chi-rong" style="margin:8px 0 6px">Kéo trục để di chuyển, bấm chấm để xem thẻ. Sự kiện quá sát nhau chỉ hiện chấm; hãy phóng to để thấy nhãn.</p>
+    <div class="cuon" id="vung-truc">
+      <svg id="truc" role="img" aria-label="Trục thời gian từ năm 1945 đến năm 1975 có các sự kiện được đánh dấu"></svg>
+    </div>
+  </section>
+
+  <div class="hai-cot">
+    <section class="khung" aria-live="polite">
+      <h2>Thẻ chi tiết</h2>
+      <div class="the-ngay" id="the-ngay"></div>
+      <span class="chip" id="the-loai"></span>
+      <h3 class="the-ten" id="the-ten" style="font-size:22px;margin:6px 0"></h3>
+      <p id="the-yn" style="margin:0 0 10px"></p>
+      <p class="chu-y" id="the-stt"></p>
+      <div class="nut">
+        <button type="button" id="truoc">Trước</button>
+        <button type="button" id="sau">Sau</button>
+      </div>
+      <p class="chu-y">Có thể dùng phím mũi tên ← và → để chuyển thẻ.</p>
+    </section>
+
+    <section class="khung">
+      <h2>Danh sách sự kiện</h2>
+      <ol class="ds-doc danh-sach" id="ds-doc"></ol>
+    </section>
+  </div>
+
+  <section class="khung tro" aria-labelledby="tieu-de-tro">
+      <h2 id="tieu-de-tro">Trò chơi: Sắp xếp</h2>
+      <p style="margin:0 0 10px">Năm sự kiện được chọn ngẫu nhiên. Dùng nút Lên, Xuống để xếp theo thứ tự thời gian từ sớm đến muộn, rồi bấm Kiểm tra.</p>
+      <ol id="ds-tro"></ol>
+      <div class="nut-tro">
+        <button type="button" class="chinh" id="kiem-tra">Kiểm tra</button>
+        <button type="button" id="choi-lai">Chơi lại</button>
+      </div>
+      <p class="ket-qua" id="ket-qua" aria-live="polite"></p>
+    </section>
+
+  <section class="khung nen2"><h2>Nhiệm vụ học tập</h2><div class="poe">
+    <div><h3>Dự đoán</h3><p>Theo em, sau Hiệp định Giơ-ne-vơ (21/7/1954), cuộc kháng chiến chống xâm lược chuyển sang giai đoạn nào? Vì sao em nghĩ như vậy?</p></div>
+    <div><h3>Quan sát</h3><p>Bỏ chọn “Chính trị” và “Ngoại giao”, rồi xem giai đoạn 1945–1946 trong danh sách. Có bao nhiêu sự kiện dồn trong khoảng thời gian này? <span class="chi-rong">Phóng to trục: nhãn nào không hiện ra khi thu nhỏ?</span></p></div>
+    <div><h3>Giải thích</h3><p>Chọn một sự kiện quân sự và một sự kiện ngoại giao gần nhau nhất về thời gian. Hai sự kiện đó có cùng phục vụ một mục tiêu không? Giải thích bằng ý nghĩa ghi trong thẻ.</p></div>
+  </div></section>
+
+  <details><summary>Giới hạn của mô hình</summary>
+    <ul>
+      <li>Trục chỉ thể hiện mốc ngày. Nó không thay thế được diễn biến, bối cảnh và nguyên nhân của từng giai đoạn.</li>
+      <li>Ba loại Quân sự, Chính trị, Ngoại giao là cách phân loại giản lược. Một sự kiện thường có nhiều khía cạnh cùng lúc.</li>
+      <li>Ranh giới hai dải nền được đặt ở ngày 21/7/1954 để gắn với Hiệp định Giơ-ne-vơ. Giáo viên có thể chọn cách phân kì khác.</li>
+      <li>Bộ 20 sự kiện chỉ là lựa chọn minh hoạ, không đầy đủ. Hãy đối chiếu với sách giáo khoa trước khi dùng trên lớp.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+
+<script>
+(function () {
+'use strict';
+
+/* ==== DỮ LIỆU: giáo viên có thể sửa ở đây (ngày dạng d/m/yyyy) ==== */
+const SU_KIEN = [
+  {ngay:'19/8/1945', ten:'Tổng khởi nghĩa thắng lợi ở Hà Nội', loai:'Chính trị', yNghia:'Tạo đà cho khởi nghĩa giành chính quyền trong cả nước.'},
+  {ngay:'2/9/1945', ten:'Tuyên ngôn Độc lập', loai:'Chính trị', yNghia:'Chủ tịch Hồ Chí Minh khai sinh nước Việt Nam Dân chủ Cộng hoà.'},
+  {ngay:'23/9/1945', ten:'Nam Bộ kháng chiến', loai:'Quân sự', yNghia:'Nhân dân Nam Bộ đứng lên khi thực dân Pháp trở lại xâm lược.'},
+  {ngay:'6/1/1946', ten:'Tổng tuyển cử đầu tiên', loai:'Chính trị', yNghia:'Cử tri cả nước bầu Quốc hội khoá I.'},
+  {ngay:'6/3/1946', ten:'Hiệp định Sơ bộ', loai:'Ngoại giao', yNghia:'Hoà hoãn với Pháp để có thêm thời gian chuẩn bị lực lượng.'},
+  {ngay:'19/12/1946', ten:'Toàn quốc kháng chiến', loai:'Quân sự', yNghia:'Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến.'},
+  {ngay:'7/10/1947', ten:'Chiến dịch Việt Bắc bắt đầu', loai:'Quân sự', yNghia:'Làm phá sản chiến lược đánh nhanh thắng nhanh của Pháp.'},
+  {ngay:'16/9/1950', ten:'Chiến dịch Biên giới bắt đầu', loai:'Quân sự', yNghia:'Quân đội ta giành thế chủ động trên chiến trường chính Bắc Bộ.'},
+  {ngay:'11/2/1951', ten:'Đại hội đại biểu lần thứ II của Đảng', loai:'Chính trị', yNghia:'Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam.'},
+  {ngay:'7/5/1954', ten:'Chiến thắng Điện Biên Phủ', loai:'Quân sự', yNghia:'Đập tan tập đoàn cứ điểm mạnh nhất của Pháp ở Đông Dương.'},
+  {ngay:'21/7/1954', ten:'Hiệp định Giơ-ne-vơ về Đông Dương', loai:'Ngoại giao', yNghia:'Các nước tham dự cam kết tôn trọng các quyền dân tộc cơ bản của Việt Nam, Lào, Cam-pu-chia.'},
+  {ngay:'17/1/1960', ten:'Đồng khởi ở Bến Tre', loai:'Quân sự', yNghia:'Mở đầu cao trào Đồng khởi, chuyển cách mạng miền Nam sang thế tiến công.'},
+  {ngay:'20/12/1960', ten:'Mặt trận Dân tộc Giải phóng miền Nam Việt Nam ra đời', loai:'Chính trị', yNghia:'Đoàn kết các lực lượng yêu nước ở miền Nam.'},
+  {ngay:'2/1/1963', ten:'Chiến thắng Ấp Bắc', loai:'Quân sự', yNghia:'Mở ra khả năng đánh bại chiến lược Chiến tranh đặc biệt.'},
+  {ngay:'18/8/1965', ten:'Chiến thắng Vạn Tường', loai:'Quân sự', yNghia:'Mở ra khả năng đánh bại chiến lược Chiến tranh cục bộ.'},
+  {ngay:'30/1/1968', ten:'Tổng tiến công và nổi dậy Xuân Mậu Thân bắt đầu', loai:'Quân sự', yNghia:'Làm lung lay ý chí xâm lược của Mỹ, buộc Mỹ xuống thang chiến tranh.'},
+  {ngay:'18/12/1972', ten:'Trận Điện Biên Phủ trên không bắt đầu', loai:'Quân sự', yNghia:'Mười hai ngày đêm đánh bại cuộc tập kích chiến lược bằng B-52.'},
+  {ngay:'27/1/1973', ten:'Hiệp định Pa-ri', loai:'Ngoại giao', yNghia:'Mỹ cam kết rút quân, tôn trọng các quyền dân tộc cơ bản của Việt Nam.'},
+  {ngay:'4/3/1975', ten:'Chiến dịch Tây Nguyên bắt đầu', loai:'Quân sự', yNghia:'Mở đầu cuộc Tổng tiến công và nổi dậy Xuân 1975.'},
+  {ngay:'30/4/1975', ten:'Chiến dịch Hồ Chí Minh toàn thắng', loai:'Quân sự', yNghia:'Giải phóng hoàn toàn miền Nam, thống nhất đất nước.'}
+];
+const GIAI_DOAN = [
+  {ten:'Kháng chiến chống thực dân Pháp', tu:'1/1/1945', den:'21/7/1954', nen:'#fff4e6'},
+  {ten:'Kháng chiến chống Mỹ, cứu nước', tu:'21/7/1954', den:'31/12/1975', nen:'#e7f5ff'}
+];
+const MAU_LOAI = {'Quân sự':'#c92a2a', 'Chính trị':'#1864ab', 'Ngoại giao':'#2b8a3e'};
+const NAM_DAU = 1945, NAM_CUOI = 1975;
+
+/* ==== Hằng số bố cục (px) ==== */
+const LE = 26;            // lề hai đầu trục
+const RONG_NHAN = 230;    // chiều rộng thẻ nhãn
+const CAO_NHAN = 72;      // chiều cao thẻ nhãn (ngày + tối đa 2 dòng)
+const CACH_LAN = 78;      // khoảng cách giữa các tầng nhãn
+const CACH_NHAN = 8;      // khoảng hở tối thiểu giữa hai nhãn
+const GAP_TRUC = 18;      // khoảng từ trục đến nhãn
+const TRUC_Y = 280;       // toạ độ y của trục thời gian
+const CAO_KHUNG = 548;    // chiều cao khung SVG
+const SO_TANG = 3;        // số tầng nhãn mỗi phía
+const PHONG_TO_MAX = 12;
+
+/* ==== Chuyển ngày sang số ngày để tính vị trí ==== */
+function ngayThanhSo(chuoi) {
+  const [d, m, y] = chuoi.split('/').map(Number);
+  return Date.UTC(y, m - 1, d) / 86400000;
+}
+const T_DAU = ngayThanhSo('1/1/' + NAM_DAU);
+const T_CUOI = ngayThanhSo('31/12/' + NAM_CUOI);
+SU_KIEN.forEach(e => { e.t = ngayThanhSo(e.ngay); });
+const DS = [...SU_KIEN].sort((a, b) => a.t - b.t);
+GIAI_DOAN.forEach(g => { g.t1 = ngayThanhSo(g.tu); g.t2 = ngayThanhSo(g.den); });
+
+/* ==== Trạng thái ==== */
+const trangThai = {
+  loc: new Set(Object.keys(MAU_LOAI)),
+  chon: 0,        // chỉ số trong DS
+  phongTo: 1,
+  lech: 0         // độ lệch cuộn theo px
+};
+
+const $ = id => document.getElementById(id);
+const svg = $('truc');
+const ctxDo = document.createElement('canvas').getContext('2d');
+const FONT_NHAN = '15px "Be Vietnam Pro", system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+ctxDo.font = FONT_NHAN;
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function bang(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+function rongKhung() { return Math.max(300, svg.parentElement.clientWidth); }
+function pxMoiNgay(w) { return (w - 2 * LE) / (T_CUOI - T_DAU) * trangThai.phongTo; }
+function toaDoX(t, w) { return LE + (t - T_DAU) * pxMoiNgay(w) - trangThai.lech; }
+function lechToiDa(w) { return (w - 2 * LE) * (trangThai.phongTo - 1); }
+function dsDangHien() { return DS.filter(e => trangThai.loc.has(e.loai)); }
+
+/* Chia dòng theo độ đo thật của trình duyệt */
+function chiaDong(chuoi, rongToiDa) {
+  const tu = chuoi.split(' ');
+  const dong = [];
+  let cur = '';
+  tu.forEach(w => {
+    const thu = cur ? cur + ' ' + w : w;
+    if (!cur || ctxDo.measureText(thu).width <= rongToiDa) { cur = thu; }
+    else { dong.push(cur); cur = w; }
+  });
+  if (cur) dong.push(cur);
+  return dong;
+}
+
+/* Xếp nhãn: nhãn không được đè nhau, và nét dẫn không đi xuyên nhãn khác */
+function xepNhan(w) {
+  const hien = dsDangHien()
+    .map(e => ({e, x: toaDoX(e.t, w)}))
+    .filter(o => o.x >= 12 && o.x <= w - 12)
+    .sort((a, b) => a.x - b.x);
+  const daXep = {tren: [], duoi: []};
+  const ketQua = [];
+  hien.forEach((o, i) => {
+    const thuTu = i % 2 === 0 ? ['tren', 'duoi'] : ['duoi', 'tren'];
+    let xong = false;
+    for (const phia of thuTu) {
+      for (let tang = 0; tang < SO_TANG && !xong; tang++) {
+        const trai = Math.min(o.x, w - RONG_NHAN - 4);
+        const phai = trai + RONG_NHAN;
+        const hopLe = daXep[phia].every(r => {
+          if (r.tang === tang && r.trai < phai + CACH_NHAN && trai < r.phai + CACH_NHAN) return false;
+          if (r.tang < tang && r.trai <= o.x && o.x <= r.phai) return false;
+          if (r.tang > tang && trai <= r.x && r.x <= phai) return false;
+          return true;
+        });
+        if (hopLe) {
+          daXep[phia].push({tang, trai, phai, x: o.x});
+          ketQua.push({e: o.e, x: o.x, phia, tang, trai});
+          xong = true;
+        }
+      }
+    }
+    if (!xong) ketQua.push({e: o.e, x: o.x, phia: null});
+  });
+  return ketQua;
+}
+
+function veTruc() {
+  const w = rongKhung();
+  const lechMax = lechToiDa(w);
+  trangThai.lech = bang(trangThai.lech, 0, lechMax);
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', CAO_KHUNG);
+  svg.setAttribute('viewBox', `0 0 ${w} ${CAO_KHUNG}`);
+  const mau = MAU_LOAI;
+  let s = '';
+
+  /* Dải nền giai đoạn */
+  GIAI_DOAN.forEach(g => {
+    const x1 = bang(toaDoX(g.t1, w), 0, w), x2 = bang(toaDoX(g.t2, w), 0, w);
+    if (x2 <= x1) return;
+    s += `<rect x="${x1}" y="0" width="${x2 - x1}" height="${CAO_KHUNG}" fill="${g.nen}"/>`;
+    s += `<text x="${x1 + 8}" y="24" font-size="15" font-weight="700" fill="#14302f">${esc(g.ten)}</text>`;
+  });
+
+  /* Trục và mốc năm */
+  const pxNam = pxMoiNgay(w) * 365.25;
+  const buoc = pxNam >= 50 ? 1 : (pxNam >= 20 ? 5 : 10);
+  s += `<line x1="0" y1="${TRUC_Y}" x2="${w}" y2="${TRUC_Y}" stroke="#14302f" stroke-width="2"/>`;
+  for (let nam = NAM_DAU; nam <= NAM_CUOI; nam++) {
+    if ((nam - NAM_DAU) % buoc !== 0) continue;
+    const x = toaDoX(ngayThanhSo('1/1/' + nam), w);
+    if (x < -30 || x > w + 30) continue;
+    s += `<line x1="${x}" y1="${TRUC_Y - 6}" x2="${x}" y2="${TRUC_Y + 6}" stroke="#14302f" stroke-width="2"/>`;
+    s += `<text x="${x}" y="${CAO_KHUNG - 6}" font-size="14" text-anchor="middle" fill="#4c6664">${nam}</text>`;
+  }
+
+  /* Nét dẫn và nhãn */
+  const xep = xepNhan(w);
+  xep.forEach(it => {
+    if (it.phia === null) return;
+    const dayNhan = it.phia === 'tren' ? TRUC_Y - GAP_TRUC - it.tang * CACH_LAN - CAO_NHAN : TRUC_Y + GAP_TRUC + it.tang * CACH_LAN;
+    const mepNoi = it.phia === 'tren' ? dayNhan + CAO_NHAN : dayNhan;
+    s += `<line x1="${it.x}" y1="${TRUC_Y}" x2="${it.x}" y2="${mepNoi}" stroke="${mau[it.e.loai]}" stroke-width="1.5"/>`;
+  });
+  xep.forEach(it => {
+    if (it.phia === null) return;
+    const dayNhan = it.phia === 'tren' ? TRUC_Y - GAP_TRUC - it.tang * CACH_LAN - CAO_NHAN : TRUC_Y + GAP_TRUC + it.tang * CACH_LAN;
+    const dong = chiaDong(it.e.ten, RONG_NHAN - 16).slice(0, 2);
+    let chuThich = `<text x="${it.trai + 8}" y="${dayNhan + 20}" font-size="15" font-weight="700" fill="${mau[it.e.loai]}">${esc(it.e.ngay)}</text>`;
+    dong.forEach((d, j) => {
+      chuThich += `<text x="${it.trai + 8}" y="${dayNhan + 40 + j * 18}" font-size="15" fill="#14302f">${esc(d)}</text>`;
+    });
+    s += `<rect x="${it.trai}" y="${dayNhan}" width="${RONG_NHAN}" height="${CAO_NHAN}" rx="6" fill="#fff" stroke="${mau[it.e.loai]}" stroke-width="1.5"/>${chuThich}`;
+  });
+
+  /* Chấm sự kiện (bấm được, dùng được bằng bàn phím) */
+  xep.forEach(it => {
+    const idx = DS.indexOf(it.e);
+    const chon = idx === trangThai.chon;
+    const r = chon ? 9 : 6;
+    s += `<g class="cham" tabindex="0" role="button" data-i="${idx}" aria-label="${esc(it.e.ngay + ': ' + it.e.ten)}">` +
+         `<title>${esc(it.e.ngay + ': ' + it.e.ten)}</title>` +
+         (chon ? `<circle class="vong" cx="${it.x}" cy="${TRUC_Y}" r="13" fill="none" stroke="#14302f" stroke-width="2"/>` : '') +
+         `<circle cx="${it.x}" cy="${TRUC_Y}" r="${r}" fill="${mau[it.e.loai]}" stroke="#fff" stroke-width="2"/>` +
+         `<circle cx="${it.x}" cy="${TRUC_Y}" r="22" fill="transparent"/></g>`;
+  });
+  svg.innerHTML = s;
+  veDanhSachDoc(w);
+}
+
+/* Bản dọc cho màn hình hẹp: danh sách bấm được */
+function veDanhSachDoc() {
+  const ds = $('ds-doc');
+  ds.innerHTML = dsDangHien().map(e => {
+    const idx = DS.indexOf(e);
+    const chon = idx === trangThai.chon;
+    return `<li><button type="button" data-i="${idx}" aria-pressed="${chon}">` +
+      `<span class="ngay" style="color:${MAU_LOAI[e.loai]}">${esc(e.ngay)}</span> · ${esc(e.ten)}</button></li>`;
+  }).join('');
+}
+
+function veThe() {
+  const danh = dsDangHien();
+  const e = DS[trangThai.chon];
+  const k = danh.indexOf(e);
+  $('the-ngay').textContent = 'Ngày ' + e.ngay;
+  $('the-loai').textContent = e.loai;
+  $('the-loai').style.background = MAU_LOAI[e.loai];
+  $('the-ten').textContent = e.ten;
+  $('the-yn').textContent = 'Ý nghĩa: ' + e.yNghia;
+  $('the-stt').textContent = `Sự kiện thứ ${k + 1} trong ${danh.length} sự kiện đang hiển thị`;
+  $('truoc').disabled = k <= 0;
+  $('sau').disabled = k >= danh.length - 1;
+}
+
+function chonSuKien(idx) {
+  trangThai.chon = idx;
+  veTatCa();
+}
+
+function chuyenSuKien(buoc) {
+  const danh = dsDangHien();
+  let k = danh.indexOf(DS[trangThai.chon]) + buoc;
+  k = bang(k, 0, danh.length - 1);
+  trangThai.chon = DS.indexOf(danh[k]);
+  veTatCa();
+}
+
+function veTatCa() {
+  veTruc();
+  veThe();
+  $('thanh-cuon').value = trangThai.lech > 0 ? Math.round(trangThai.lech / lechToiDa(rongKhung()) * 100) : 0;
+  $('thanh-cuon').disabled = lechToiDa(rongKhung()) <= 0;
+}
+
+/* Đảm bảo sự kiện đang chọn luôn nằm trong bộ lọc */
+function baoDamChon() {
+  const danh = dsDangHien();
+  if (!danh.includes(DS[trangThai.chon])) trangThai.chon = DS.indexOf(danh[0]);
+}
+
+/* ==== Phóng to, thu nhỏ, cuộn ==== */
+function doiPhongTo(heSo) {
+  const w = rongKhung();
+  const pxCu = pxMoiNgay(w);
+  const tamNgay = T_DAU + (w / 2 - LE + trangThai.lech) / pxCu;
+  trangThai.phongTo = bang(trangThai.phongTo * heSo, 1, PHONG_TO_MAX);
+  const pxMoi = pxMoiNgay(w);
+  trangThai.lech = LE + (tamNgay - T_DAU) * pxMoi - w / 2;
+  trangThai.lech = bang(trangThai.lech, 0, lechToiDa(w));
+  veTatCa();
+}
+
+$('phong-to').addEventListener('click', () => doiPhongTo(1.6));
+$('thu-nho').addEventListener('click', () => doiPhongTo(1 / 1.6));
+$('thanh-cuon').addEventListener('input', e => {
+  trangThai.lech = lechToiDa(rongKhung()) * Number(e.target.value) / 100;
+  veTruc();
+});
+$('dat-lai').addEventListener('click', () => {
+  trangThai.loc = new Set(Object.keys(MAU_LOAI));
+  trangThai.phongTo = 1;
+  trangThai.lech = 0;
+  trangThai.chon = 0;
+  document.querySelectorAll('.loc').forEach(b => b.setAttribute('aria-pressed', 'true'));
+  veTatCa();
+});
+
+/* Kéo trục bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt) */
+let keo = null, lucVuaKeo = 0;
+svg.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  keo = {x: e.clientX, lech: trangThai.lech, daKeo: false};
+});
+window.addEventListener('pointermove', e => {
+  if (!keo) return;
+  const dx = e.clientX - keo.x;
+  if (Math.abs(dx) > 4) keo.daKeo = true;
+  if (keo.daKeo) {
+    trangThai.lech = bang(keo.lech - dx, 0, lechToiDa(rongKhung()));
+    veTruc();
+    $('thanh-cuon').value = Math.round(trangThai.lech / lechToiDa(rongKhung()) * 100) || 0;
+  }
+});
+window.addEventListener('pointerup', () => {
+  if (keo && keo.daKeo) lucVuaKeo = performance.now();
+  keo = null;
+});
+
+/* Chọn sự kiện bằng chấm */
+svg.addEventListener('click', e => {
+  if (performance.now() - lucVuaKeo < 300) return;
+  const g = e.target.closest('.cham');
+  if (g) chonSuKien(Number(g.dataset.i));
+});
+svg.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const g = e.target.closest && e.target.closest('.cham');
+  if (g) { e.preventDefault(); chonSuKien(Number(g.dataset.i)); }
+});
+
+/* Lọc theo loại */
+document.querySelectorAll('.loc').forEach(b => {
+  b.addEventListener('click', () => {
+    const loai = b.dataset.loai;
+    const dang = trangThai.loc.has(loai);
+    if (dang && trangThai.loc.size === 1) return;   // luôn giữ ít nhất một loại
+    dang ? trangThai.loc.delete(loai) : trangThai.loc.add(loai);
+    b.setAttribute('aria-pressed', String(!dang));
+    baoDamChon();
+    veTatCa();
+  });
+});
+
+/* Danh sách bản dọc */
+$('ds-doc').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]');
+  if (b) chonSuKien(Number(b.dataset.i));
+});
+
+/* Thẻ chi tiết */
+$('truoc').addEventListener('click', () => chuyenSuKien(-1));
+$('sau').addEventListener('click', () => chuyenSuKien(1));
+document.addEventListener('keydown', e => {
+  if (e.target.matches && e.target.matches('input, select, textarea')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); chuyenSuKien(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); chuyenSuKien(1); }
+});
+
+/* ==== Trò chơi sắp xếp ==== */
+let dsTro = [];      // chỉ số DS đang xếp
+let dungTro = [];    // thứ tự đúng
+let daKiemTra = false;
+
+function xaoMang(m) {
+  for (let i = m.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [m[i], m[j]] = [m[j], m[i]];
+  }
+  return m;
+}
+function choiLaiTro() {
+  const cacChiSo = xaoMang(DS.map((_, i) => i)).slice(0, 5);
+  dungTro = [...cacChiSo].sort((a, b) => a - b);
+  let xao = xaoMang([...cacChiSo]);
+  while (xao.every((v, i) => v === dungTro[i])) xao = xaoMang([...cacChiSo]);
+  dsTro = xao;
+  daKiemTra = false;
+  $('ket-qua').textContent = '';
+  veTro();
+}
+function veTro() {
+  $('ds-tro').innerHTML = dsTro.map((idx, i) => {
+    const e = DS[idx];
+    let lop = '';
+    if (daKiemTra) lop = dungTro[i] === idx ? 'dung' : 'sai';
+    const hienNgay = daKiemTra ? ` <span class="mo-ta">(${esc(e.ngay)})</span>` : '';
+    return `<li class="${lop}" data-vt="${i}"><div><b>${esc(e.ten)}</b>${hienNgay}` +
+      `<div class="mo-ta">${esc(e.yNghia)}</div></div>` +
+      `<div class="nut-doi">` +
+      `<button type="button" data-huong="-1" aria-label="Đưa lên: ${esc(e.ten)}" ${daKiemTra || i === 0 ? 'disabled' : ''}>Lên</button>` +
+      `<button type="button" data-huong="1" aria-label="Đưa xuống: ${esc(e.ten)}" ${daKiemTra || i === dsTro.length - 1 ? 'disabled' : ''}>Xuống</button>` +
+      `</div></li>`;
+  }).join('');
+}
+$('ds-tro').addEventListener('click', e => {
+  const b = e.target.closest('button[data-huong]');
+  if (!b || daKiemTra) return;
+  const i = Number(b.closest('li').dataset.vt);
+  const j = i + Number(b.dataset.huong);
+  [dsTro[i], dsTro[j]] = [dsTro[j], dsTro[i]];
+  veTro();
+});
+$('kiem-tra').addEventListener('click', () => {
+  if (daKiemTra) return;
+  daKiemTra = true;
+  const diem = dsTro.filter((v, i) => v === dungTro[i]).length;
+  let thongBao = `Đúng ${diem} / ${dsTro.length} vị trí.`;
+  if (diem === dsTro.length) {
+    thongBao += ' Em xếp đúng toàn bộ thứ tự.';
+  } else {
+    thongBao += ' Thứ tự đúng: ' + dungTro.map(idx => DS[idx].ngay + ' ' + DS[idx].ten).join('; ') + '.';
+  }
+  veTro();
+  $('ket-qua').textContent = thongBao;
+});
+$('choi-lai').addEventListener('click', choiLaiTro);
+
+/* ==== Khởi động và vẽ lại khi đổi kích thước ==== */
+const hep = window.matchMedia('(max-width: 640px)');
+function apDungCheDo() {
+  const la_hep = hep.matches;
+  svg.parentElement.hidden = la_hep;
+  document.querySelectorAll('.chi-rong').forEach(el => { el.hidden = la_hep; });
+  veTatCa();
+}
+let dangVe = false;
+window.addEventListener('resize', () => {
+  if (dangVe) return;
+  dangVe = true;
+  requestAnimationFrame(() => { dangVe = false; apDungCheDo(); });
+});
+hep.addEventListener ? hep.addEventListener('change', apDungCheDo) : hep.addListener(apDungCheDo);
+
+choiLaiTro();
+apDungCheDo();
+})();
+</script>
+</body>
+</html>

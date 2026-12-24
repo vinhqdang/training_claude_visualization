@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hình chóp S.ABCD và thiết diện song song với đáy</title>
+<style>
+:root{--bang:#0f3d3e;--bang2:#17595a;--nen:#fff;--nen2:#eef4f3;--muc:#14302f;--mo:#4c6664;--vien:#c9d8d6;--nhan:#d9480f;--vang:#f2b705;--xanh:#0b7285;--tim:#6741d9;--luc:#2b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+header{background:var(--bang);color:#fff;padding:20px max(16px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:clamp(24px,3.4vw,36px);line-height:1.15}
+header p{margin:6px 0 0;color:#d5e6e4}
+main{max-width:1200px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px}
+.hai-cot{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.hai-cot{grid-template-columns:minmax(0,1fr)}}
+.khung{border:1px solid var(--vien);border-radius:12px;padding:16px;background:#fff}
+.nen2{background:var(--nen2);border:0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.25}h3{font-size:17px;margin:14px 0 6px}
+label{display:block;margin:10px 0 2px;font-weight:600}
+label output{float:right;color:var(--nhan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--nhan)}
+select,input[type=number],input[type=text]{width:100%;min-height:44px;font:inherit;padding:8px 10px;border:1px solid #8aa5a2;border-radius:8px;background:#fff;color:inherit}
+button{min-height:44px;padding:8px 16px;font:inherit;font-weight:600;border:1px solid var(--bang);border-radius:8px;background:#fff;color:var(--bang);cursor:pointer}
+button.chinh,button[aria-pressed=true]{background:var(--bang);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+canvas,svg{display:block;width:100%}
+.cuon{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--vien);padding:8px;text-align:left}
+.so{display:flex;flex-wrap:wrap;gap:12px 28px}.so div{font-size:14px;color:var(--mo)}.so b{display:block;font-size:24px;color:var(--muc);font-variant-numeric:tabular-nums}
+details{border:1px solid var(--vien);border-radius:12px;padding:12px 16px}summary{cursor:pointer;font-weight:600}
+.poe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+footer{max-width:1200px;margin:auto;padding:0 16px 32px;color:var(--mo);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- CSS riêng cho hình chóp ---- */
+[hidden]{display:none!important}
+.san{position:relative;height:460px;border-radius:12px;overflow:hidden;background:#f4f9f8;border:1px solid var(--vien);touch-action:none;outline:none}
+@media(max-width:520px){.san{height:360px}}
+.san canvas{position:absolute;inset:0;width:100%;height:100%}
+.ghichu{font-size:14px;color:var(--mo);margin:10px 0 0}
+.luoi-nut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.luoi-nut button{font-size:15px;padding:6px 8px}
+.truot{display:grid;gap:4px;margin-top:8px}
+.truot label{margin:0}
+.bang-cong{margin-top:6px}
+.bang-cong td:last-child{text-align:right;font-weight:700}
+ul.gon{margin:6px 0 0;padding-left:20px}ul.gon li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>Hình chóp S.ABCD và thiết diện song song với đáy</h1><p>Toán 11 · Quan hệ song song trong không gian · Thiết diện của hình chóp với mặt phẳng song song đáy</p></header>
+<main>
+  <div class="hai-cot">
+    <section class="khung">
+      <div class="san" id="san" tabindex="0" role="img" aria-label="Hình chóp tứ giác S.ABCD và thiết diện MNPQ. Kéo để xoay.">
+        <canvas id="canh"></canvas>
+      </div>
+      <div class="nut">
+        <button type="button" id="nutTren">Nhìn từ trên</button>
+        <button type="button" id="nutThang">Nhìn thẳng</button>
+        <button type="button" id="nutSGK">Hình biểu diễn SGK</button>
+      </div>
+      <p class="ghichu">Kéo chuột hoặc ngón tay để xoay hình. Khi đã bấm vào khung hình, dùng phím mũi tên để xoay. Cạnh khuất vẽ nét đứt. Thiết diện MNPQ được tô vàng.</p>
+    </section>
+
+    <section class="khung">
+      <h2>Điều khiển</h2>
+      <label>Kiểu chóp</label>
+      <div class="luoi-nut">
+        <button type="button" id="kieuDeu" aria-pressed="true">SO ⊥ đáy (chóp đều)</button>
+        <button type="button" id="kieuSA" aria-pressed="false">SA ⊥ đáy</button>
+      </div>
+      <div class="truot">
+        <label for="tA">Cạnh đáy a <output id="raA"></output></label>
+        <input type="range" id="tA" min="2" max="6" step="0.1" value="4">
+        <label for="tH">Chiều cao h <output id="raH"></output></label>
+        <input type="range" id="tH" min="2" max="8" step="0.1" value="6">
+        <label for="tK">Tỉ số k = SM/SA <output id="raK"></output></label>
+        <input type="range" id="tK" min="0.1" max="0.9" step="0.05" value="0.5">
+      </div>
+      <p class="ghichu">đv: đơn vị độ dài tuỳ chọn. Mặt phẳng (P) song song đáy, cắt SA, SB, SC, SD lần lượt tại M, N, P, Q với SM/SA = SN/SB = SP/SC = SQ/SD = k.</p>
+      <div class="nut"><button type="button" id="nutDatLai">Đặt lại</button></div>
+    </section>
+  </div>
+
+  <section class="khung">
+    <h2>Số liệu của thiết diện và khối chóp</h2>
+    <div class="cuon">
+      <table class="bang-cong">
+        <tbody>
+          <tr><td>Cạnh thiết diện MN = k·a</td><td id="cKetQua"></td></tr>
+          <tr><td>Diện tích thiết diện MNPQ = k²·a²</td><td id="sKetQua"></td></tr>
+          <tr><td>Thể tích khối chóp S.ABCD = a²·h / 3</td><td id="vKetQua"></td></tr>
+          <tr><td>Thể tích khối chóp nhỏ S.MNPQ = k³·V</td><td id="vNhoKetQua"></td></tr>
+          <tr><td>Thể tích phần còn lại ABCD.MNPQ = (1 − k³)·V</td><td id="vConKetQua"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="khung nen2"><h2>Nhiệm vụ học tập</h2><div class="poe">
+    <div><h3>Dự đoán</h3><ul class="gon">
+      <li>Khi k = 0,5, cạnh MN bằng bao nhiêu so với cạnh đáy a? Diện tích MNPQ bằng bao nhiêu phần diện tích đáy?</li>
+      <li>Khi k tăng từ 0,1 lên 0,9, thiết diện to dần hay nhỏ dần? Vì sao?</li>
+    </ul></div>
+    <div><h3>Quan sát</h3><ul class="gon">
+      <li>Kéo k từ 0,1 đến 0,9. Hình MNPQ luôn là hình gì? Thiết diện có luôn là hình vuông không?</li>
+      <li>Chọn “SA ⊥ đáy”, đặt góc nhìn “Hình biểu diễn SGK”. Những cạnh nào của hình chóp vẽ nét đứt, và vì sao?</li>
+    </ul></div>
+    <div><h3>Giải thích</h3><ul class="gon">
+      <li>Vì sao mặt phẳng (P) song song đáy thì MNPQ đồng dạng với ABCD theo tỉ số k?</li>
+      <li>Vì sao thể tích S.MNPQ bằng k³ lần thể tích S.ABCD? Từ đó suy ra phần còn lại bằng (1 − k³)V.</li>
+    </ul></div>
+  </div></section>
+
+  <details><summary>Giới hạn của mô hình</summary>
+    <ul class="gon">
+      <li>Hình vẽ là phép chiếu song song trực giao, không có phối cảnh. Độ dài trên hình không đo trực tiếp được; hãy dùng các công thức trong bảng.</li>
+      <li>Mô hình chỉ xét đáy hình vuông và thiết diện song song đáy. Với mặt phẳng không song song đáy, thiết diện có hình dạng khác.</li>
+      <li>Nét đứt được xác định theo hướng các mặt nhìn thấy khi xoay; hình chỉ thể hiện đúng cho góc nhìn đang chọn.</li>
+      <li>Chỉ có hai kiểu chóp: chóp đều và chóp có SA ⊥ đáy; đáy không phải hình vuông không được mô phỏng. Ở góc nhìn từ trên với SA ⊥ đáy, các đỉnh S, A, M trùng nhau trên hình nên nhãn chồng lên nhau.</li>
+    </ul>
+  </details>
+</main>
+<footer>Học liệu minh hoạ. Giáo viên kiểm tra lại nội dung trước khi dùng trên lớp.</footer>
+
+<script>
+// ===================== DỮ LIỆU (giáo viên có thể sửa ở đây) =====================
+const MAC_DINH = {kieu: 'deu', a: 4, h: 6, k: 0.5, ngang: -70, dung: 20}; // góc tính bằng độ (−70°, 20° tránh đỉnh trùng hàng)
+const GIOI_HAN = {a: [2, 6], h: [2, 8], k: [0.1, 0.9]};
+const DEG = Math.PI / 180;
+
+// ===================== TRẠNG THÁI =====================
+let kieu = MAC_DINH.kieu, a = MAC_DINH.a, h = MAC_DINH.h, k = MAC_DINH.k;
+let gocNgang = MAC_DINH.ngang * DEG, gocDung = MAC_DINH.dung * DEG;
+let canh = null, ctx = null, dangVe = false;
+const $ = id => document.getElementById(id);
+function so(x, n) { return x.toFixed(n === undefined ? 2 : n).replace('.', ','); }
+function kep(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+function cross(p, q) { return [p[1]*q[2] - p[2]*q[1], p[2]*q[0] - p[0]*q[2], p[0]*q[1] - p[1]*q[0]]; }
+function dot(p, q) { return p[0]*q[0] + p[1]*q[1] + p[2]*q[2]; }
+function sub(p, q) { return [p[0]-q[0], p[1]-q[1], p[2]-q[2]]; }
+function add(p, q) { return [p[0]+q[0], p[1]+q[1], p[2]+q[2]]; }
+function nhan(p, t) { return [p[0]*t, p[1]*t, p[2]*t]; }
+
+// ===================== HÌNH HỌC =====================
+// Đáy ABCD là hình vuông cạnh a, tâm O ở gốc toạ độ, nằm trên mặt phẳng z = 0.
+function dinhChop() {
+  const A = [-a/2, -a/2, 0], B = [a/2, -a/2, 0], C = [a/2, a/2, 0], D = [-a/2, a/2, 0];
+  // Chóp đều: S trên O. SA ⊥ đáy: S nằm trên A.
+  const S = kieu === 'deu' ? [0, 0, h] : [-a/2, -a/2, h];
+  return {S: S, A: A, B: B, C: C, D: D, O: [0, 0, 0]};
+}
+// Điểm M, N, P, Q nằm trên SA, SB, SC, SD với SM/SA = k: M = S + k(A − S)
+function dinhThietDien(d) {
+  const pt = X => add(d.S, nhan(sub(X, d.S), k));
+  return {M: pt(d.A), N: pt(d.B), P: pt(d.C), Q: pt(d.D)};
+}
+// Các mặt (đỉnh theo thứ tự) và cạnh với hai mặt kề nhau
+const MAT = [
+  {ten: 'ABCD', dinh: ['A', 'B', 'C', 'D']},
+  {ten: 'SAB', dinh: ['S', 'A', 'B']},
+  {ten: 'SBC', dinh: ['S', 'B', 'C']},
+  {ten: 'SCD', dinh: ['S', 'C', 'D']},
+  {ten: 'SDA', dinh: ['S', 'D', 'A']}
+];
+const CANH = [
+  {ten: 'AB', x: 'A', y: 'B', mat: [0, 1]}, {ten: 'BC', x: 'B', y: 'C', mat: [0, 2]},
+  {ten: 'CD', x: 'C', y: 'D', mat: [0, 3]}, {ten: 'DA', x: 'D', y: 'A', mat: [0, 4]},
+  {ten: 'SA', x: 'S', y: 'A', mat: [1, 4]}, {ten: 'SB', x: 'S', y: 'B', mat: [1, 2]},
+  {ten: 'SC', x: 'S', y: 'C', mat: [2, 3]}, {ten: 'SD', x: 'S', y: 'D', mat: [3, 4]}
+];
+// Pháp tuyến hướng ra ngoài của từng mặt (đã định hướng theo tâm khối chóp)
+function phapTuyen(d) {
+  const tam = [0, 0, 0];
+  ['S', 'A', 'B', 'C', 'D'].forEach(t => { const p = d[t]; tam[0] += p[0] / 5; tam[1] += p[1] / 5; tam[2] += p[2] / 5; });
+  return MAT.map(m => {
+    const P = m.dinh.map(t => d[t]);
+    let n = cross(sub(P[1], P[0]), sub(P[2], P[0]));
+    const trong = [0, 0, 0];
+    P.forEach(p => { trong[0] += p[0] / P.length; trong[1] += p[1] / P.length; trong[2] += p[2] / P.length; });
+    if (dot(n, sub(trong, tam)) < 0) n = nhan(n, -1);
+    const len = Math.hypot(n[0], n[1], n[2]);
+    return nhan(n, 1 / len);
+  });
+}
+// Hệ trục nhìn: v hướng về người xem; r sang phải màn hình; u hướng lên
+function heTrucNhin() {
+  const ce = Math.cos(gocDung), se = Math.sin(gocDung), cn = Math.cos(gocNgang), sn = Math.sin(gocNgang);
+  const v = [ce * cn, ce * sn, se];
+  const r = [-sn, cn, 0];
+  const u = cross(v, r);
+  return {v: v, r: r, u: u};
+}
+// Cạnh khuất khi cả hai mặt kề đều quay lưng về người xem (n·v < 0)
+function canhKhuat(d) {
+  const hp = heTrucNhin();
+  const n = phapTuyen(d);
+  const mat_truoc = n.map(nn => dot(nn, hp.v) > -1e-9);
+  return CANH.map(c => !(mat_truoc[c.mat[0]] || mat_truoc[c.mat[1]]));
+}
+
+// ===================== VẼ =====================
+function veNgay() {
+  dangVe = false;
+  if (!canh) return;
+  const w = canh.clientWidth, hgt = canh.clientHeight;
+  const dpr = window.devicePixelRatio || 1;
+  canh.width = Math.round(w * dpr); canh.height = Math.round(hgt * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, hgt);
+  const d = dinhChop();
+  const td = dinhThietDien(d);
+  const hp = heTrucNhin();
+  const tamC = nhan(add(add(d.S, d.A), add(add(d.B, d.C), d.D)), 1 / 5);
+  const cTam = [0, 0, h / 2];
+  // Tỉ lệ: bán kính bao quanh các đỉnh tính từ tâm (0,0,h/2)
+  let R = 0;
+  ['S', 'A', 'B', 'C', 'D'].forEach(t => { const p = sub(d[t], cTam); R = Math.max(R, Math.hypot(p[0], p[1], p[2])); });
+  const s = 0.44 * Math.min(w, hgt) / R;
+  const chieu = p => {
+    const q = sub(p, cTam);
+    return {x: w / 2 + s * dot(q, hp.r), y: hgt / 2 - s * dot(q, hp.u), z: dot(q, hp.v)};
+  };
+  const P = {};
+  ['S', 'A', 'B', 'C', 'D', 'O'].forEach(t => P[t] = chieu(d[t]));
+  ['M', 'N', 'P', 'Q'].forEach(t => P[t] = chieu(td[t]));
+  const tamMan = chieu(tamC);
+  const n = phapTuyen(d);
+  const truoc = n.map(nn => dot(nn, hp.v) > -1e-9);
+  const khuat = canhKhuat(d);
+  // Mặt trước của chóp: tô nhạt
+  ctx.lineJoin = 'round';
+  MAT.forEach((m, i) => {
+    if (!truoc[i]) return;
+    ctx.beginPath();
+    m.dinh.forEach((t, j) => j ? ctx.lineTo(P[t].x, P[t].y) : ctx.moveTo(P[t].x, P[t].y));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(11,114,133,0.10)';
+    ctx.fill();
+  });
+  // Thiết diện MNPQ: tô vàng trong suốt
+  ctx.beginPath();
+  ['M', 'N', 'P', 'Q'].forEach((t, j) => j ? ctx.lineTo(P[t].x, P[t].y) : ctx.moveTo(P[t].x, P[t].y));
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(242,183,5,0.55)';
+  ctx.fill();
+  // Cạnh: nét liền hoặc nét đứt
+  ctx.lineWidth = 2.2;
+  CANH.forEach((c, i) => {
+    ctx.beginPath();
+    ctx.moveTo(P[c.x].x, P[c.x].y);
+    ctx.lineTo(P[c.y].x, P[c.y].y);
+    ctx.setLineDash(khuat[i] ? [7, 6] : []);
+    ctx.strokeStyle = khuat[i] ? '#4c6664' : '#0f3d3e';
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  // Cạnh thiết diện
+  // MN, NP, PQ, QM nằm trên các mặt bên SAB, SBC, SCD, SDA; khuất khi mặt đó quay lưng
+  ctx.strokeStyle = '#d9480f'; ctx.lineWidth = 3;
+  [['M', 'N', 1], ['N', 'P', 2], ['P', 'Q', 3], ['Q', 'M', 4]].forEach(([x, y, mat]) => {
+    ctx.beginPath();
+    ctx.moveTo(P[x].x, P[x].y); ctx.lineTo(P[y].x, P[y].y);
+    ctx.setLineDash(truoc[mat] ? [] : [7, 6]);
+    ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  // Nhãn đỉnh: đặt ra xa tâm hình để không đè nét
+  const nhanDinh = ['S', 'A', 'B', 'C', 'D', 'M', 'N', 'P', 'Q'];
+  if (kieu === 'deu') nhanDinh.push('O');
+  ctx.font = 'bold 17px "Be Vietnam Pro", system-ui, Arial, sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // Gộp các đỉnh trùng nhau trên hình (cách dưới 6 px) thành một nhãn, ví dụ "S ≡ O"
+  const nhomNhan = [];
+  nhanDinh.forEach(t => {
+    const p = P[t];
+    const g = nhomNhan.find(q => Math.hypot(q.x - p.x, q.y - p.y) < 6);
+    if (g) g.ten.push(t); else nhomNhan.push({x: p.x, y: p.y, ten: [t]});
+  });
+  nhomNhan.forEach(g => {
+    let dx = g.x - tamMan.x, dy = g.y - tamMan.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const cach = 20;
+    let x = g.x + dx / len * cach, y = g.y + dy / len * cach;
+    // Điểm nằm gần trục đứng: đẩy nhãn sang phải để không đè lên cạnh thẳng đứng
+    if (Math.abs(dx) < 10) x = g.x + 18;
+    const chu = g.ten.length > 1 ? g.ten.join(' ≡ ') : (g.ten[0] === 'O' ? '(O)' : g.ten[0]);
+    ctx.lineWidth = 4; ctx.strokeStyle = '#f4f9f8'; ctx.strokeText(chu, x, y);
+    ctx.fillStyle = g.ten[0] === 'O' && g.ten.length === 1 ? '#4c6664' : '#14302f';
+    ctx.fillText(chu, x, y);
+  });
+  // Điểm đỉnh
+  ctx.fillStyle = '#14302f';
+  ['S', 'A', 'B', 'C', 'D'].forEach(t => { ctx.beginPath(); ctx.arc(P[t].x, P[t].y, 3, 0, Math.PI * 2); ctx.fill(); });
+}
+function ve() {
+  if (dangVe) return;
+  dangVe = true;
+  requestAnimationFrame(veNgay);
+}
+
+// ===================== SỐ LIỆU =====================
+function capNhatSo() {
+  const V = a * a * h / 3;
+  const canhTD = k * a, dt = k * k * a * a, vNho = k * k * k * V, vCon = V - vNho;
+  $('cKetQua').textContent = so(canhTD) + ' đv';
+  $('sKetQua').textContent = so(dt) + ' đv²';
+  $('vKetQua').textContent = so(V) + ' đv³';
+  $('vNhoKetQua').textContent = so(vNho) + ' đv³';
+  $('vConKetQua').textContent = so(vCon) + ' đv³';
+  $('raA').textContent = so(a, 1) + ' đv';
+  $('raH').textContent = so(h, 1) + ' đv';
+  $('raK').textContent = so(k, 2);
+}
+function dongBoGiaoDien() {
+  $('kieuDeu').setAttribute('aria-pressed', kieu === 'deu' ? 'true' : 'false');
+  $('kieuSA').setAttribute('aria-pressed', kieu === 'sa' ? 'true' : 'false');
+  $('tA').value = a; $('tH').value = h; $('tK').value = k;
+  capNhatSo();
+  ve();
+}
+// Đặt góc nhìn theo tên
+function gocNhin(ten) {
+  if (ten === 'tren') { gocNgang = -70 * DEG; gocDung = 90 * DEG; }
+  else if (ten === 'thang') { gocNgang = -80 * DEG; gocDung = 8 * DEG; }
+  else { gocNgang = MAC_DINH.ngang * DEG; gocDung = MAC_DINH.dung * DEG; }
+  ve();
+}
+
+// ===================== SỰ KIỆN =====================
+canh = $('canh');
+ctx = canh.getContext('2d');
+const san = $('san');
+let keoDau = null;
+san.addEventListener('pointerdown', e => { keoDau = {x: e.clientX, y: e.clientY}; san.setPointerCapture(e.pointerId); san.focus(); });
+san.addEventListener('pointermove', e => {
+  if (!keoDau) return;
+  gocNgang += (e.clientX - keoDau.x) * 0.01;
+  gocDung = kep(gocDung - (e.clientY - keoDau.y) * 0.01, -89.5 * DEG, 89.5 * DEG);
+  keoDau = {x: e.clientX, y: e.clientY};
+  ve();
+});
+const tha = () => { keoDau = null; };
+san.addEventListener('pointerup', tha);
+san.addEventListener('pointercancel', tha);
+san.addEventListener('keydown', e => {
+  const buoc = 5 * DEG;
+  if (e.key === 'ArrowLeft') gocNgang -= buoc;
+  else if (e.key === 'ArrowRight') gocNgang += buoc;
+  else if (e.key === 'ArrowUp') gocDung = kep(gocDung + buoc, -89.5 * DEG, 89.5 * DEG);
+  else if (e.key === 'ArrowDown') gocDung = kep(gocDung - buoc, -89.5 * DEG, 89.5 * DEG);
+  else return;
+  e.preventDefault();
+  ve();
+});
+$('kieuDeu').addEventListener('click', () => { kieu = 'deu'; dongBoGiaoDien(); });
+$('kieuSA').addEventListener('click', () => { kieu = 'sa'; dongBoGiaoDien(); });
+$('tA').addEventListener('input', e => { a = parseFloat(e.target.value); capNhatSo(); ve(); });
+$('tH').addEventListener('input', e => { h = parseFloat(e.target.value); capNhatSo(); ve(); });
+$('tK').addEventListener('input', e => { k = parseFloat(e.target.value); capNhatSo(); ve(); });
+$('nutTren').addEventListener('click', () => gocNhin('tren'));
+$('nutThang').addEventListener('click', () => gocNhin('thang'));
+$('nutSGK').addEventListener('click', () => gocNhin('sgk'));
+$('nutDatLai').addEventListener('click', () => {
+  kieu = MAC_DINH.kieu; a = MAC_DINH.a; h = MAC_DINH.h; k = MAC_DINH.k;
+  gocNgang = MAC_DINH.ngang * DEG; gocDung = MAC_DINH.dung * DEG;
+  dongBoGiaoDien();
+});
+new ResizeObserver(() => ve()).observe(canh);
+
+// ===================== KHỞI ĐỘNG =====================
+dongBoGiaoDien();
+</script>
+</body>
+</html>
