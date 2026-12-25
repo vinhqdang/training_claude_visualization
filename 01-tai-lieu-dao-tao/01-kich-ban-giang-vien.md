@@ -212,7 +212,7 @@ Phiếu ra về, ba câu: Tôi sẽ dùng chủ đề nào trước? Vào bài n
 | Claude chỉ trả lời bằng chữ | Nói rõ: "Hãy tạo một artifact HTML tương tác." Kiểm tra mục Create and edit files trong Settings > Capabilities. |
 | Học viên đi nhanh | Sang giai đoạn 2 ngay, không chờ cả lớp |
 | Hết giờ mới xong giai đoạn 1 | Bình thường. Lưu trang, gửi prompt giai đoạn 2 ở nhà |
-| Nút Nghe không ra tiếng | Máy chưa có giọng tiếng Việt. Thử trình duyệt khác hoặc cài thêm giọng trong hệ điều hành |
+| Nút Nghe không ra tiếng | Các bản mẫu đã có giọng thu sẵn: kiểm tra loa và âm lượng. Trang thầy cô tự làm thì dùng giọng của máy: thử Microsoft Edge khi có mạng, hoặc cài thêm giọng tiếng Việt |
 | Trễ giờ | Gộp Chủ đề 4 và 5: mỗi nửa phòng làm một bài rồi trình bày cho nhau (tiết kiệm khoảng 12 phút). Phần làm quen với Claude cũng có thể rút còn 5 phút và gửi bài đọc 05. |
 
 ## Sau buổi học

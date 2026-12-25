@@ -22,7 +22,7 @@ Hai học sinh cùng một dạng khuyết tật có thể cần hai cách khác
 
 ## Giọng đọc: điều cần biết trước
 
-Nút Nghe trong các demo dùng giọng đọc có sẵn của trình duyệt. Có giọng tiếng Việt hay không tuỳ hệ điều hành và trình duyệt, nên:
+Các bản mẫu giai đoạn 2 và dòng thời gian có ảnh đã có giọng tiếng Việt thu sẵn trong trang, nghe được trên mọi máy có loa. Trang thầy cô tự làm với Claude thì dùng giọng của trình duyệt. Có giọng tiếng Việt hay không tuỳ hệ điều hành và trình duyệt, nên:
 
 - Thử trên đúng máy học sinh dùng, không chỉ máy giáo viên.
 - Máy chưa có giọng: thử cài thêm giọng tiếng Việt trong phần ngôn ngữ của hệ điều hành, hoặc đổi trình duyệt.
