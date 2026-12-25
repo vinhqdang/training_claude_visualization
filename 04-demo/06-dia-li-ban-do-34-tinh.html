@@ -530,5 +530,60 @@ ve();
 window.addEventListener('resize', () => { clearTimeout(window.__vd); window.__vd = setTimeout(ve, 120); });
 })();
 </script>
+<!-- BIỂU TƯỢNG CHO NÚT: chữ vẫn nằm trong nút cho trình đọc màn hình, rê chuột thì hiện tên -->
+<style>
+button.bt{display:inline-flex;align-items:center;justify-content:center;gap:.45em}
+button.bt[hidden]{display:none}
+button.bt svg{width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+button.bt svg .dac{fill:currentColor}
+button.bt-tron{width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border-radius:50%;flex:none;font-size:1rem;transition:background .15s,transform .15s}
+button.bt-tron:not(:disabled):hover{transform:scale(1.07)}
+button.bt-tron>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button.bt-tron{position:relative}
+@media(prefers-reduced-motion:reduce){button.bt-tron{transition:none}button.bt-tron:not(:disabled):hover{transform:none}}
+</style>
+<script>
+(function () {
+  const H = {
+    truoc: '<path d="M15 5l-7 7 7 7"/>',
+    sau: '<path d="M9 5l7 7-7 7"/>',
+    phat: '<path class="dac" d="M8 5l11 7-11 7z"/>',
+    tam: '<path class="dac" d="M7 5h3v14H7zM14 5h3v14h-3z"/>',
+    dung: '<path class="dac" d="M7 7h10v10H7z"/>',
+    nghe: '<path class="dac" d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.300a8 8 0 0 1 0 11.400"/>',
+    tat: '<path class="dac" d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z"/><path d="M16 9.500l5 5M21 9.500l-5 5"/>',
+    song: '<path d="M3 12h2.500M8 7v10M12 4v16M16 8v8M20 10.500v3"/>',
+    lai: '<path d="M4 4.500v5h5"/><path d="M4.600 9.500A8 8 0 1 1 4 13"/>',
+    chu: '<path d="M3 18l5-12 5 12M4.700 14h6.600"/><path d="M19 9v7M15.500 12.500h7"/>',
+    phongto: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M10.500 7.800v5.400M7.800 10.500h5.400"/>',
+    thunho: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M7.800 10.500h5.400"/>'
+  };
+  /* tên nút: [biểu tượng, chỉ hiện biểu tượng] */
+  const NUT = {
+    'Trước': ['truoc', 1], 'Mốc trước': ['truoc', 1], 'Bước trước': ['truoc', 1],
+    'Sau': ['sau', 1], 'Mốc sau': ['sau', 1], 'Bước sau': ['sau', 1],
+    'Phát': ['phat', 1], 'Tiếp tục': ['phat', 1], 'Kể chuyện': ['phat', 1],
+    'Tạm dừng': ['tam', 1], 'Dừng kể': ['tam', 1],
+    'Nghe': ['nghe', 1], 'Nghe đồ thị': ['song', 0], 'Dừng nghe': ['dung', 0],
+    'Bắt đầu': ['phat', 0], 'Đặt lại': ['lai', 0], 'Chơi lại': ['lai', 0],
+    'Bật giọng đọc': ['nghe', 0], 'Tắt giọng đọc': ['tat', 0], 'Chữ to': ['chu', 0],
+    'Phóng to': ['phongto', 1], 'Thu nhỏ': ['thunho', 1]
+  };
+  function ve(b) {
+    if (b.querySelector('svg')) return;
+    const ten = b.textContent.trim(), n = NUT[ten];
+    b.classList.toggle('bt', !!n); b.classList.toggle('bt-tron', !!(n && n[1]));
+    if (n && n[1]) b.title = ten; else if (b.dataset.bt) b.removeAttribute('title');
+    if (!n) return;
+    b.dataset.bt = '1';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + H[n[0]] + '</svg><span>' + ten + '</span>';
+  }
+  document.querySelectorAll('button').forEach(b => {
+    if (!NUT[b.textContent.trim()]) return;
+    ve(b); new MutationObserver(() => ve(b)).observe(b, { childList: true });
+  });
+})();
+</script>
+<!-- HẾT BIỂU TƯỢNG -->
 </body>
 </html>

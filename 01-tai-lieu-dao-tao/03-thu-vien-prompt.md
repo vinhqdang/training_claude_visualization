@@ -193,6 +193,7 @@ Nâng cấp trang này, giữ nguyên nội dung đã đúng.
 - Kéo thả phải làm được bằng chuột, bằng chạm, và bằng bấm chọn thẻ rồi bấm vào chỗ.
 - Chỉ dùng bàn phím (Tab, Enter, mũi tên) vẫn làm được mọi việc; thấy rõ đang đứng ở đâu.
 - Nút "Nghe" đọc tiếng Việt bằng giọng của trình duyệt. Máy không có giọng Việt thì hiện dòng báo, không im lặng.
+- Nút Trước, Phát, Sau, Nghe là biểu tượng SVG vẽ trong trang, không dùng chữ. Mỗi nút vẫn có aria-label và hiện tên khi rê chuột.
 - Phản hồi đúng, sai bằng chữ kèm gợi ý, không chỉ bằng màu.
 - Mỗi ảnh có chữ thay thế tả điều nhìn thấy. Chuyển động có nút tạm dừng.
 ```
